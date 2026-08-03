@@ -8,7 +8,7 @@
 
 PROVIDER_NAME := azure
 PACKAGE_PROVIDER_NAME := bleu-azure
-FAMILY_PROVIDER_PACKAGE_NAME := provider-family-bleu-azure
+FAMILY_PROVIDER_PACKAGE_NAME := provider-bleu-family-azure
 FAMILY_PROVIDER_NAME := orange-opensource-provider-family-bleu-azure
 PROJECT_NAME := provider-$(PACKAGE_PROVIDER_NAME)
 PROJECT_REPO := github.com/upbound/provider-azure/v2

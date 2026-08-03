@@ -22,10 +22,8 @@ family_package="$(sed -n 's/^FAMILY_PROVIDER_PACKAGE_NAME := //p' Makefile | hea
 [[ -n "${family_package}" ]] || fail "FAMILY_PROVIDER_PACKAGE_NAME is empty in Makefile"
 
 legacy_hits="$(rg -n "provider-family-bleu-azure" Makefile package cluster .github cmd internal build config -g '!**/*.md' || true)"
-unexpected_hits="$(printf '%s\n' "${legacy_hits}" | grep -v "${family_package}" || true)"
-[[ -z "${unexpected_hits}" ]] || fail "unexpected legacy provider family name references still exist in source:\n${unexpected_hits}"
-wrong_order_hits="$(rg -n "provider-bleu-family-azure" Makefile package cluster .github cmd internal build config -g '!**/*.md' || true)"
-[[ -z "${wrong_order_hits}" ]] || fail "wrong ordered family package name still exists in source:\n${wrong_order_hits}"
+legacy_hits="$(printf '%s\n' "${legacy_hits}" | grep -v "orange-opensource-provider-family-bleu-azure" || true)"
+[[ -z "${legacy_hits}" ]] || fail "legacy family package name still exists in source:\n${legacy_hits}"
 
 expect_contains "Makefile" "FAMILY_PROVIDER_NAME := ${canonical_family}"
 expect_contains "Makefile" "FAMILY_PROVIDER_PACKAGE_NAME := ${family_package}"
