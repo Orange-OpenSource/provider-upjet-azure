@@ -9,7 +9,7 @@
 package v1beta2
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -48,6 +48,16 @@ func (in *AttachedDatabaseConfigurationInitParameters) DeepCopyInto(out *Attache
 		*out = new(string)
 		**out = **in
 	}
+	if in.ClusterIDRef != nil {
+		in, out := &in.ClusterIDRef, &out.ClusterIDRef
+		*out = new(v2.Reference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.ClusterIDSelector != nil {
+		in, out := &in.ClusterIDSelector, &out.ClusterIDSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.ClusterName != nil {
 		in, out := &in.ClusterName, &out.ClusterName
 		*out = new(string)
@@ -55,12 +65,12 @@ func (in *AttachedDatabaseConfigurationInitParameters) DeepCopyInto(out *Attache
 	}
 	if in.ClusterNameRef != nil {
 		in, out := &in.ClusterNameRef, &out.ClusterNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterNameSelector != nil {
 		in, out := &in.ClusterNameSelector, &out.ClusterNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterResourceID != nil {
@@ -70,12 +80,12 @@ func (in *AttachedDatabaseConfigurationInitParameters) DeepCopyInto(out *Attache
 	}
 	if in.ClusterResourceIDRef != nil {
 		in, out := &in.ClusterResourceIDRef, &out.ClusterResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterResourceIDSelector != nil {
 		in, out := &in.ClusterResourceIDSelector, &out.ClusterResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseName != nil {
@@ -83,14 +93,24 @@ func (in *AttachedDatabaseConfigurationInitParameters) DeepCopyInto(out *Attache
 		*out = new(string)
 		**out = **in
 	}
+	if in.DatabaseNameOverride != nil {
+		in, out := &in.DatabaseNameOverride, &out.DatabaseNameOverride
+		*out = new(string)
+		**out = **in
+	}
+	if in.DatabaseNamePrefix != nil {
+		in, out := &in.DatabaseNamePrefix, &out.DatabaseNamePrefix
+		*out = new(string)
+		**out = **in
+	}
 	if in.DatabaseNameRef != nil {
 		in, out := &in.DatabaseNameRef, &out.DatabaseNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseNameSelector != nil {
 		in, out := &in.DatabaseNameSelector, &out.DatabaseNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DefaultPrincipalModificationKind != nil {
@@ -115,12 +135,12 @@ func (in *AttachedDatabaseConfigurationInitParameters) DeepCopyInto(out *Attache
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Sharing != nil {
@@ -206,6 +226,16 @@ func (in *AttachedDatabaseConfigurationObservation) DeepCopyInto(out *AttachedDa
 		*out = new(string)
 		**out = **in
 	}
+	if in.DatabaseNameOverride != nil {
+		in, out := &in.DatabaseNameOverride, &out.DatabaseNameOverride
+		*out = new(string)
+		**out = **in
+	}
+	if in.DatabaseNamePrefix != nil {
+		in, out := &in.DatabaseNamePrefix, &out.DatabaseNamePrefix
+		*out = new(string)
+		**out = **in
+	}
 	if in.DefaultPrincipalModificationKind != nil {
 		in, out := &in.DefaultPrincipalModificationKind, &out.DefaultPrincipalModificationKind
 		*out = new(string)
@@ -256,6 +286,16 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopyInto(out *AttachedDat
 		*out = new(string)
 		**out = **in
 	}
+	if in.ClusterIDRef != nil {
+		in, out := &in.ClusterIDRef, &out.ClusterIDRef
+		*out = new(v2.Reference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.ClusterIDSelector != nil {
+		in, out := &in.ClusterIDSelector, &out.ClusterIDSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.ClusterName != nil {
 		in, out := &in.ClusterName, &out.ClusterName
 		*out = new(string)
@@ -263,12 +303,12 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopyInto(out *AttachedDat
 	}
 	if in.ClusterNameRef != nil {
 		in, out := &in.ClusterNameRef, &out.ClusterNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterNameSelector != nil {
 		in, out := &in.ClusterNameSelector, &out.ClusterNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterResourceID != nil {
@@ -278,12 +318,12 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopyInto(out *AttachedDat
 	}
 	if in.ClusterResourceIDRef != nil {
 		in, out := &in.ClusterResourceIDRef, &out.ClusterResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterResourceIDSelector != nil {
 		in, out := &in.ClusterResourceIDSelector, &out.ClusterResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseName != nil {
@@ -291,14 +331,24 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopyInto(out *AttachedDat
 		*out = new(string)
 		**out = **in
 	}
+	if in.DatabaseNameOverride != nil {
+		in, out := &in.DatabaseNameOverride, &out.DatabaseNameOverride
+		*out = new(string)
+		**out = **in
+	}
+	if in.DatabaseNamePrefix != nil {
+		in, out := &in.DatabaseNamePrefix, &out.DatabaseNamePrefix
+		*out = new(string)
+		**out = **in
+	}
 	if in.DatabaseNameRef != nil {
 		in, out := &in.DatabaseNameRef, &out.DatabaseNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseNameSelector != nil {
 		in, out := &in.DatabaseNameSelector, &out.DatabaseNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DefaultPrincipalModificationKind != nil {
@@ -323,12 +373,12 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopyInto(out *AttachedDat
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Sharing != nil {
@@ -351,7 +401,7 @@ func (in *AttachedDatabaseConfigurationParameters) DeepCopy() *AttachedDatabaseC
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AttachedDatabaseConfigurationSpec) DeepCopyInto(out *AttachedDatabaseConfigurationSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -369,7 +419,7 @@ func (in *AttachedDatabaseConfigurationSpec) DeepCopy() *AttachedDatabaseConfigu
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AttachedDatabaseConfigurationStatus) DeepCopyInto(out *AttachedDatabaseConfigurationStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -866,12 +916,12 @@ func (in *ClusterParameters) DeepCopyInto(out *ClusterParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Sku != nil {
@@ -942,7 +992,7 @@ func (in *ClusterParameters) DeepCopy() *ClusterParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ClusterSpec) DeepCopyInto(out *ClusterSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -960,7 +1010,7 @@ func (in *ClusterSpec) DeepCopy() *ClusterSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ClusterStatus) DeepCopyInto(out *ClusterStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -1327,6 +1377,28 @@ func (in *SharingInitParameters) DeepCopyInto(out *SharingInitParameters) {
 			}
 		}
 	}
+	if in.FunctionsToExclude != nil {
+		in, out := &in.FunctionsToExclude, &out.FunctionsToExclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.FunctionsToInclude != nil {
+		in, out := &in.FunctionsToInclude, &out.FunctionsToInclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.MaterializedViewsToExclude != nil {
 		in, out := &in.MaterializedViewsToExclude, &out.MaterializedViewsToExclude
 		*out = make([]*string, len(*in))
@@ -1408,6 +1480,28 @@ func (in *SharingObservation) DeepCopyInto(out *SharingObservation) {
 			}
 		}
 	}
+	if in.FunctionsToExclude != nil {
+		in, out := &in.FunctionsToExclude, &out.FunctionsToExclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.FunctionsToInclude != nil {
+		in, out := &in.FunctionsToInclude, &out.FunctionsToInclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.MaterializedViewsToExclude != nil {
 		in, out := &in.MaterializedViewsToExclude, &out.MaterializedViewsToExclude
 		*out = make([]*string, len(*in))
@@ -1480,6 +1574,28 @@ func (in *SharingParameters) DeepCopyInto(out *SharingParameters) {
 	}
 	if in.ExternalTablesToInclude != nil {
 		in, out := &in.ExternalTablesToInclude, &out.ExternalTablesToInclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.FunctionsToExclude != nil {
+		in, out := &in.FunctionsToExclude, &out.FunctionsToExclude
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.FunctionsToInclude != nil {
+		in, out := &in.FunctionsToInclude, &out.FunctionsToInclude
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -1640,12 +1756,12 @@ func (in *VirtualNetworkConfigurationInitParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -1710,12 +1826,12 @@ func (in *VirtualNetworkConfigurationParameters) DeepCopyInto(out *VirtualNetwor
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }

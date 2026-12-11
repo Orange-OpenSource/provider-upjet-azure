@@ -9,7 +9,7 @@
 package v1beta1
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -50,12 +50,12 @@ func (in *AIFoundryInitParameters) DeepCopyInto(out *AIFoundryInitParameters) {
 	}
 	if in.ApplicationInsightsIDRef != nil {
 		in, out := &in.ApplicationInsightsIDRef, &out.ApplicationInsightsIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ApplicationInsightsIDSelector != nil {
 		in, out := &in.ApplicationInsightsIDSelector, &out.ApplicationInsightsIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryID != nil {
@@ -65,12 +65,12 @@ func (in *AIFoundryInitParameters) DeepCopyInto(out *AIFoundryInitParameters) {
 	}
 	if in.ContainerRegistryIDRef != nil {
 		in, out := &in.ContainerRegistryIDRef, &out.ContainerRegistryIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryIDSelector != nil {
 		in, out := &in.ContainerRegistryIDSelector, &out.ContainerRegistryIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Description != nil {
@@ -105,12 +105,12 @@ func (in *AIFoundryInitParameters) DeepCopyInto(out *AIFoundryInitParameters) {
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Location != nil {
@@ -130,12 +130,12 @@ func (in *AIFoundryInitParameters) DeepCopyInto(out *AIFoundryInitParameters) {
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicNetworkAccess != nil {
@@ -150,12 +150,12 @@ func (in *AIFoundryInitParameters) DeepCopyInto(out *AIFoundryInitParameters) {
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -344,12 +344,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.ApplicationInsightsIDRef != nil {
 		in, out := &in.ApplicationInsightsIDRef, &out.ApplicationInsightsIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ApplicationInsightsIDSelector != nil {
 		in, out := &in.ApplicationInsightsIDSelector, &out.ApplicationInsightsIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryID != nil {
@@ -359,12 +359,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.ContainerRegistryIDRef != nil {
 		in, out := &in.ContainerRegistryIDRef, &out.ContainerRegistryIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryIDSelector != nil {
 		in, out := &in.ContainerRegistryIDSelector, &out.ContainerRegistryIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Description != nil {
@@ -399,12 +399,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Location != nil {
@@ -424,12 +424,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicNetworkAccess != nil {
@@ -444,12 +444,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountID != nil {
@@ -459,12 +459,12 @@ func (in *AIFoundryParameters) DeepCopyInto(out *AIFoundryParameters) {
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -538,14 +538,14 @@ func (in *AIFoundryProjectIdentityInitParameters) DeepCopyInto(out *AIFoundryPro
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -622,14 +622,14 @@ func (in *AIFoundryProjectIdentityParameters) DeepCopyInto(out *AIFoundryProject
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -659,12 +659,12 @@ func (in *AIFoundryProjectInitParameters) DeepCopyInto(out *AIFoundryProjectInit
 	}
 	if in.AIServicesHubIDRef != nil {
 		in, out := &in.AIServicesHubIDRef, &out.AIServicesHubIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AIServicesHubIDSelector != nil {
 		in, out := &in.AIServicesHubIDSelector, &out.AIServicesHubIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Description != nil {
@@ -699,12 +699,12 @@ func (in *AIFoundryProjectInitParameters) DeepCopyInto(out *AIFoundryProjectInit
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -853,12 +853,12 @@ func (in *AIFoundryProjectParameters) DeepCopyInto(out *AIFoundryProjectParamete
 	}
 	if in.AIServicesHubIDRef != nil {
 		in, out := &in.AIServicesHubIDRef, &out.AIServicesHubIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AIServicesHubIDSelector != nil {
 		in, out := &in.AIServicesHubIDSelector, &out.AIServicesHubIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Description != nil {
@@ -893,12 +893,12 @@ func (in *AIFoundryProjectParameters) DeepCopyInto(out *AIFoundryProjectParamete
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -950,7 +950,7 @@ func (in *AIFoundryProjectSpec) DeepCopy() *AIFoundryProjectSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AIFoundryProjectStatus) DeepCopyInto(out *AIFoundryProjectStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -985,7 +985,7 @@ func (in *AIFoundrySpec) DeepCopy() *AIFoundrySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AIFoundryStatus) DeepCopyInto(out *AIFoundryStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -1234,12 +1234,12 @@ func (in *ComputeClusterInitParameters) DeepCopyInto(out *ComputeClusterInitPara
 	}
 	if in.MachineLearningWorkspaceIDRef != nil {
 		in, out := &in.MachineLearningWorkspaceIDRef, &out.MachineLearningWorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MachineLearningWorkspaceIDSelector != nil {
 		in, out := &in.MachineLearningWorkspaceIDSelector, &out.MachineLearningWorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Name != nil {
@@ -1274,12 +1274,12 @@ func (in *ComputeClusterInitParameters) DeepCopyInto(out *ComputeClusterInitPara
 	}
 	if in.SubnetResourceIDRef != nil {
 		in, out := &in.SubnetResourceIDRef, &out.SubnetResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetResourceIDSelector != nil {
 		in, out := &in.SubnetResourceIDSelector, &out.SubnetResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -1483,12 +1483,12 @@ func (in *ComputeClusterParameters) DeepCopyInto(out *ComputeClusterParameters) 
 	}
 	if in.MachineLearningWorkspaceIDRef != nil {
 		in, out := &in.MachineLearningWorkspaceIDRef, &out.MachineLearningWorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MachineLearningWorkspaceIDSelector != nil {
 		in, out := &in.MachineLearningWorkspaceIDSelector, &out.MachineLearningWorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Name != nil {
@@ -1523,12 +1523,12 @@ func (in *ComputeClusterParameters) DeepCopyInto(out *ComputeClusterParameters) 
 	}
 	if in.SubnetResourceIDRef != nil {
 		in, out := &in.SubnetResourceIDRef, &out.SubnetResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetResourceIDSelector != nil {
 		in, out := &in.SubnetResourceIDSelector, &out.SubnetResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -1590,7 +1590,7 @@ func (in *ComputeClusterSpec) DeepCopy() *ComputeClusterSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ComputeClusterStatus) DeepCopyInto(out *ComputeClusterStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -1779,12 +1779,12 @@ func (in *ComputeInstanceInitParameters) DeepCopyInto(out *ComputeInstanceInitPa
 	}
 	if in.SubnetResourceIDRef != nil {
 		in, out := &in.SubnetResourceIDRef, &out.SubnetResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetResourceIDSelector != nil {
 		in, out := &in.SubnetResourceIDSelector, &out.SubnetResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -1973,12 +1973,12 @@ func (in *ComputeInstanceParameters) DeepCopyInto(out *ComputeInstanceParameters
 	}
 	if in.MachineLearningWorkspaceIDRef != nil {
 		in, out := &in.MachineLearningWorkspaceIDRef, &out.MachineLearningWorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MachineLearningWorkspaceIDSelector != nil {
 		in, out := &in.MachineLearningWorkspaceIDSelector, &out.MachineLearningWorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NodePublicIPEnabled != nil {
@@ -1998,12 +1998,12 @@ func (in *ComputeInstanceParameters) DeepCopyInto(out *ComputeInstanceParameters
 	}
 	if in.SubnetResourceIDRef != nil {
 		in, out := &in.SubnetResourceIDRef, &out.SubnetResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetResourceIDSelector != nil {
 		in, out := &in.SubnetResourceIDSelector, &out.SubnetResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -2130,7 +2130,7 @@ func (in *ComputeInstanceSpec) DeepCopy() *ComputeInstanceSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ComputeInstanceStatus) DeepCopyInto(out *ComputeInstanceStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -2140,6 +2140,957 @@ func (in *ComputeInstanceStatus) DeepCopy() *ComputeInstanceStatus {
 		return nil
 	}
 	out := new(ComputeInstanceStatus)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorage) DeepCopyInto(out *DatastoreBlobstorage) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ObjectMeta.DeepCopyInto(&out.ObjectMeta)
+	in.Spec.DeepCopyInto(&out.Spec)
+	in.Status.DeepCopyInto(&out.Status)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorage.
+func (in *DatastoreBlobstorage) DeepCopy() *DatastoreBlobstorage {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorage)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreBlobstorage) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageInitParameters) DeepCopyInto(out *DatastoreBlobstorageInitParameters) {
+	*out = *in
+	if in.AccountKeySecretRef != nil {
+		in, out := &in.AccountKeySecretRef, &out.AccountKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.IsDefault != nil {
+		in, out := &in.IsDefault, &out.IsDefault
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ServiceDataAuthIdentity != nil {
+		in, out := &in.ServiceDataAuthIdentity, &out.ServiceDataAuthIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.SharedAccessSignatureSecretRef != nil {
+		in, out := &in.SharedAccessSignatureSecretRef, &out.SharedAccessSignatureSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerIDRef != nil {
+		in, out := &in.StorageContainerIDRef, &out.StorageContainerIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageContainerIDSelector != nil {
+		in, out := &in.StorageContainerIDSelector, &out.StorageContainerIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageInitParameters.
+func (in *DatastoreBlobstorageInitParameters) DeepCopy() *DatastoreBlobstorageInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageList) DeepCopyInto(out *DatastoreBlobstorageList) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	if in.Items != nil {
+		in, out := &in.Items, &out.Items
+		*out = make([]DatastoreBlobstorage, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageList.
+func (in *DatastoreBlobstorageList) DeepCopy() *DatastoreBlobstorageList {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageList)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreBlobstorageList) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageObservation) DeepCopyInto(out *DatastoreBlobstorageObservation) {
+	*out = *in
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.IsDefault != nil {
+		in, out := &in.IsDefault, &out.IsDefault
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ServiceDataAuthIdentity != nil {
+		in, out := &in.ServiceDataAuthIdentity, &out.ServiceDataAuthIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageObservation.
+func (in *DatastoreBlobstorageObservation) DeepCopy() *DatastoreBlobstorageObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageParameters) DeepCopyInto(out *DatastoreBlobstorageParameters) {
+	*out = *in
+	if in.AccountKeySecretRef != nil {
+		in, out := &in.AccountKeySecretRef, &out.AccountKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.IsDefault != nil {
+		in, out := &in.IsDefault, &out.IsDefault
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ServiceDataAuthIdentity != nil {
+		in, out := &in.ServiceDataAuthIdentity, &out.ServiceDataAuthIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.SharedAccessSignatureSecretRef != nil {
+		in, out := &in.SharedAccessSignatureSecretRef, &out.SharedAccessSignatureSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerIDRef != nil {
+		in, out := &in.StorageContainerIDRef, &out.StorageContainerIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageContainerIDSelector != nil {
+		in, out := &in.StorageContainerIDSelector, &out.StorageContainerIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+	if in.WorkspaceIDRef != nil {
+		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.WorkspaceIDSelector != nil {
+		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageParameters.
+func (in *DatastoreBlobstorageParameters) DeepCopy() *DatastoreBlobstorageParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageSpec) DeepCopyInto(out *DatastoreBlobstorageSpec) {
+	*out = *in
+	in.ManagedResourceSpec.DeepCopyInto(&out.ManagedResourceSpec)
+	in.ForProvider.DeepCopyInto(&out.ForProvider)
+	in.InitProvider.DeepCopyInto(&out.InitProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageSpec.
+func (in *DatastoreBlobstorageSpec) DeepCopy() *DatastoreBlobstorageSpec {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageSpec)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreBlobstorageStatus) DeepCopyInto(out *DatastoreBlobstorageStatus) {
+	*out = *in
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
+	in.AtProvider.DeepCopyInto(&out.AtProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreBlobstorageStatus.
+func (in *DatastoreBlobstorageStatus) DeepCopy() *DatastoreBlobstorageStatus {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreBlobstorageStatus)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2) DeepCopyInto(out *DatastoreDatalakeGen2) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ObjectMeta.DeepCopyInto(&out.ObjectMeta)
+	in.Spec.DeepCopyInto(&out.Spec)
+	in.Status.DeepCopyInto(&out.Status)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2.
+func (in *DatastoreDatalakeGen2) DeepCopy() *DatastoreDatalakeGen2 {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreDatalakeGen2) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2InitParameters) DeepCopyInto(out *DatastoreDatalakeGen2InitParameters) {
+	*out = *in
+	if in.AuthorityURL != nil {
+		in, out := &in.AuthorityURL, &out.AuthorityURL
+		*out = new(string)
+		**out = **in
+	}
+	if in.ClientID != nil {
+		in, out := &in.ClientID, &out.ClientID
+		*out = new(string)
+		**out = **in
+	}
+	if in.ClientSecretSecretRef != nil {
+		in, out := &in.ClientSecretSecretRef, &out.ClientSecretSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerIDRef != nil {
+		in, out := &in.StorageContainerIDRef, &out.StorageContainerIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageContainerIDSelector != nil {
+		in, out := &in.StorageContainerIDSelector, &out.StorageContainerIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.TenantID != nil {
+		in, out := &in.TenantID, &out.TenantID
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2InitParameters.
+func (in *DatastoreDatalakeGen2InitParameters) DeepCopy() *DatastoreDatalakeGen2InitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2InitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2List) DeepCopyInto(out *DatastoreDatalakeGen2List) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	if in.Items != nil {
+		in, out := &in.Items, &out.Items
+		*out = make([]DatastoreDatalakeGen2, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2List.
+func (in *DatastoreDatalakeGen2List) DeepCopy() *DatastoreDatalakeGen2List {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2List)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreDatalakeGen2List) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2Observation) DeepCopyInto(out *DatastoreDatalakeGen2Observation) {
+	*out = *in
+	if in.AuthorityURL != nil {
+		in, out := &in.AuthorityURL, &out.AuthorityURL
+		*out = new(string)
+		**out = **in
+	}
+	if in.ClientID != nil {
+		in, out := &in.ClientID, &out.ClientID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.IsDefault != nil {
+		in, out := &in.IsDefault, &out.IsDefault
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.TenantID != nil {
+		in, out := &in.TenantID, &out.TenantID
+		*out = new(string)
+		**out = **in
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2Observation.
+func (in *DatastoreDatalakeGen2Observation) DeepCopy() *DatastoreDatalakeGen2Observation {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2Observation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2Parameters) DeepCopyInto(out *DatastoreDatalakeGen2Parameters) {
+	*out = *in
+	if in.AuthorityURL != nil {
+		in, out := &in.AuthorityURL, &out.AuthorityURL
+		*out = new(string)
+		**out = **in
+	}
+	if in.ClientID != nil {
+		in, out := &in.ClientID, &out.ClientID
+		*out = new(string)
+		**out = **in
+	}
+	if in.ClientSecretSecretRef != nil {
+		in, out := &in.ClientSecretSecretRef, &out.ClientSecretSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerID != nil {
+		in, out := &in.StorageContainerID, &out.StorageContainerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerIDRef != nil {
+		in, out := &in.StorageContainerIDRef, &out.StorageContainerIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageContainerIDSelector != nil {
+		in, out := &in.StorageContainerIDSelector, &out.StorageContainerIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.TenantID != nil {
+		in, out := &in.TenantID, &out.TenantID
+		*out = new(string)
+		**out = **in
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+	if in.WorkspaceIDRef != nil {
+		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.WorkspaceIDSelector != nil {
+		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2Parameters.
+func (in *DatastoreDatalakeGen2Parameters) DeepCopy() *DatastoreDatalakeGen2Parameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2Parameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2Spec) DeepCopyInto(out *DatastoreDatalakeGen2Spec) {
+	*out = *in
+	in.ManagedResourceSpec.DeepCopyInto(&out.ManagedResourceSpec)
+	in.ForProvider.DeepCopyInto(&out.ForProvider)
+	in.InitProvider.DeepCopyInto(&out.InitProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2Spec.
+func (in *DatastoreDatalakeGen2Spec) DeepCopy() *DatastoreDatalakeGen2Spec {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2Spec)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreDatalakeGen2Status) DeepCopyInto(out *DatastoreDatalakeGen2Status) {
+	*out = *in
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
+	in.AtProvider.DeepCopyInto(&out.AtProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreDatalakeGen2Status.
+func (in *DatastoreDatalakeGen2Status) DeepCopy() *DatastoreDatalakeGen2Status {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreDatalakeGen2Status)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshare) DeepCopyInto(out *DatastoreFileshare) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ObjectMeta.DeepCopyInto(&out.ObjectMeta)
+	in.Spec.DeepCopyInto(&out.Spec)
+	in.Status.DeepCopyInto(&out.Status)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshare.
+func (in *DatastoreFileshare) DeepCopy() *DatastoreFileshare {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshare)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreFileshare) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareInitParameters) DeepCopyInto(out *DatastoreFileshareInitParameters) {
+	*out = *in
+	if in.AccountKeySecretRef != nil {
+		in, out := &in.AccountKeySecretRef, &out.AccountKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.SharedAccessSignatureSecretRef != nil {
+		in, out := &in.SharedAccessSignatureSecretRef, &out.SharedAccessSignatureSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.StorageFileshareID != nil {
+		in, out := &in.StorageFileshareID, &out.StorageFileshareID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageFileshareIDRef != nil {
+		in, out := &in.StorageFileshareIDRef, &out.StorageFileshareIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageFileshareIDSelector != nil {
+		in, out := &in.StorageFileshareIDSelector, &out.StorageFileshareIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareInitParameters.
+func (in *DatastoreFileshareInitParameters) DeepCopy() *DatastoreFileshareInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareList) DeepCopyInto(out *DatastoreFileshareList) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	if in.Items != nil {
+		in, out := &in.Items, &out.Items
+		*out = make([]DatastoreFileshare, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareList.
+func (in *DatastoreFileshareList) DeepCopy() *DatastoreFileshareList {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareList)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *DatastoreFileshareList) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareObservation) DeepCopyInto(out *DatastoreFileshareObservation) {
+	*out = *in
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.IsDefault != nil {
+		in, out := &in.IsDefault, &out.IsDefault
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageFileshareID != nil {
+		in, out := &in.StorageFileshareID, &out.StorageFileshareID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareObservation.
+func (in *DatastoreFileshareObservation) DeepCopy() *DatastoreFileshareObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareParameters) DeepCopyInto(out *DatastoreFileshareParameters) {
+	*out = *in
+	if in.AccountKeySecretRef != nil {
+		in, out := &in.AccountKeySecretRef, &out.AccountKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ServiceDataIdentity != nil {
+		in, out := &in.ServiceDataIdentity, &out.ServiceDataIdentity
+		*out = new(string)
+		**out = **in
+	}
+	if in.SharedAccessSignatureSecretRef != nil {
+		in, out := &in.SharedAccessSignatureSecretRef, &out.SharedAccessSignatureSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.StorageFileshareID != nil {
+		in, out := &in.StorageFileshareID, &out.StorageFileshareID
+		*out = new(string)
+		**out = **in
+	}
+	if in.StorageFileshareIDRef != nil {
+		in, out := &in.StorageFileshareIDRef, &out.StorageFileshareIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.StorageFileshareIDSelector != nil {
+		in, out := &in.StorageFileshareIDSelector, &out.StorageFileshareIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+	if in.WorkspaceID != nil {
+		in, out := &in.WorkspaceID, &out.WorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+	if in.WorkspaceIDRef != nil {
+		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.WorkspaceIDSelector != nil {
+		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareParameters.
+func (in *DatastoreFileshareParameters) DeepCopy() *DatastoreFileshareParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareSpec) DeepCopyInto(out *DatastoreFileshareSpec) {
+	*out = *in
+	in.ManagedResourceSpec.DeepCopyInto(&out.ManagedResourceSpec)
+	in.ForProvider.DeepCopyInto(&out.ForProvider)
+	in.InitProvider.DeepCopyInto(&out.InitProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareSpec.
+func (in *DatastoreFileshareSpec) DeepCopy() *DatastoreFileshareSpec {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareSpec)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *DatastoreFileshareStatus) DeepCopyInto(out *DatastoreFileshareStatus) {
+	*out = *in
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
+	in.AtProvider.DeepCopyInto(&out.AtProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DatastoreFileshareStatus.
+func (in *DatastoreFileshareStatus) DeepCopy() *DatastoreFileshareStatus {
+	if in == nil {
+		return nil
+	}
+	out := new(DatastoreFileshareStatus)
 	in.DeepCopyInto(out)
 	return out
 }
@@ -2159,12 +3110,12 @@ func (in *EncryptionInitParameters) DeepCopyInto(out *EncryptionInitParameters) 
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityID != nil {
@@ -2174,12 +3125,12 @@ func (in *EncryptionInitParameters) DeepCopyInto(out *EncryptionInitParameters) 
 	}
 	if in.UserAssignedIdentityIDRef != nil {
 		in, out := &in.UserAssignedIdentityIDRef, &out.UserAssignedIdentityIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityIDSelector != nil {
 		in, out := &in.UserAssignedIdentityIDSelector, &out.UserAssignedIdentityIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2239,12 +3190,12 @@ func (in *EncryptionParameters) DeepCopyInto(out *EncryptionParameters) {
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityID != nil {
@@ -2254,12 +3205,12 @@ func (in *EncryptionParameters) DeepCopyInto(out *EncryptionParameters) {
 	}
 	if in.UserAssignedIdentityIDRef != nil {
 		in, out := &in.UserAssignedIdentityIDRef, &out.UserAssignedIdentityIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityIDSelector != nil {
 		in, out := &in.UserAssignedIdentityIDSelector, &out.UserAssignedIdentityIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2380,14 +3331,14 @@ func (in *IdentityInitParameters) DeepCopyInto(out *IdentityInitParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -2464,14 +3415,14 @@ func (in *IdentityParameters) DeepCopyInto(out *IdentityParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -2487,6 +3438,455 @@ func (in *IdentityParameters) DeepCopy() *IdentityParameters {
 		return nil
 	}
 	out := new(IdentityParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceCluster) DeepCopyInto(out *InferenceCluster) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ObjectMeta.DeepCopyInto(&out.ObjectMeta)
+	in.Spec.DeepCopyInto(&out.Spec)
+	in.Status.DeepCopyInto(&out.Status)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceCluster.
+func (in *InferenceCluster) DeepCopy() *InferenceCluster {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceCluster)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *InferenceCluster) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterIdentityInitParameters) DeepCopyInto(out *InferenceClusterIdentityInitParameters) {
+	*out = *in
+	if in.IdentityIds != nil {
+		in, out := &in.IdentityIds, &out.IdentityIds
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.IdentityIdsRefs != nil {
+		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
+		*out = make([]v2.NamespacedReference, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.IdentityIdsSelector != nil {
+		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Type != nil {
+		in, out := &in.Type, &out.Type
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterIdentityInitParameters.
+func (in *InferenceClusterIdentityInitParameters) DeepCopy() *InferenceClusterIdentityInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterIdentityInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterIdentityObservation) DeepCopyInto(out *InferenceClusterIdentityObservation) {
+	*out = *in
+	if in.IdentityIds != nil {
+		in, out := &in.IdentityIds, &out.IdentityIds
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.PrincipalID != nil {
+		in, out := &in.PrincipalID, &out.PrincipalID
+		*out = new(string)
+		**out = **in
+	}
+	if in.TenantID != nil {
+		in, out := &in.TenantID, &out.TenantID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Type != nil {
+		in, out := &in.Type, &out.Type
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterIdentityObservation.
+func (in *InferenceClusterIdentityObservation) DeepCopy() *InferenceClusterIdentityObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterIdentityObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterIdentityParameters) DeepCopyInto(out *InferenceClusterIdentityParameters) {
+	*out = *in
+	if in.IdentityIds != nil {
+		in, out := &in.IdentityIds, &out.IdentityIds
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.IdentityIdsRefs != nil {
+		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
+		*out = make([]v2.NamespacedReference, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.IdentityIdsSelector != nil {
+		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Type != nil {
+		in, out := &in.Type, &out.Type
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterIdentityParameters.
+func (in *InferenceClusterIdentityParameters) DeepCopy() *InferenceClusterIdentityParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterIdentityParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterInitParameters) DeepCopyInto(out *InferenceClusterInitParameters) {
+	*out = *in
+	if in.ClusterPurpose != nil {
+		in, out := &in.ClusterPurpose, &out.ClusterPurpose
+		*out = new(string)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.Identity != nil {
+		in, out := &in.Identity, &out.Identity
+		*out = new(InferenceClusterIdentityInitParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.KubernetesClusterID != nil {
+		in, out := &in.KubernetesClusterID, &out.KubernetesClusterID
+		*out = new(string)
+		**out = **in
+	}
+	if in.KubernetesClusterIDRef != nil {
+		in, out := &in.KubernetesClusterIDRef, &out.KubernetesClusterIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.KubernetesClusterIDSelector != nil {
+		in, out := &in.KubernetesClusterIDSelector, &out.KubernetesClusterIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Location != nil {
+		in, out := &in.Location, &out.Location
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSL != nil {
+		in, out := &in.SSL, &out.SSL
+		*out = new(SSLInitParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterInitParameters.
+func (in *InferenceClusterInitParameters) DeepCopy() *InferenceClusterInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterList) DeepCopyInto(out *InferenceClusterList) {
+	*out = *in
+	out.TypeMeta = in.TypeMeta
+	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	if in.Items != nil {
+		in, out := &in.Items, &out.Items
+		*out = make([]InferenceCluster, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterList.
+func (in *InferenceClusterList) DeepCopy() *InferenceClusterList {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterList)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+func (in *InferenceClusterList) DeepCopyObject() runtime.Object {
+	if c := in.DeepCopy(); c != nil {
+		return c
+	}
+	return nil
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterObservation) DeepCopyInto(out *InferenceClusterObservation) {
+	*out = *in
+	if in.ClusterPurpose != nil {
+		in, out := &in.ClusterPurpose, &out.ClusterPurpose
+		*out = new(string)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Identity != nil {
+		in, out := &in.Identity, &out.Identity
+		*out = new(InferenceClusterIdentityObservation)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.KubernetesClusterID != nil {
+		in, out := &in.KubernetesClusterID, &out.KubernetesClusterID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Location != nil {
+		in, out := &in.Location, &out.Location
+		*out = new(string)
+		**out = **in
+	}
+	if in.MachineLearningWorkspaceID != nil {
+		in, out := &in.MachineLearningWorkspaceID, &out.MachineLearningWorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSL != nil {
+		in, out := &in.SSL, &out.SSL
+		*out = new(SSLObservation)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterObservation.
+func (in *InferenceClusterObservation) DeepCopy() *InferenceClusterObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterParameters) DeepCopyInto(out *InferenceClusterParameters) {
+	*out = *in
+	if in.ClusterPurpose != nil {
+		in, out := &in.ClusterPurpose, &out.ClusterPurpose
+		*out = new(string)
+		**out = **in
+	}
+	if in.Description != nil {
+		in, out := &in.Description, &out.Description
+		*out = new(string)
+		**out = **in
+	}
+	if in.Identity != nil {
+		in, out := &in.Identity, &out.Identity
+		*out = new(InferenceClusterIdentityParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.KubernetesClusterID != nil {
+		in, out := &in.KubernetesClusterID, &out.KubernetesClusterID
+		*out = new(string)
+		**out = **in
+	}
+	if in.KubernetesClusterIDRef != nil {
+		in, out := &in.KubernetesClusterIDRef, &out.KubernetesClusterIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.KubernetesClusterIDSelector != nil {
+		in, out := &in.KubernetesClusterIDSelector, &out.KubernetesClusterIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Location != nil {
+		in, out := &in.Location, &out.Location
+		*out = new(string)
+		**out = **in
+	}
+	if in.MachineLearningWorkspaceID != nil {
+		in, out := &in.MachineLearningWorkspaceID, &out.MachineLearningWorkspaceID
+		*out = new(string)
+		**out = **in
+	}
+	if in.MachineLearningWorkspaceIDRef != nil {
+		in, out := &in.MachineLearningWorkspaceIDRef, &out.MachineLearningWorkspaceIDRef
+		*out = new(v2.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.MachineLearningWorkspaceIDSelector != nil {
+		in, out := &in.MachineLearningWorkspaceIDSelector, &out.MachineLearningWorkspaceIDSelector
+		*out = new(v2.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.SSL != nil {
+		in, out := &in.SSL, &out.SSL
+		*out = new(SSLParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Tags != nil {
+		in, out := &in.Tags, &out.Tags
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterParameters.
+func (in *InferenceClusterParameters) DeepCopy() *InferenceClusterParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterSpec) DeepCopyInto(out *InferenceClusterSpec) {
+	*out = *in
+	in.ManagedResourceSpec.DeepCopyInto(&out.ManagedResourceSpec)
+	in.ForProvider.DeepCopyInto(&out.ForProvider)
+	in.InitProvider.DeepCopyInto(&out.InitProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterSpec.
+func (in *InferenceClusterSpec) DeepCopy() *InferenceClusterSpec {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterSpec)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *InferenceClusterStatus) DeepCopyInto(out *InferenceClusterStatus) {
+	*out = *in
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
+	in.AtProvider.DeepCopyInto(&out.AtProvider)
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new InferenceClusterStatus.
+func (in *InferenceClusterStatus) DeepCopy() *InferenceClusterStatus {
+	if in == nil {
+		return nil
+	}
+	out := new(InferenceClusterStatus)
 	in.DeepCopyInto(out)
 	return out
 }
@@ -2554,9 +3954,9 @@ func (in *ManagedNetworkParameters) DeepCopy() *ManagedNetworkParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SSHInitParameters) DeepCopyInto(out *SSHInitParameters) {
 	*out = *in
-	if in.AdminPassword != nil {
-		in, out := &in.AdminPassword, &out.AdminPassword
-		*out = new(string)
+	if in.AdminPasswordSecretRef != nil {
+		in, out := &in.AdminPasswordSecretRef, &out.AdminPasswordSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.AdminUsername != nil {
@@ -2584,11 +3984,6 @@ func (in *SSHInitParameters) DeepCopy() *SSHInitParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SSHObservation) DeepCopyInto(out *SSHObservation) {
 	*out = *in
-	if in.AdminPassword != nil {
-		in, out := &in.AdminPassword, &out.AdminPassword
-		*out = new(string)
-		**out = **in
-	}
 	if in.AdminUsername != nil {
 		in, out := &in.AdminUsername, &out.AdminUsername
 		*out = new(string)
@@ -2614,9 +4009,9 @@ func (in *SSHObservation) DeepCopy() *SSHObservation {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SSHParameters) DeepCopyInto(out *SSHParameters) {
 	*out = *in
-	if in.AdminPassword != nil {
-		in, out := &in.AdminPassword, &out.AdminPassword
-		*out = new(string)
+	if in.AdminPasswordSecretRef != nil {
+		in, out := &in.AdminPasswordSecretRef, &out.AdminPasswordSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.AdminUsername != nil {
@@ -2637,6 +4032,121 @@ func (in *SSHParameters) DeepCopy() *SSHParameters {
 		return nil
 	}
 	out := new(SSHParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *SSLInitParameters) DeepCopyInto(out *SSLInitParameters) {
+	*out = *in
+	if in.CNAME != nil {
+		in, out := &in.CNAME, &out.CNAME
+		*out = new(string)
+		**out = **in
+	}
+	if in.Cert != nil {
+		in, out := &in.Cert, &out.Cert
+		*out = new(string)
+		**out = **in
+	}
+	if in.KeySecretRef != nil {
+		in, out := &in.KeySecretRef, &out.KeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.LeafDomainLabel != nil {
+		in, out := &in.LeafDomainLabel, &out.LeafDomainLabel
+		*out = new(string)
+		**out = **in
+	}
+	if in.OverwriteExistingDomain != nil {
+		in, out := &in.OverwriteExistingDomain, &out.OverwriteExistingDomain
+		*out = new(bool)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SSLInitParameters.
+func (in *SSLInitParameters) DeepCopy() *SSLInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(SSLInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *SSLObservation) DeepCopyInto(out *SSLObservation) {
+	*out = *in
+	if in.CNAME != nil {
+		in, out := &in.CNAME, &out.CNAME
+		*out = new(string)
+		**out = **in
+	}
+	if in.Cert != nil {
+		in, out := &in.Cert, &out.Cert
+		*out = new(string)
+		**out = **in
+	}
+	if in.LeafDomainLabel != nil {
+		in, out := &in.LeafDomainLabel, &out.LeafDomainLabel
+		*out = new(string)
+		**out = **in
+	}
+	if in.OverwriteExistingDomain != nil {
+		in, out := &in.OverwriteExistingDomain, &out.OverwriteExistingDomain
+		*out = new(bool)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SSLObservation.
+func (in *SSLObservation) DeepCopy() *SSLObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(SSLObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *SSLParameters) DeepCopyInto(out *SSLParameters) {
+	*out = *in
+	if in.CNAME != nil {
+		in, out := &in.CNAME, &out.CNAME
+		*out = new(string)
+		**out = **in
+	}
+	if in.Cert != nil {
+		in, out := &in.Cert, &out.Cert
+		*out = new(string)
+		**out = **in
+	}
+	if in.KeySecretRef != nil {
+		in, out := &in.KeySecretRef, &out.KeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.LeafDomainLabel != nil {
+		in, out := &in.LeafDomainLabel, &out.LeafDomainLabel
+		*out = new(string)
+		**out = **in
+	}
+	if in.OverwriteExistingDomain != nil {
+		in, out := &in.OverwriteExistingDomain, &out.OverwriteExistingDomain
+		*out = new(bool)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SSLParameters.
+func (in *SSLParameters) DeepCopy() *SSLParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(SSLParameters)
 	in.DeepCopyInto(out)
 	return out
 }
@@ -2746,12 +4256,12 @@ func (in *ServerlessComputeInitParameters) DeepCopyInto(out *ServerlessComputeIn
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2806,12 +4316,12 @@ func (in *ServerlessComputeParameters) DeepCopyInto(out *ServerlessComputeParame
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2986,12 +4496,12 @@ func (in *SynapseSparkInitParameters) DeepCopyInto(out *SynapseSparkInitParamete
 	}
 	if in.SynapseSparkPoolIDRef != nil {
 		in, out := &in.SynapseSparkPoolIDRef, &out.SynapseSparkPoolIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SynapseSparkPoolIDSelector != nil {
 		in, out := &in.SynapseSparkPoolIDSelector, &out.SynapseSparkPoolIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -3150,12 +4660,12 @@ func (in *SynapseSparkParameters) DeepCopyInto(out *SynapseSparkParameters) {
 	}
 	if in.MachineLearningWorkspaceIDRef != nil {
 		in, out := &in.MachineLearningWorkspaceIDRef, &out.MachineLearningWorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MachineLearningWorkspaceIDSelector != nil {
 		in, out := &in.MachineLearningWorkspaceIDSelector, &out.MachineLearningWorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SynapseSparkPoolID != nil {
@@ -3165,12 +4675,12 @@ func (in *SynapseSparkParameters) DeepCopyInto(out *SynapseSparkParameters) {
 	}
 	if in.SynapseSparkPoolIDRef != nil {
 		in, out := &in.SynapseSparkPoolIDRef, &out.SynapseSparkPoolIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SynapseSparkPoolIDSelector != nil {
 		in, out := &in.SynapseSparkPoolIDSelector, &out.SynapseSparkPoolIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -3222,7 +4732,7 @@ func (in *SynapseSparkSpec) DeepCopy() *SynapseSparkSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SynapseSparkStatus) DeepCopyInto(out *SynapseSparkStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -3273,12 +4783,12 @@ func (in *WorkspaceEncryptionInitParameters) DeepCopyInto(out *WorkspaceEncrypti
 	}
 	if in.KeyIDRef != nil {
 		in, out := &in.KeyIDRef, &out.KeyIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyIDSelector != nil {
 		in, out := &in.KeyIDSelector, &out.KeyIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultID != nil {
@@ -3288,12 +4798,12 @@ func (in *WorkspaceEncryptionInitParameters) DeepCopyInto(out *WorkspaceEncrypti
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityID != nil {
@@ -3303,12 +4813,12 @@ func (in *WorkspaceEncryptionInitParameters) DeepCopyInto(out *WorkspaceEncrypti
 	}
 	if in.UserAssignedIdentityIDRef != nil {
 		in, out := &in.UserAssignedIdentityIDRef, &out.UserAssignedIdentityIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityIDSelector != nil {
 		in, out := &in.UserAssignedIdentityIDSelector, &out.UserAssignedIdentityIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -3363,12 +4873,12 @@ func (in *WorkspaceEncryptionParameters) DeepCopyInto(out *WorkspaceEncryptionPa
 	}
 	if in.KeyIDRef != nil {
 		in, out := &in.KeyIDRef, &out.KeyIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyIDSelector != nil {
 		in, out := &in.KeyIDSelector, &out.KeyIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultID != nil {
@@ -3378,12 +4888,12 @@ func (in *WorkspaceEncryptionParameters) DeepCopyInto(out *WorkspaceEncryptionPa
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityID != nil {
@@ -3393,12 +4903,12 @@ func (in *WorkspaceEncryptionParameters) DeepCopyInto(out *WorkspaceEncryptionPa
 	}
 	if in.UserAssignedIdentityIDRef != nil {
 		in, out := &in.UserAssignedIdentityIDRef, &out.UserAssignedIdentityIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserAssignedIdentityIDSelector != nil {
 		in, out := &in.UserAssignedIdentityIDSelector, &out.UserAssignedIdentityIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -3429,14 +4939,14 @@ func (in *WorkspaceIdentityInitParameters) DeepCopyInto(out *WorkspaceIdentityIn
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -3513,14 +5023,14 @@ func (in *WorkspaceIdentityParameters) DeepCopyInto(out *WorkspaceIdentityParame
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -3550,12 +5060,12 @@ func (in *WorkspaceInitParameters) DeepCopyInto(out *WorkspaceInitParameters) {
 	}
 	if in.ApplicationInsightsIDRef != nil {
 		in, out := &in.ApplicationInsightsIDRef, &out.ApplicationInsightsIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ApplicationInsightsIDSelector != nil {
 		in, out := &in.ApplicationInsightsIDSelector, &out.ApplicationInsightsIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryID != nil {
@@ -3605,12 +5115,12 @@ func (in *WorkspaceInitParameters) DeepCopyInto(out *WorkspaceInitParameters) {
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Kind != nil {
@@ -3635,12 +5145,12 @@ func (in *WorkspaceInitParameters) DeepCopyInto(out *WorkspaceInitParameters) {
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicNetworkAccessEnabled != nil {
@@ -3663,6 +5173,11 @@ func (in *WorkspaceInitParameters) DeepCopyInto(out *WorkspaceInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.StorageAccountAccessType != nil {
+		in, out := &in.StorageAccountAccessType, &out.StorageAccountAccessType
+		*out = new(string)
+		**out = **in
+	}
 	if in.StorageAccountID != nil {
 		in, out := &in.StorageAccountID, &out.StorageAccountID
 		*out = new(string)
@@ -3670,12 +5185,12 @@ func (in *WorkspaceInitParameters) DeepCopyInto(out *WorkspaceInitParameters) {
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -3926,6 +5441,11 @@ func (in *WorkspaceObservation) DeepCopyInto(out *WorkspaceObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.StorageAccountAccessType != nil {
+		in, out := &in.StorageAccountAccessType, &out.StorageAccountAccessType
+		*out = new(string)
+		**out = **in
+	}
 	if in.StorageAccountID != nil {
 		in, out := &in.StorageAccountID, &out.StorageAccountID
 		*out = new(string)
@@ -4093,12 +5613,12 @@ func (in *WorkspaceOutboundRuleFqdnParameters) DeepCopyInto(out *WorkspaceOutbou
 	}
 	if in.WorkspaceIDRef != nil {
 		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceIDSelector != nil {
 		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -4134,7 +5654,7 @@ func (in *WorkspaceOutboundRuleFqdnSpec) DeepCopy() *WorkspaceOutboundRuleFqdnSp
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WorkspaceOutboundRuleFqdnStatus) DeepCopyInto(out *WorkspaceOutboundRuleFqdnStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -4185,12 +5705,12 @@ func (in *WorkspaceOutboundRulePrivateEndpointInitParameters) DeepCopyInto(out *
 	}
 	if in.ServiceResourceIDRef != nil {
 		in, out := &in.ServiceResourceIDRef, &out.ServiceResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceResourceIDSelector != nil {
 		in, out := &in.ServiceResourceIDSelector, &out.ServiceResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SparkEnabled != nil {
@@ -4297,12 +5817,12 @@ func (in *WorkspaceOutboundRulePrivateEndpointParameters) DeepCopyInto(out *Work
 	}
 	if in.ServiceResourceIDRef != nil {
 		in, out := &in.ServiceResourceIDRef, &out.ServiceResourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceResourceIDSelector != nil {
 		in, out := &in.ServiceResourceIDSelector, &out.ServiceResourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SparkEnabled != nil {
@@ -4322,12 +5842,12 @@ func (in *WorkspaceOutboundRulePrivateEndpointParameters) DeepCopyInto(out *Work
 	}
 	if in.WorkspaceIDRef != nil {
 		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceIDSelector != nil {
 		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -4363,7 +5883,7 @@ func (in *WorkspaceOutboundRulePrivateEndpointSpec) DeepCopy() *WorkspaceOutboun
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WorkspaceOutboundRulePrivateEndpointStatus) DeepCopyInto(out *WorkspaceOutboundRulePrivateEndpointStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -4531,12 +6051,12 @@ func (in *WorkspaceOutboundRuleServiceTagParameters) DeepCopyInto(out *Workspace
 	}
 	if in.WorkspaceIDRef != nil {
 		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceIDSelector != nil {
 		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -4572,7 +6092,7 @@ func (in *WorkspaceOutboundRuleServiceTagSpec) DeepCopy() *WorkspaceOutboundRule
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WorkspaceOutboundRuleServiceTagStatus) DeepCopyInto(out *WorkspaceOutboundRuleServiceTagStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -4596,12 +6116,12 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 	}
 	if in.ApplicationInsightsIDRef != nil {
 		in, out := &in.ApplicationInsightsIDRef, &out.ApplicationInsightsIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ApplicationInsightsIDSelector != nil {
 		in, out := &in.ApplicationInsightsIDSelector, &out.ApplicationInsightsIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryID != nil {
@@ -4651,12 +6171,12 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 	}
 	if in.KeyVaultIDRef != nil {
 		in, out := &in.KeyVaultIDRef, &out.KeyVaultIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultIDSelector != nil {
 		in, out := &in.KeyVaultIDSelector, &out.KeyVaultIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Kind != nil {
@@ -4681,12 +6201,12 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 	}
 	if in.PrimaryUserAssignedIdentityRef != nil {
 		in, out := &in.PrimaryUserAssignedIdentityRef, &out.PrimaryUserAssignedIdentityRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrimaryUserAssignedIdentitySelector != nil {
 		in, out := &in.PrimaryUserAssignedIdentitySelector, &out.PrimaryUserAssignedIdentitySelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicNetworkAccessEnabled != nil {
@@ -4701,12 +6221,12 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServerlessCompute != nil {
@@ -4724,6 +6244,11 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.StorageAccountAccessType != nil {
+		in, out := &in.StorageAccountAccessType, &out.StorageAccountAccessType
+		*out = new(string)
+		**out = **in
+	}
 	if in.StorageAccountID != nil {
 		in, out := &in.StorageAccountID, &out.StorageAccountID
 		*out = new(string)
@@ -4731,12 +6256,12 @@ func (in *WorkspaceParameters) DeepCopyInto(out *WorkspaceParameters) {
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -4793,7 +6318,7 @@ func (in *WorkspaceSpec) DeepCopy() *WorkspaceSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WorkspaceStatus) DeepCopyInto(out *WorkspaceStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 

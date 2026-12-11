@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AzureActiveDirectoryAdministratorInitParameters struct {
@@ -116,12 +116,12 @@ type MSSQLManagedInstanceInitParameters struct {
 	AdministratorLogin *string `json:"administratorLogin,omitempty" tf:"administrator_login,omitempty"`
 
 	// The password associated with the administrator_login user. Needs to comply with Azure's Password Policy
-	AdministratorLoginPasswordSecretRef *v1.SecretKeySelector `json:"administratorLoginPasswordSecretRef,omitempty" tf:"-"`
+	AdministratorLoginPasswordSecretRef *v2.SecretKeySelector `json:"administratorLoginPasswordSecretRef,omitempty" tf:"-"`
 
 	// An azure_active_directory_administrator block as defined below.
 	AzureActiveDirectoryAdministrator []AzureActiveDirectoryAdministratorInitParameters `json:"azureActiveDirectoryAdministrator,omitempty" tf:"azure_active_directory_administrator,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be collated. Default value is SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
+	// Specifies how the SQL Managed Instance will be collated. Defaults to SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
 	Collation *string `json:"collation,omitempty" tf:"collation,omitempty"`
 
 	// The ID of the SQL Managed Instance which will share the DNS zone. This is a prerequisite for creating an azurerm_sql_managed_instance_failover_group. Setting this after creation forces a new resource to be created.
@@ -131,14 +131,17 @@ type MSSQLManagedInstanceInitParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate dnsZonePartnerId.
 	// +kubebuilder:validation:Optional
-	DNSZonePartnerIDRef *v1.Reference `json:"dnsZonePartnerIdRef,omitempty" tf:"-"`
+	DNSZonePartnerIDRef *v2.Reference `json:"dnsZonePartnerIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate dnsZonePartnerId.
 	// +kubebuilder:validation:Optional
-	DNSZonePartnerIDSelector *v1.Selector `json:"dnsZonePartnerIdSelector,omitempty" tf:"-"`
+	DNSZonePartnerIDSelector *v2.Selector `json:"dnsZonePartnerIdSelector,omitempty" tf:"-"`
 
 	// Specifies the internal format of the SQL Managed Instance databases specific to the SQL engine version. Possible values are AlwaysUpToDate and SQLServer2022. Defaults to SQLServer2022.
 	DatabaseFormat *string `json:"databaseFormat,omitempty" tf:"database_format,omitempty"`
+
+	// Specifies whether the SQL Managed Instance should use the Next-gen General Purpose service tier. Defaults to false.
+	GeneralPurposeV2Enabled *bool `json:"generalPurposeV2Enabled,omitempty" tf:"general_purpose_v2_enabled,omitempty"`
 
 	// Specifies the hybrid secondary usage for disaster recovery of the SQL Managed Instance. Possible values are Active and Passive. Defaults to Active.
 	HybridSecondaryUsage *string `json:"hybridSecondaryUsage,omitempty" tf:"hybrid_secondary_usage,omitempty"`
@@ -158,20 +161,23 @@ type MSSQLManagedInstanceInitParameters struct {
 	// The Minimum TLS Version. Default value is 1.2 Valid values include 1.0, 1.1, 1.2.
 	MinimumTLSVersion *string `json:"minimumTlsVersion,omitempty" tf:"minimum_tls_version,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be accessed. Default value is Default. Valid values include Default, Proxy, and Redirect.
+	// Specifies how the SQL Managed Instance will be accessed. Defaults to Default. Possible values are Default, Proxy, and Redirect.
 	ProxyOverride *string `json:"proxyOverride,omitempty" tf:"proxy_override,omitempty"`
 
-	// Is the public data endpoint enabled? Default value is false.
+	// Is the public data endpoint enabled? Defaults to false.
 	PublicDataEndpointEnabled *bool `json:"publicDataEndpointEnabled,omitempty" tf:"public_data_endpoint_enabled,omitempty"`
 
 	// The service principal type. The only possible value is SystemAssigned.
 	ServicePrincipalType *string `json:"servicePrincipalType,omitempty" tf:"service_principal_type,omitempty"`
 
-	// Specifies the SKU Name for the SQL Managed Instance. Valid values include GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
+	// Specifies the SKU Name for the SQL Managed Instance. Possible values are GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
 	// Specifies the storage account type used to store backups for this database. Possible values are GRS, GZRS, LRS, and ZRS. Defaults to GRS.
 	StorageAccountType *string `json:"storageAccountType,omitempty" tf:"storage_account_type,omitempty"`
+
+	// The storage IOPS for the SQL Managed Instance. Possible values are between 300 and 80000. This can only be specified when general_purpose_v2_enabled is true.
+	StorageIops *float64 `json:"storageIops,omitempty" tf:"storage_iops,omitempty"`
 
 	// Maximum storage space for the SQL Managed instance. This should be a multiple of 32 (GB).
 	StorageSizeInGb *float64 `json:"storageSizeInGb,omitempty" tf:"storage_size_in_gb,omitempty"`
@@ -183,23 +189,23 @@ type MSSQLManagedInstanceInitParameters struct {
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the resource.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The TimeZone ID that the SQL Managed Instance will be operating in. Default value is UTC. Changing this forces a new resource to be created.
+	// The TimeZone ID that the SQL Managed Instance will be operating in. Defaults to UTC. Changing this forces a new resource to be created.
 	TimezoneID *string `json:"timezoneId,omitempty" tf:"timezone_id,omitempty"`
 
 	// Number of cores that should be assigned to the SQL Managed Instance. Values can be 8, 16, or 24 for Gen4 SKUs, or 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96 or 128 for Gen5 SKUs.
 	Vcores *float64 `json:"vcores,omitempty" tf:"vcores,omitempty"`
 
-	// Specifies whether or not the SQL Managed Instance is zone redundant. Defaults to false.
+	// Specifies whether the SQL Managed Instance is zone redundant. Defaults to false.
 	ZoneRedundantEnabled *bool `json:"zoneRedundantEnabled,omitempty" tf:"zone_redundant_enabled,omitempty"`
 }
 
@@ -211,7 +217,7 @@ type MSSQLManagedInstanceObservation struct {
 	// An azure_active_directory_administrator block as defined below.
 	AzureActiveDirectoryAdministrator []AzureActiveDirectoryAdministratorObservation `json:"azureActiveDirectoryAdministrator,omitempty" tf:"azure_active_directory_administrator,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be collated. Default value is SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
+	// Specifies how the SQL Managed Instance will be collated. Defaults to SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
 	Collation *string `json:"collation,omitempty" tf:"collation,omitempty"`
 
 	// The Dns Zone where the SQL Managed Instance is located.
@@ -225,6 +231,9 @@ type MSSQLManagedInstanceObservation struct {
 
 	// The fully qualified domain name of the Azure Managed SQL Instance
 	Fqdn *string `json:"fqdn,omitempty" tf:"fqdn,omitempty"`
+
+	// Specifies whether the SQL Managed Instance should use the Next-gen General Purpose service tier. Defaults to false.
+	GeneralPurposeV2Enabled *bool `json:"generalPurposeV2Enabled,omitempty" tf:"general_purpose_v2_enabled,omitempty"`
 
 	// Specifies the hybrid secondary usage for disaster recovery of the SQL Managed Instance. Possible values are Active and Passive. Defaults to Active.
 	HybridSecondaryUsage *string `json:"hybridSecondaryUsage,omitempty" tf:"hybrid_secondary_usage,omitempty"`
@@ -247,10 +256,10 @@ type MSSQLManagedInstanceObservation struct {
 	// The Minimum TLS Version. Default value is 1.2 Valid values include 1.0, 1.1, 1.2.
 	MinimumTLSVersion *string `json:"minimumTlsVersion,omitempty" tf:"minimum_tls_version,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be accessed. Default value is Default. Valid values include Default, Proxy, and Redirect.
+	// Specifies how the SQL Managed Instance will be accessed. Defaults to Default. Possible values are Default, Proxy, and Redirect.
 	ProxyOverride *string `json:"proxyOverride,omitempty" tf:"proxy_override,omitempty"`
 
-	// Is the public data endpoint enabled? Default value is false.
+	// Is the public data endpoint enabled? Defaults to false.
 	PublicDataEndpointEnabled *bool `json:"publicDataEndpointEnabled,omitempty" tf:"public_data_endpoint_enabled,omitempty"`
 
 	// The name of the resource group in which to create the SQL Managed Instance. Changing this forces a new resource to be created.
@@ -259,11 +268,14 @@ type MSSQLManagedInstanceObservation struct {
 	// The service principal type. The only possible value is SystemAssigned.
 	ServicePrincipalType *string `json:"servicePrincipalType,omitempty" tf:"service_principal_type,omitempty"`
 
-	// Specifies the SKU Name for the SQL Managed Instance. Valid values include GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
+	// Specifies the SKU Name for the SQL Managed Instance. Possible values are GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
 	// Specifies the storage account type used to store backups for this database. Possible values are GRS, GZRS, LRS, and ZRS. Defaults to GRS.
 	StorageAccountType *string `json:"storageAccountType,omitempty" tf:"storage_account_type,omitempty"`
+
+	// The storage IOPS for the SQL Managed Instance. Possible values are between 300 and 80000. This can only be specified when general_purpose_v2_enabled is true.
+	StorageIops *float64 `json:"storageIops,omitempty" tf:"storage_iops,omitempty"`
 
 	// Maximum storage space for the SQL Managed instance. This should be a multiple of 32 (GB).
 	StorageSizeInGb *float64 `json:"storageSizeInGb,omitempty" tf:"storage_size_in_gb,omitempty"`
@@ -275,13 +287,13 @@ type MSSQLManagedInstanceObservation struct {
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The TimeZone ID that the SQL Managed Instance will be operating in. Default value is UTC. Changing this forces a new resource to be created.
+	// The TimeZone ID that the SQL Managed Instance will be operating in. Defaults to UTC. Changing this forces a new resource to be created.
 	TimezoneID *string `json:"timezoneId,omitempty" tf:"timezone_id,omitempty"`
 
 	// Number of cores that should be assigned to the SQL Managed Instance. Values can be 8, 16, or 24 for Gen4 SKUs, or 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96 or 128 for Gen5 SKUs.
 	Vcores *float64 `json:"vcores,omitempty" tf:"vcores,omitempty"`
 
-	// Specifies whether or not the SQL Managed Instance is zone redundant. Defaults to false.
+	// Specifies whether the SQL Managed Instance is zone redundant. Defaults to false.
 	ZoneRedundantEnabled *bool `json:"zoneRedundantEnabled,omitempty" tf:"zone_redundant_enabled,omitempty"`
 }
 
@@ -293,13 +305,13 @@ type MSSQLManagedInstanceParameters struct {
 
 	// The password associated with the administrator_login user. Needs to comply with Azure's Password Policy
 	// +kubebuilder:validation:Optional
-	AdministratorLoginPasswordSecretRef *v1.SecretKeySelector `json:"administratorLoginPasswordSecretRef,omitempty" tf:"-"`
+	AdministratorLoginPasswordSecretRef *v2.SecretKeySelector `json:"administratorLoginPasswordSecretRef,omitempty" tf:"-"`
 
 	// An azure_active_directory_administrator block as defined below.
 	// +kubebuilder:validation:Optional
 	AzureActiveDirectoryAdministrator []AzureActiveDirectoryAdministratorParameters `json:"azureActiveDirectoryAdministrator,omitempty" tf:"azure_active_directory_administrator,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be collated. Default value is SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
+	// Specifies how the SQL Managed Instance will be collated. Defaults to SQL_Latin1_General_CP1_CI_AS. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	Collation *string `json:"collation,omitempty" tf:"collation,omitempty"`
 
@@ -311,15 +323,19 @@ type MSSQLManagedInstanceParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate dnsZonePartnerId.
 	// +kubebuilder:validation:Optional
-	DNSZonePartnerIDRef *v1.Reference `json:"dnsZonePartnerIdRef,omitempty" tf:"-"`
+	DNSZonePartnerIDRef *v2.Reference `json:"dnsZonePartnerIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate dnsZonePartnerId.
 	// +kubebuilder:validation:Optional
-	DNSZonePartnerIDSelector *v1.Selector `json:"dnsZonePartnerIdSelector,omitempty" tf:"-"`
+	DNSZonePartnerIDSelector *v2.Selector `json:"dnsZonePartnerIdSelector,omitempty" tf:"-"`
 
 	// Specifies the internal format of the SQL Managed Instance databases specific to the SQL engine version. Possible values are AlwaysUpToDate and SQLServer2022. Defaults to SQLServer2022.
 	// +kubebuilder:validation:Optional
 	DatabaseFormat *string `json:"databaseFormat,omitempty" tf:"database_format,omitempty"`
+
+	// Specifies whether the SQL Managed Instance should use the Next-gen General Purpose service tier. Defaults to false.
+	// +kubebuilder:validation:Optional
+	GeneralPurposeV2Enabled *bool `json:"generalPurposeV2Enabled,omitempty" tf:"general_purpose_v2_enabled,omitempty"`
 
 	// Specifies the hybrid secondary usage for disaster recovery of the SQL Managed Instance. Possible values are Active and Passive. Defaults to Active.
 	// +kubebuilder:validation:Optional
@@ -345,11 +361,11 @@ type MSSQLManagedInstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	MinimumTLSVersion *string `json:"minimumTlsVersion,omitempty" tf:"minimum_tls_version,omitempty"`
 
-	// Specifies how the SQL Managed Instance will be accessed. Default value is Default. Valid values include Default, Proxy, and Redirect.
+	// Specifies how the SQL Managed Instance will be accessed. Defaults to Default. Possible values are Default, Proxy, and Redirect.
 	// +kubebuilder:validation:Optional
 	ProxyOverride *string `json:"proxyOverride,omitempty" tf:"proxy_override,omitempty"`
 
-	// Is the public data endpoint enabled? Default value is false.
+	// Is the public data endpoint enabled? Defaults to false.
 	// +kubebuilder:validation:Optional
 	PublicDataEndpointEnabled *bool `json:"publicDataEndpointEnabled,omitempty" tf:"public_data_endpoint_enabled,omitempty"`
 
@@ -360,23 +376,27 @@ type MSSQLManagedInstanceParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The service principal type. The only possible value is SystemAssigned.
 	// +kubebuilder:validation:Optional
 	ServicePrincipalType *string `json:"servicePrincipalType,omitempty" tf:"service_principal_type,omitempty"`
 
-	// Specifies the SKU Name for the SQL Managed Instance. Valid values include GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
+	// Specifies the SKU Name for the SQL Managed Instance. Possible values are GP_Gen4, GP_Gen5, GP_Gen8IM, GP_Gen8IH, BC_Gen4, BC_Gen5, BC_Gen8IM or BC_Gen8IH.
 	// +kubebuilder:validation:Optional
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
 	// Specifies the storage account type used to store backups for this database. Possible values are GRS, GZRS, LRS, and ZRS. Defaults to GRS.
 	// +kubebuilder:validation:Optional
 	StorageAccountType *string `json:"storageAccountType,omitempty" tf:"storage_account_type,omitempty"`
+
+	// The storage IOPS for the SQL Managed Instance. Possible values are between 300 and 80000. This can only be specified when general_purpose_v2_enabled is true.
+	// +kubebuilder:validation:Optional
+	StorageIops *float64 `json:"storageIops,omitempty" tf:"storage_iops,omitempty"`
 
 	// Maximum storage space for the SQL Managed instance. This should be a multiple of 32 (GB).
 	// +kubebuilder:validation:Optional
@@ -390,18 +410,18 @@ type MSSQLManagedInstanceParameters struct {
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the resource.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The TimeZone ID that the SQL Managed Instance will be operating in. Default value is UTC. Changing this forces a new resource to be created.
+	// The TimeZone ID that the SQL Managed Instance will be operating in. Defaults to UTC. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	TimezoneID *string `json:"timezoneId,omitempty" tf:"timezone_id,omitempty"`
 
@@ -409,15 +429,15 @@ type MSSQLManagedInstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	Vcores *float64 `json:"vcores,omitempty" tf:"vcores,omitempty"`
 
-	// Specifies whether or not the SQL Managed Instance is zone redundant. Defaults to false.
+	// Specifies whether the SQL Managed Instance is zone redundant. Defaults to false.
 	// +kubebuilder:validation:Optional
 	ZoneRedundantEnabled *bool `json:"zoneRedundantEnabled,omitempty" tf:"zone_redundant_enabled,omitempty"`
 }
 
 // MSSQLManagedInstanceSpec defines the desired state of MSSQLManagedInstance
 type MSSQLManagedInstanceSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     MSSQLManagedInstanceParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   MSSQLManagedInstanceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -433,8 +453,8 @@ type MSSQLManagedInstanceSpec struct {
 
 // MSSQLManagedInstanceStatus defines the observed state of MSSQLManagedInstance.
 type MSSQLManagedInstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MSSQLManagedInstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MSSQLManagedInstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

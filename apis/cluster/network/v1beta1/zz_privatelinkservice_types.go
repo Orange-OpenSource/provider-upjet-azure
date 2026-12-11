@@ -10,15 +10,15 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type NATIPConfigurationInitParameters struct {
 
-	// Specifies the name which should be used for the NAT IP Configuration. Changing this forces a new resource to be created.
+	// Specifies the name which should be used for the NAT IP Configuration.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Is this is the Primary IP Configuration? Changing this forces a new resource to be created.
+	// Is this is the Primary IP Configuration?
 	Primary *bool `json:"primary,omitempty" tf:"primary,omitempty"`
 
 	// Specifies a Private Static IP Address for this IP Configuration.
@@ -34,19 +34,19 @@ type NATIPConfigurationInitParameters struct {
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type NATIPConfigurationObservation struct {
 
-	// Specifies the name which should be used for the NAT IP Configuration. Changing this forces a new resource to be created.
+	// Specifies the name which should be used for the NAT IP Configuration.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Is this is the Primary IP Configuration? Changing this forces a new resource to be created.
+	// Is this is the Primary IP Configuration?
 	Primary *bool `json:"primary,omitempty" tf:"primary,omitempty"`
 
 	// Specifies a Private Static IP Address for this IP Configuration.
@@ -61,11 +61,11 @@ type NATIPConfigurationObservation struct {
 
 type NATIPConfigurationParameters struct {
 
-	// Specifies the name which should be used for the NAT IP Configuration. Changing this forces a new resource to be created.
+	// Specifies the name which should be used for the NAT IP Configuration.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// Is this is the Primary IP Configuration? Changing this forces a new resource to be created.
+	// Is this is the Primary IP Configuration?
 	// +kubebuilder:validation:Optional
 	Primary *bool `json:"primary" tf:"primary,omitempty"`
 
@@ -85,11 +85,11 @@ type NATIPConfigurationParameters struct {
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type PrivateLinkServiceInitParameters struct {
@@ -101,7 +101,6 @@ type PrivateLinkServiceInitParameters struct {
 	// The destination IP address of the Private Link Service.
 	DestinationIPAddress *string `json:"destinationIpAddress,omitempty" tf:"destination_ip_address,omitempty"`
 
-	// Should the Private Link Service support the Proxy Protocol?
 	EnableProxyProtocol *bool `json:"enableProxyProtocol,omitempty" tf:"enable_proxy_protocol,omitempty"`
 
 	// List of FQDNs allowed for the Private Link Service.
@@ -116,6 +115,9 @@ type PrivateLinkServiceInitParameters struct {
 
 	// One or more (up to 8) nat_ip_configuration block as defined below.
 	NATIPConfiguration []NATIPConfigurationInitParameters `json:"natIpConfiguration,omitempty" tf:"nat_ip_configuration,omitempty"`
+
+	// Should the Private Link Service support the Proxy Protocol? Defaults to false.
+	ProxyProtocolEnabled *bool `json:"proxyProtocolEnabled,omitempty" tf:"proxy_protocol_enabled,omitempty"`
 
 	// A mapping of tags to assign to the resource.
 	// +mapType=granular
@@ -138,7 +140,6 @@ type PrivateLinkServiceObservation struct {
 	// The destination IP address of the Private Link Service.
 	DestinationIPAddress *string `json:"destinationIpAddress,omitempty" tf:"destination_ip_address,omitempty"`
 
-	// Should the Private Link Service support the Proxy Protocol?
 	EnableProxyProtocol *bool `json:"enableProxyProtocol,omitempty" tf:"enable_proxy_protocol,omitempty"`
 
 	// List of FQDNs allowed for the Private Link Service.
@@ -155,6 +156,9 @@ type PrivateLinkServiceObservation struct {
 
 	// One or more (up to 8) nat_ip_configuration block as defined below.
 	NATIPConfiguration []NATIPConfigurationObservation `json:"natIpConfiguration,omitempty" tf:"nat_ip_configuration,omitempty"`
+
+	// Should the Private Link Service support the Proxy Protocol? Defaults to false.
+	ProxyProtocolEnabled *bool `json:"proxyProtocolEnabled,omitempty" tf:"proxy_protocol_enabled,omitempty"`
 
 	// The name of the Resource Group where the Private Link Service should exist. Changing this forces a new resource to be created.
 	ResourceGroupName *string `json:"resourceGroupName,omitempty" tf:"resource_group_name,omitempty"`
@@ -179,7 +183,6 @@ type PrivateLinkServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	DestinationIPAddress *string `json:"destinationIpAddress,omitempty" tf:"destination_ip_address,omitempty"`
 
-	// Should the Private Link Service support the Proxy Protocol?
 	// +kubebuilder:validation:Optional
 	EnableProxyProtocol *bool `json:"enableProxyProtocol,omitempty" tf:"enable_proxy_protocol,omitempty"`
 
@@ -200,6 +203,10 @@ type PrivateLinkServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	NATIPConfiguration []NATIPConfigurationParameters `json:"natIpConfiguration,omitempty" tf:"nat_ip_configuration,omitempty"`
 
+	// Should the Private Link Service support the Proxy Protocol? Defaults to false.
+	// +kubebuilder:validation:Optional
+	ProxyProtocolEnabled *bool `json:"proxyProtocolEnabled,omitempty" tf:"proxy_protocol_enabled,omitempty"`
+
 	// The name of the Resource Group where the Private Link Service should exist. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/azure/v1beta1.ResourceGroup
 	// +kubebuilder:validation:Optional
@@ -207,11 +214,11 @@ type PrivateLinkServiceParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the resource.
 	// +kubebuilder:validation:Optional
@@ -226,8 +233,8 @@ type PrivateLinkServiceParameters struct {
 
 // PrivateLinkServiceSpec defines the desired state of PrivateLinkService
 type PrivateLinkServiceSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     PrivateLinkServiceParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   PrivateLinkServiceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -243,8 +250,8 @@ type PrivateLinkServiceSpec struct {
 
 // PrivateLinkServiceStatus defines the observed state of PrivateLinkService.
 type PrivateLinkServiceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivateLinkServiceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivateLinkServiceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,13 +10,16 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ManagerNetworkGroupInitParameters struct {
 
 	// A description of the Network Manager Network Group.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The member type for the network group. Possible values are Subnet and VirtualNetwork. Defaults to VirtualNetwork.
+	MemberType *string `json:"memberType,omitempty" tf:"member_type,omitempty"`
 }
 
 type ManagerNetworkGroupObservation struct {
@@ -26,6 +29,9 @@ type ManagerNetworkGroupObservation struct {
 
 	// The ID of the Network Manager Network Group.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// The member type for the network group. Possible values are Subnet and VirtualNetwork. Defaults to VirtualNetwork.
+	MemberType *string `json:"memberType,omitempty" tf:"member_type,omitempty"`
 
 	// Specifies the ID of the Network Manager. Changing this forces a new Network Manager Network Group to be created.
 	NetworkManagerID *string `json:"networkManagerId,omitempty" tf:"network_manager_id,omitempty"`
@@ -37,6 +43,10 @@ type ManagerNetworkGroupParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// The member type for the network group. Possible values are Subnet and VirtualNetwork. Defaults to VirtualNetwork.
+	// +kubebuilder:validation:Optional
+	MemberType *string `json:"memberType,omitempty" tf:"member_type,omitempty"`
+
 	// Specifies the ID of the Network Manager. Changing this forces a new Network Manager Network Group to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/network/v1beta2.Manager
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
@@ -45,17 +55,17 @@ type ManagerNetworkGroupParameters struct {
 
 	// Reference to a Manager in network to populate networkManagerId.
 	// +kubebuilder:validation:Optional
-	NetworkManagerIDRef *v1.Reference `json:"networkManagerIdRef,omitempty" tf:"-"`
+	NetworkManagerIDRef *v2.Reference `json:"networkManagerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Manager in network to populate networkManagerId.
 	// +kubebuilder:validation:Optional
-	NetworkManagerIDSelector *v1.Selector `json:"networkManagerIdSelector,omitempty" tf:"-"`
+	NetworkManagerIDSelector *v2.Selector `json:"networkManagerIdSelector,omitempty" tf:"-"`
 }
 
 // ManagerNetworkGroupSpec defines the desired state of ManagerNetworkGroup
 type ManagerNetworkGroupSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ManagerNetworkGroupParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ManagerNetworkGroupParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -71,8 +81,8 @@ type ManagerNetworkGroupSpec struct {
 
 // ManagerNetworkGroupStatus defines the observed state of ManagerNetworkGroup.
 type ManagerNetworkGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ManagerNetworkGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ManagerNetworkGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

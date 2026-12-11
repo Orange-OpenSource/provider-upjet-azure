@@ -9,7 +9,7 @@
 package v1beta2
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -142,6 +142,13 @@ func (in *ApplicationGatewayInitParameters) DeepCopyInto(out *ApplicationGateway
 		*out = new(AutoscaleConfigurationInitParameters)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Backend != nil {
+		in, out := &in.Backend, &out.Backend
+		*out = make([]BackendInitParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.BackendAddressPool != nil {
 		in, out := &in.BackendAddressPool, &out.BackendAddressPool
 		*out = make([]BackendAddressPoolInitParameters, len(*in))
@@ -216,10 +223,22 @@ func (in *ApplicationGatewayInitParameters) DeepCopyInto(out *ApplicationGateway
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.Http2Enabled != nil {
+		in, out := &in.Http2Enabled, &out.Http2Enabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Identity != nil {
 		in, out := &in.Identity, &out.Identity
 		*out = new(IdentityInitParameters)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Listener != nil {
+		in, out := &in.Listener, &out.Listener
+		*out = make([]ListenerInitParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
@@ -257,6 +276,13 @@ func (in *ApplicationGatewayInitParameters) DeepCopyInto(out *ApplicationGateway
 	if in.RewriteRuleSet != nil {
 		in, out := &in.RewriteRuleSet, &out.RewriteRuleSet
 		*out = make([]RewriteRuleSetInitParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.RoutingRule != nil {
+		in, out := &in.RoutingRule, &out.RoutingRule
+		*out = make([]RoutingRuleInitParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -397,6 +423,13 @@ func (in *ApplicationGatewayObservation) DeepCopyInto(out *ApplicationGatewayObs
 		*out = new(AutoscaleConfigurationObservation)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Backend != nil {
+		in, out := &in.Backend, &out.Backend
+		*out = make([]BackendObservation, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.BackendAddressPool != nil {
 		in, out := &in.BackendAddressPool, &out.BackendAddressPool
 		*out = make([]BackendAddressPoolObservation, len(*in))
@@ -471,6 +504,11 @@ func (in *ApplicationGatewayObservation) DeepCopyInto(out *ApplicationGatewayObs
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.Http2Enabled != nil {
+		in, out := &in.Http2Enabled, &out.Http2Enabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -480,6 +518,13 @@ func (in *ApplicationGatewayObservation) DeepCopyInto(out *ApplicationGatewayObs
 		in, out := &in.Identity, &out.Identity
 		*out = new(IdentityObservation)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Listener != nil {
+		in, out := &in.Listener, &out.Listener
+		*out = make([]ListenerObservation, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
@@ -529,6 +574,13 @@ func (in *ApplicationGatewayObservation) DeepCopyInto(out *ApplicationGatewayObs
 	if in.RewriteRuleSet != nil {
 		in, out := &in.RewriteRuleSet, &out.RewriteRuleSet
 		*out = make([]RewriteRuleSetObservation, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.RoutingRule != nil {
+		in, out := &in.RoutingRule, &out.RoutingRule
+		*out = make([]RoutingRuleObservation, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -637,6 +689,13 @@ func (in *ApplicationGatewayParameters) DeepCopyInto(out *ApplicationGatewayPara
 		*out = new(AutoscaleConfigurationParameters)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Backend != nil {
+		in, out := &in.Backend, &out.Backend
+		*out = make([]BackendParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.BackendAddressPool != nil {
 		in, out := &in.BackendAddressPool, &out.BackendAddressPool
 		*out = make([]BackendAddressPoolParameters, len(*in))
@@ -711,10 +770,22 @@ func (in *ApplicationGatewayParameters) DeepCopyInto(out *ApplicationGatewayPara
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.Http2Enabled != nil {
+		in, out := &in.Http2Enabled, &out.Http2Enabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Identity != nil {
 		in, out := &in.Identity, &out.Identity
 		*out = new(IdentityParameters)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Listener != nil {
+		in, out := &in.Listener, &out.Listener
+		*out = make([]ListenerParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
@@ -756,17 +827,24 @@ func (in *ApplicationGatewayParameters) DeepCopyInto(out *ApplicationGatewayPara
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RewriteRuleSet != nil {
 		in, out := &in.RewriteRuleSet, &out.RewriteRuleSet
 		*out = make([]RewriteRuleSetParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.RoutingRule != nil {
+		in, out := &in.RoutingRule, &out.RoutingRule
+		*out = make([]RoutingRuleParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -863,7 +941,7 @@ func (in *ApplicationGatewayParameters) DeepCopy() *ApplicationGatewayParameters
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ApplicationGatewaySpec) DeepCopyInto(out *ApplicationGatewaySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -881,7 +959,7 @@ func (in *ApplicationGatewaySpec) DeepCopy() *ApplicationGatewaySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ApplicationGatewayStatus) DeepCopyInto(out *ApplicationGatewayStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -898,7 +976,7 @@ func (in *ApplicationGatewayStatus) DeepCopy() *ApplicationGatewayStatus {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AuthenticationCertificateInitParameters) DeepCopyInto(out *AuthenticationCertificateInitParameters) {
 	*out = *in
-	in.DataSecretRef.DeepCopyInto(&out.DataSecretRef)
+	out.DataSecretRef = in.DataSecretRef
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -944,7 +1022,7 @@ func (in *AuthenticationCertificateObservation) DeepCopy() *AuthenticationCertif
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *AuthenticationCertificateParameters) DeepCopyInto(out *AuthenticationCertificateParameters) {
 	*out = *in
-	in.DataSecretRef.DeepCopyInto(&out.DataSecretRef)
+	out.DataSecretRef = in.DataSecretRef
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -1503,6 +1581,11 @@ func (in *BackendHTTPSettingsInitParameters) DeepCopyInto(out *BackendHTTPSettin
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.CertificateChainValidationEnabled != nil {
+		in, out := &in.CertificateChainValidationEnabled, &out.CertificateChainValidationEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ConnectionDraining != nil {
 		in, out := &in.ConnectionDraining, &out.ConnectionDraining
 		*out = new(ConnectionDrainingInitParameters)
@@ -1558,6 +1641,16 @@ func (in *BackendHTTPSettingsInitParameters) DeepCopyInto(out *BackendHTTPSettin
 		*out = new(float64)
 		**out = **in
 	}
+	if in.SniName != nil {
+		in, out := &in.SniName, &out.SniName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SniValidationEnabled != nil {
+		in, out := &in.SniValidationEnabled, &out.SniValidationEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.TrustedRootCertificateNames != nil {
 		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
 		*out = make([]*string, len(*in))
@@ -1595,6 +1688,11 @@ func (in *BackendHTTPSettingsObservation) DeepCopyInto(out *BackendHTTPSettingsO
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
+	}
+	if in.CertificateChainValidationEnabled != nil {
+		in, out := &in.CertificateChainValidationEnabled, &out.CertificateChainValidationEnabled
+		*out = new(bool)
+		**out = **in
 	}
 	if in.ConnectionDraining != nil {
 		in, out := &in.ConnectionDraining, &out.ConnectionDraining
@@ -1661,6 +1759,16 @@ func (in *BackendHTTPSettingsObservation) DeepCopyInto(out *BackendHTTPSettingsO
 		*out = new(float64)
 		**out = **in
 	}
+	if in.SniName != nil {
+		in, out := &in.SniName, &out.SniName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SniValidationEnabled != nil {
+		in, out := &in.SniValidationEnabled, &out.SniValidationEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.TrustedRootCertificateNames != nil {
 		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
 		*out = make([]*string, len(*in))
@@ -1698,6 +1806,11 @@ func (in *BackendHTTPSettingsParameters) DeepCopyInto(out *BackendHTTPSettingsPa
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
+	}
+	if in.CertificateChainValidationEnabled != nil {
+		in, out := &in.CertificateChainValidationEnabled, &out.CertificateChainValidationEnabled
+		*out = new(bool)
+		**out = **in
 	}
 	if in.ConnectionDraining != nil {
 		in, out := &in.ConnectionDraining, &out.ConnectionDraining
@@ -1754,6 +1867,16 @@ func (in *BackendHTTPSettingsParameters) DeepCopyInto(out *BackendHTTPSettingsPa
 		*out = new(float64)
 		**out = **in
 	}
+	if in.SniName != nil {
+		in, out := &in.SniName, &out.SniName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SniValidationEnabled != nil {
+		in, out := &in.SniValidationEnabled, &out.SniValidationEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.TrustedRootCertificateNames != nil {
 		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
 		*out = make([]*string, len(*in))
@@ -1780,40 +1903,51 @@ func (in *BackendHTTPSettingsParameters) DeepCopy() *BackendHTTPSettingsParamete
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *BackendInitParameters) DeepCopyInto(out *BackendInitParameters) {
 	*out = *in
-	if in.Address != nil {
-		in, out := &in.Address, &out.Address
-		*out = new(string)
-		**out = **in
-	}
-	if in.Enabled != nil {
-		in, out := &in.Enabled, &out.Enabled
+	if in.ClientIPPreservationEnabled != nil {
+		in, out := &in.ClientIPPreservationEnabled, &out.ClientIPPreservationEnabled
 		*out = new(bool)
 		**out = **in
 	}
-	if in.HTTPPort != nil {
-		in, out := &in.HTTPPort, &out.HTTPPort
-		*out = new(float64)
-		**out = **in
-	}
-	if in.HTTPSPort != nil {
-		in, out := &in.HTTPSPort, &out.HTTPSPort
-		*out = new(float64)
-		**out = **in
-	}
-	if in.HostHeader != nil {
-		in, out := &in.HostHeader, &out.HostHeader
+	if in.HostName != nil {
+		in, out := &in.HostName, &out.HostName
 		*out = new(string)
 		**out = **in
 	}
-	if in.Priority != nil {
-		in, out := &in.Priority, &out.Priority
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Port != nil {
+		in, out := &in.Port, &out.Port
 		*out = new(float64)
 		**out = **in
 	}
-	if in.Weight != nil {
-		in, out := &in.Weight, &out.Weight
+	if in.ProbeName != nil {
+		in, out := &in.ProbeName, &out.ProbeName
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.TimeoutInSeconds != nil {
+		in, out := &in.TimeoutInSeconds, &out.TimeoutInSeconds
 		*out = new(float64)
 		**out = **in
+	}
+	if in.TrustedRootCertificateNames != nil {
+		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 }
 
@@ -1830,40 +1964,61 @@ func (in *BackendInitParameters) DeepCopy() *BackendInitParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *BackendObservation) DeepCopyInto(out *BackendObservation) {
 	*out = *in
-	if in.Address != nil {
-		in, out := &in.Address, &out.Address
-		*out = new(string)
-		**out = **in
-	}
-	if in.Enabled != nil {
-		in, out := &in.Enabled, &out.Enabled
+	if in.ClientIPPreservationEnabled != nil {
+		in, out := &in.ClientIPPreservationEnabled, &out.ClientIPPreservationEnabled
 		*out = new(bool)
 		**out = **in
 	}
-	if in.HTTPPort != nil {
-		in, out := &in.HTTPPort, &out.HTTPPort
-		*out = new(float64)
-		**out = **in
-	}
-	if in.HTTPSPort != nil {
-		in, out := &in.HTTPSPort, &out.HTTPSPort
-		*out = new(float64)
-		**out = **in
-	}
-	if in.HostHeader != nil {
-		in, out := &in.HostHeader, &out.HostHeader
+	if in.HostName != nil {
+		in, out := &in.HostName, &out.HostName
 		*out = new(string)
 		**out = **in
 	}
-	if in.Priority != nil {
-		in, out := &in.Priority, &out.Priority
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Port != nil {
+		in, out := &in.Port, &out.Port
 		*out = new(float64)
 		**out = **in
 	}
-	if in.Weight != nil {
-		in, out := &in.Weight, &out.Weight
+	if in.ProbeID != nil {
+		in, out := &in.ProbeID, &out.ProbeID
+		*out = new(string)
+		**out = **in
+	}
+	if in.ProbeName != nil {
+		in, out := &in.ProbeName, &out.ProbeName
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.TimeoutInSeconds != nil {
+		in, out := &in.TimeoutInSeconds, &out.TimeoutInSeconds
 		*out = new(float64)
 		**out = **in
+	}
+	if in.TrustedRootCertificateNames != nil {
+		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 }
 
@@ -1879,6 +2034,67 @@ func (in *BackendObservation) DeepCopy() *BackendObservation {
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *BackendParameters) DeepCopyInto(out *BackendParameters) {
+	*out = *in
+	if in.ClientIPPreservationEnabled != nil {
+		in, out := &in.ClientIPPreservationEnabled, &out.ClientIPPreservationEnabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.HostName != nil {
+		in, out := &in.HostName, &out.HostName
+		*out = new(string)
+		**out = **in
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Port != nil {
+		in, out := &in.Port, &out.Port
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ProbeName != nil {
+		in, out := &in.ProbeName, &out.ProbeName
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.TimeoutInSeconds != nil {
+		in, out := &in.TimeoutInSeconds, &out.TimeoutInSeconds
+		*out = new(float64)
+		**out = **in
+	}
+	if in.TrustedRootCertificateNames != nil {
+		in, out := &in.TrustedRootCertificateNames, &out.TrustedRootCertificateNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new BackendParameters.
+func (in *BackendParameters) DeepCopy() *BackendParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(BackendParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *BackendPoolBackendInitParameters) DeepCopyInto(out *BackendPoolBackendInitParameters) {
 	*out = *in
 	if in.Address != nil {
 		in, out := &in.Address, &out.Address
@@ -1917,12 +2133,112 @@ func (in *BackendParameters) DeepCopyInto(out *BackendParameters) {
 	}
 }
 
-// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new BackendParameters.
-func (in *BackendParameters) DeepCopy() *BackendParameters {
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new BackendPoolBackendInitParameters.
+func (in *BackendPoolBackendInitParameters) DeepCopy() *BackendPoolBackendInitParameters {
 	if in == nil {
 		return nil
 	}
-	out := new(BackendParameters)
+	out := new(BackendPoolBackendInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *BackendPoolBackendObservation) DeepCopyInto(out *BackendPoolBackendObservation) {
+	*out = *in
+	if in.Address != nil {
+		in, out := &in.Address, &out.Address
+		*out = new(string)
+		**out = **in
+	}
+	if in.Enabled != nil {
+		in, out := &in.Enabled, &out.Enabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.HTTPPort != nil {
+		in, out := &in.HTTPPort, &out.HTTPPort
+		*out = new(float64)
+		**out = **in
+	}
+	if in.HTTPSPort != nil {
+		in, out := &in.HTTPSPort, &out.HTTPSPort
+		*out = new(float64)
+		**out = **in
+	}
+	if in.HostHeader != nil {
+		in, out := &in.HostHeader, &out.HostHeader
+		*out = new(string)
+		**out = **in
+	}
+	if in.Priority != nil {
+		in, out := &in.Priority, &out.Priority
+		*out = new(float64)
+		**out = **in
+	}
+	if in.Weight != nil {
+		in, out := &in.Weight, &out.Weight
+		*out = new(float64)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new BackendPoolBackendObservation.
+func (in *BackendPoolBackendObservation) DeepCopy() *BackendPoolBackendObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(BackendPoolBackendObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *BackendPoolBackendParameters) DeepCopyInto(out *BackendPoolBackendParameters) {
+	*out = *in
+	if in.Address != nil {
+		in, out := &in.Address, &out.Address
+		*out = new(string)
+		**out = **in
+	}
+	if in.Enabled != nil {
+		in, out := &in.Enabled, &out.Enabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.HTTPPort != nil {
+		in, out := &in.HTTPPort, &out.HTTPPort
+		*out = new(float64)
+		**out = **in
+	}
+	if in.HTTPSPort != nil {
+		in, out := &in.HTTPSPort, &out.HTTPSPort
+		*out = new(float64)
+		**out = **in
+	}
+	if in.HostHeader != nil {
+		in, out := &in.HostHeader, &out.HostHeader
+		*out = new(string)
+		**out = **in
+	}
+	if in.Priority != nil {
+		in, out := &in.Priority, &out.Priority
+		*out = new(float64)
+		**out = **in
+	}
+	if in.Weight != nil {
+		in, out := &in.Weight, &out.Weight
+		*out = new(float64)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new BackendPoolBackendParameters.
+func (in *BackendPoolBackendParameters) DeepCopy() *BackendPoolBackendParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(BackendPoolBackendParameters)
 	in.DeepCopyInto(out)
 	return out
 }
@@ -2072,7 +2388,7 @@ func (in *BackendPoolInitParameters) DeepCopyInto(out *BackendPoolInitParameters
 	*out = *in
 	if in.Backend != nil {
 		in, out := &in.Backend, &out.Backend
-		*out = make([]BackendInitParameters, len(*in))
+		*out = make([]BackendPoolBackendInitParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -2219,7 +2535,7 @@ func (in *BackendPoolObservation) DeepCopyInto(out *BackendPoolObservation) {
 	*out = *in
 	if in.Backend != nil {
 		in, out := &in.Backend, &out.Backend
-		*out = make([]BackendObservation, len(*in))
+		*out = make([]BackendPoolBackendObservation, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -2261,7 +2577,7 @@ func (in *BackendPoolParameters) DeepCopyInto(out *BackendPoolParameters) {
 	*out = *in
 	if in.Backend != nil {
 		in, out := &in.Backend, &out.Backend
-		*out = make([]BackendParameters, len(*in))
+		*out = make([]BackendPoolBackendParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -2863,14 +3179,14 @@ func (in *ConnectionMonitorInitParameters) DeepCopyInto(out *ConnectionMonitorIn
 	}
 	if in.OutputWorkspaceResourceIdsRefs != nil {
 		in, out := &in.OutputWorkspaceResourceIdsRefs, &out.OutputWorkspaceResourceIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.OutputWorkspaceResourceIdsSelector != nil {
 		in, out := &in.OutputWorkspaceResourceIdsSelector, &out.OutputWorkspaceResourceIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -3052,12 +3368,12 @@ func (in *ConnectionMonitorParameters) DeepCopyInto(out *ConnectionMonitorParame
 	}
 	if in.NetworkWatcherIDRef != nil {
 		in, out := &in.NetworkWatcherIDRef, &out.NetworkWatcherIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkWatcherIDSelector != nil {
 		in, out := &in.NetworkWatcherIDSelector, &out.NetworkWatcherIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Notes != nil {
@@ -3078,14 +3394,14 @@ func (in *ConnectionMonitorParameters) DeepCopyInto(out *ConnectionMonitorParame
 	}
 	if in.OutputWorkspaceResourceIdsRefs != nil {
 		in, out := &in.OutputWorkspaceResourceIdsRefs, &out.OutputWorkspaceResourceIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.OutputWorkspaceResourceIdsSelector != nil {
 		in, out := &in.OutputWorkspaceResourceIdsSelector, &out.OutputWorkspaceResourceIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -3133,7 +3449,7 @@ func (in *ConnectionMonitorParameters) DeepCopy() *ConnectionMonitorParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ConnectionMonitorSpec) DeepCopyInto(out *ConnectionMonitorSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -3151,7 +3467,7 @@ func (in *ConnectionMonitorSpec) DeepCopy() *ConnectionMonitorSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ConnectionMonitorStatus) DeepCopyInto(out *ConnectionMonitorStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -3180,12 +3496,12 @@ func (in *ContainerNetworkInterfaceIPConfigurationInitParameters) DeepCopyInto(o
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -3240,12 +3556,12 @@ func (in *ContainerNetworkInterfaceIPConfigurationParameters) DeepCopyInto(out *
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -3724,12 +4040,12 @@ func (in *CustomHTTPSConfigurationInitParameters) DeepCopyInto(out *CustomHTTPSC
 	}
 	if in.AzureKeyVaultCertificateVaultIDRef != nil {
 		in, out := &in.AzureKeyVaultCertificateVaultIDRef, &out.AzureKeyVaultCertificateVaultIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AzureKeyVaultCertificateVaultIDSelector != nil {
 		in, out := &in.AzureKeyVaultCertificateVaultIDSelector, &out.AzureKeyVaultCertificateVaultIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.CertificateSource != nil {
@@ -3819,12 +4135,12 @@ func (in *CustomHTTPSConfigurationParameters) DeepCopyInto(out *CustomHTTPSConfi
 	}
 	if in.AzureKeyVaultCertificateVaultIDRef != nil {
 		in, out := &in.AzureKeyVaultCertificateVaultIDRef, &out.AzureKeyVaultCertificateVaultIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AzureKeyVaultCertificateVaultIDSelector != nil {
 		in, out := &in.AzureKeyVaultCertificateVaultIDSelector, &out.AzureKeyVaultCertificateVaultIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.CertificateSource != nil {
@@ -4598,12 +4914,12 @@ func (in *DNSZoneParameters) DeepCopyInto(out *DNSZoneParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SoaRecord != nil {
@@ -4642,7 +4958,7 @@ func (in *DNSZoneParameters) DeepCopy() *DNSZoneParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *DNSZoneSpec) DeepCopyInto(out *DNSZoneSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -4660,7 +4976,7 @@ func (in *DNSZoneSpec) DeepCopy() *DNSZoneSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *DNSZoneStatus) DeepCopyInto(out *DNSZoneStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -5622,7 +5938,7 @@ func (in *ExpressRouteCircuitInitParameters) DeepCopyInto(out *ExpressRouteCircu
 	}
 	if in.AuthorizationKeySecretRef != nil {
 		in, out := &in.AuthorizationKeySecretRef, &out.AuthorizationKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.BandwidthInGbps != nil {
@@ -5826,7 +6142,7 @@ func (in *ExpressRouteCircuitParameters) DeepCopyInto(out *ExpressRouteCircuitPa
 	}
 	if in.AuthorizationKeySecretRef != nil {
 		in, out := &in.AuthorizationKeySecretRef, &out.AuthorizationKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.BandwidthInGbps != nil {
@@ -5866,12 +6182,12 @@ func (in *ExpressRouteCircuitParameters) DeepCopyInto(out *ExpressRouteCircuitPa
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceProviderName != nil {
@@ -5979,7 +6295,7 @@ func (in *ExpressRouteCircuitPeeringInitParameters) DeepCopyInto(out *ExpressRou
 	}
 	if in.SharedKeySecretRef != nil {
 		in, out := &in.SharedKeySecretRef, &out.SharedKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.VlanID != nil {
@@ -6131,12 +6447,12 @@ func (in *ExpressRouteCircuitPeeringParameters) DeepCopyInto(out *ExpressRouteCi
 	}
 	if in.ExpressRouteCircuitNameRef != nil {
 		in, out := &in.ExpressRouteCircuitNameRef, &out.ExpressRouteCircuitNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteCircuitNameSelector != nil {
 		in, out := &in.ExpressRouteCircuitNameSelector, &out.ExpressRouteCircuitNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IPv4Enabled != nil {
@@ -6171,12 +6487,12 @@ func (in *ExpressRouteCircuitPeeringParameters) DeepCopyInto(out *ExpressRouteCi
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RouteFilterID != nil {
@@ -6191,7 +6507,7 @@ func (in *ExpressRouteCircuitPeeringParameters) DeepCopyInto(out *ExpressRouteCi
 	}
 	if in.SharedKeySecretRef != nil {
 		in, out := &in.SharedKeySecretRef, &out.SharedKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.VlanID != nil {
@@ -6214,7 +6530,7 @@ func (in *ExpressRouteCircuitPeeringParameters) DeepCopy() *ExpressRouteCircuitP
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteCircuitPeeringSpec) DeepCopyInto(out *ExpressRouteCircuitPeeringSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -6232,7 +6548,7 @@ func (in *ExpressRouteCircuitPeeringSpec) DeepCopy() *ExpressRouteCircuitPeering
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteCircuitPeeringStatus) DeepCopyInto(out *ExpressRouteCircuitPeeringStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -6324,7 +6640,7 @@ func (in *ExpressRouteCircuitSkuParameters) DeepCopy() *ExpressRouteCircuitSkuPa
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteCircuitSpec) DeepCopyInto(out *ExpressRouteCircuitSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -6342,7 +6658,7 @@ func (in *ExpressRouteCircuitSpec) DeepCopy() *ExpressRouteCircuitSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteCircuitStatus) DeepCopyInto(out *ExpressRouteCircuitStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -6403,16 +6719,21 @@ func (in *ExpressRouteConnectionInitParameters) DeepCopyInto(out *ExpressRouteCo
 	}
 	if in.ExpressRouteCircuitPeeringIDRef != nil {
 		in, out := &in.ExpressRouteCircuitPeeringIDRef, &out.ExpressRouteCircuitPeeringIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteCircuitPeeringIDSelector != nil {
 		in, out := &in.ExpressRouteCircuitPeeringIDSelector, &out.ExpressRouteCircuitPeeringIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteGatewayBypassEnabled != nil {
 		in, out := &in.ExpressRouteGatewayBypassEnabled, &out.ExpressRouteGatewayBypassEnabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.InternetSecurityEnabled != nil {
+		in, out := &in.InternetSecurityEnabled, &out.InternetSecurityEnabled
 		*out = new(bool)
 		**out = **in
 	}
@@ -6508,6 +6829,11 @@ func (in *ExpressRouteConnectionObservation) DeepCopyInto(out *ExpressRouteConne
 		*out = new(string)
 		**out = **in
 	}
+	if in.InternetSecurityEnabled != nil {
+		in, out := &in.InternetSecurityEnabled, &out.InternetSecurityEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.PrivateLinkFastPathEnabled != nil {
 		in, out := &in.PrivateLinkFastPathEnabled, &out.PrivateLinkFastPathEnabled
 		*out = new(bool)
@@ -6555,12 +6881,12 @@ func (in *ExpressRouteConnectionParameters) DeepCopyInto(out *ExpressRouteConnec
 	}
 	if in.ExpressRouteCircuitPeeringIDRef != nil {
 		in, out := &in.ExpressRouteCircuitPeeringIDRef, &out.ExpressRouteCircuitPeeringIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteCircuitPeeringIDSelector != nil {
 		in, out := &in.ExpressRouteCircuitPeeringIDSelector, &out.ExpressRouteCircuitPeeringIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteGatewayBypassEnabled != nil {
@@ -6575,13 +6901,18 @@ func (in *ExpressRouteConnectionParameters) DeepCopyInto(out *ExpressRouteConnec
 	}
 	if in.ExpressRouteGatewayIDRef != nil {
 		in, out := &in.ExpressRouteGatewayIDRef, &out.ExpressRouteGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExpressRouteGatewayIDSelector != nil {
 		in, out := &in.ExpressRouteGatewayIDSelector, &out.ExpressRouteGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.InternetSecurityEnabled != nil {
+		in, out := &in.InternetSecurityEnabled, &out.InternetSecurityEnabled
+		*out = new(bool)
+		**out = **in
 	}
 	if in.PrivateLinkFastPathEnabled != nil {
 		in, out := &in.PrivateLinkFastPathEnabled, &out.PrivateLinkFastPathEnabled
@@ -6613,7 +6944,7 @@ func (in *ExpressRouteConnectionParameters) DeepCopy() *ExpressRouteConnectionPa
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteConnectionSpec) DeepCopyInto(out *ExpressRouteConnectionSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -6631,7 +6962,7 @@ func (in *ExpressRouteConnectionSpec) DeepCopy() *ExpressRouteConnectionSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRouteConnectionStatus) DeepCopyInto(out *ExpressRouteConnectionStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -7024,12 +7355,12 @@ func (in *ExpressRoutePortParameters) DeepCopyInto(out *ExpressRoutePortParamete
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -7063,7 +7394,7 @@ func (in *ExpressRoutePortParameters) DeepCopy() *ExpressRoutePortParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRoutePortSpec) DeepCopyInto(out *ExpressRoutePortSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -7081,7 +7412,7 @@ func (in *ExpressRoutePortSpec) DeepCopy() *ExpressRoutePortSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ExpressRoutePortStatus) DeepCopyInto(out *ExpressRoutePortStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -7218,12 +7549,12 @@ func (in *FirewallIPConfigurationInitParameters) DeepCopyInto(out *FirewallIPCon
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -7233,12 +7564,12 @@ func (in *FirewallIPConfigurationInitParameters) DeepCopyInto(out *FirewallIPCon
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -7303,12 +7634,12 @@ func (in *FirewallIPConfigurationParameters) DeepCopyInto(out *FirewallIPConfigu
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -7318,12 +7649,12 @@ func (in *FirewallIPConfigurationParameters) DeepCopyInto(out *FirewallIPConfigu
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -7661,12 +7992,12 @@ func (in *FirewallParameters) DeepCopyInto(out *FirewallParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SkuName != nil {
@@ -8208,12 +8539,12 @@ func (in *FirewallPolicyParameters) DeepCopyInto(out *FirewallPolicyParameters) 
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SQLRedirectAllowed != nil {
@@ -8272,7 +8603,7 @@ func (in *FirewallPolicyParameters) DeepCopy() *FirewallPolicyParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FirewallPolicySpec) DeepCopyInto(out *FirewallPolicySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -8290,7 +8621,7 @@ func (in *FirewallPolicySpec) DeepCopy() *FirewallPolicySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FirewallPolicyStatus) DeepCopyInto(out *FirewallPolicyStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -8307,7 +8638,7 @@ func (in *FirewallPolicyStatus) DeepCopy() *FirewallPolicyStatus {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FirewallSpec) DeepCopyInto(out *FirewallSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -8325,7 +8656,7 @@ func (in *FirewallSpec) DeepCopy() *FirewallSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FirewallStatus) DeepCopyInto(out *FirewallStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -8599,7 +8930,7 @@ func (in *FrontDoorInitParameters) DeepCopyInto(out *FrontDoorInitParameters) {
 	}
 	if in.RoutingRule != nil {
 		in, out := &in.RoutingRule, &out.RoutingRule
-		*out = make([]RoutingRuleInitParameters, len(*in))
+		*out = make([]FrontDoorRoutingRuleInitParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -8805,7 +9136,7 @@ func (in *FrontDoorObservation) DeepCopyInto(out *FrontDoorObservation) {
 	}
 	if in.RoutingRule != nil {
 		in, out := &in.RoutingRule, &out.RoutingRule
-		*out = make([]RoutingRuleObservation, len(*in))
+		*out = make([]FrontDoorRoutingRuleObservation, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -8909,17 +9240,17 @@ func (in *FrontDoorParameters) DeepCopyInto(out *FrontDoorParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoutingRule != nil {
 		in, out := &in.RoutingRule, &out.RoutingRule
-		*out = make([]RoutingRuleParameters, len(*in))
+		*out = make([]FrontDoorRoutingRuleParameters, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
@@ -8953,9 +9284,218 @@ func (in *FrontDoorParameters) DeepCopy() *FrontDoorParameters {
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *FrontDoorRoutingRuleInitParameters) DeepCopyInto(out *FrontDoorRoutingRuleInitParameters) {
+	*out = *in
+	if in.AcceptedProtocols != nil {
+		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Enabled != nil {
+		in, out := &in.Enabled, &out.Enabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ForwardingConfiguration != nil {
+		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
+		*out = new(ForwardingConfigurationInitParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.FrontendEndpoints != nil {
+		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.PatternsToMatch != nil {
+		in, out := &in.PatternsToMatch, &out.PatternsToMatch
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.RedirectConfiguration != nil {
+		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
+		*out = new(RoutingRuleRedirectConfigurationInitParameters)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new FrontDoorRoutingRuleInitParameters.
+func (in *FrontDoorRoutingRuleInitParameters) DeepCopy() *FrontDoorRoutingRuleInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(FrontDoorRoutingRuleInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *FrontDoorRoutingRuleObservation) DeepCopyInto(out *FrontDoorRoutingRuleObservation) {
+	*out = *in
+	if in.AcceptedProtocols != nil {
+		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Enabled != nil {
+		in, out := &in.Enabled, &out.Enabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ForwardingConfiguration != nil {
+		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
+		*out = new(ForwardingConfigurationObservation)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.FrontendEndpoints != nil {
+		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.PatternsToMatch != nil {
+		in, out := &in.PatternsToMatch, &out.PatternsToMatch
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.RedirectConfiguration != nil {
+		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
+		*out = new(RoutingRuleRedirectConfigurationObservation)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new FrontDoorRoutingRuleObservation.
+func (in *FrontDoorRoutingRuleObservation) DeepCopy() *FrontDoorRoutingRuleObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(FrontDoorRoutingRuleObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *FrontDoorRoutingRuleParameters) DeepCopyInto(out *FrontDoorRoutingRuleParameters) {
+	*out = *in
+	if in.AcceptedProtocols != nil {
+		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Enabled != nil {
+		in, out := &in.Enabled, &out.Enabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ForwardingConfiguration != nil {
+		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
+		*out = new(ForwardingConfigurationParameters)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.FrontendEndpoints != nil {
+		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.PatternsToMatch != nil {
+		in, out := &in.PatternsToMatch, &out.PatternsToMatch
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.RedirectConfiguration != nil {
+		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
+		*out = new(RoutingRuleRedirectConfigurationParameters)
+		(*in).DeepCopyInto(*out)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new FrontDoorRoutingRuleParameters.
+func (in *FrontDoorRoutingRuleParameters) DeepCopy() *FrontDoorRoutingRuleParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(FrontDoorRoutingRuleParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontDoorSpec) DeepCopyInto(out *FrontDoorSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -8973,7 +9513,7 @@ func (in *FrontDoorSpec) DeepCopy() *FrontDoorSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontDoorStatus) DeepCopyInto(out *FrontDoorStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -9144,7 +9684,7 @@ func (in *FrontdoorCustomHTTPSConfigurationParameters) DeepCopy() *FrontdoorCust
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontdoorCustomHTTPSConfigurationSpec) DeepCopyInto(out *FrontdoorCustomHTTPSConfigurationSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -9162,7 +9702,7 @@ func (in *FrontdoorCustomHTTPSConfigurationSpec) DeepCopy() *FrontdoorCustomHTTP
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontdoorCustomHTTPSConfigurationStatus) DeepCopyInto(out *FrontdoorCustomHTTPSConfigurationStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -9324,12 +9864,12 @@ func (in *FrontdoorRulesEngineParameters) DeepCopyInto(out *FrontdoorRulesEngine
 	}
 	if in.FrontdoorNameRef != nil {
 		in, out := &in.FrontdoorNameRef, &out.FrontdoorNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.FrontdoorNameSelector != nil {
 		in, out := &in.FrontdoorNameSelector, &out.FrontdoorNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupName != nil {
@@ -9339,12 +9879,12 @@ func (in *FrontdoorRulesEngineParameters) DeepCopyInto(out *FrontdoorRulesEngine
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Rule != nil {
@@ -9369,7 +9909,7 @@ func (in *FrontdoorRulesEngineParameters) DeepCopy() *FrontdoorRulesEngineParame
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontdoorRulesEngineSpec) DeepCopyInto(out *FrontdoorRulesEngineSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -9387,7 +9927,7 @@ func (in *FrontdoorRulesEngineSpec) DeepCopy() *FrontdoorRulesEngineSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *FrontdoorRulesEngineStatus) DeepCopyInto(out *FrontdoorRulesEngineStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -9561,12 +10101,12 @@ func (in *FrontendIPConfigurationInitParameters) DeepCopyInto(out *FrontendIPCon
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -9576,12 +10116,12 @@ func (in *FrontendIPConfigurationInitParameters) DeepCopyInto(out *FrontendIPCon
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -9691,12 +10231,12 @@ func (in *FrontendIPConfigurationParameters) DeepCopyInto(out *FrontendIPConfigu
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -9706,12 +10246,12 @@ func (in *FrontendIPConfigurationParameters) DeepCopyInto(out *FrontendIPConfigu
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -9826,12 +10366,12 @@ func (in *GatewayIPConfigurationInitParameters) DeepCopyInto(out *GatewayIPConfi
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -9901,12 +10441,12 @@ func (in *GatewayIPConfigurationParameters) DeepCopyInto(out *GatewayIPConfigura
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -10685,12 +11225,12 @@ func (in *IPConfigurationInitParameters) DeepCopyInto(out *IPConfigurationInitPa
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -10775,12 +11315,12 @@ func (in *IPConfigurationParameters) DeepCopyInto(out *IPConfigurationParameters
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -12215,6 +12755,199 @@ func (in *LinkParameters) DeepCopy() *LinkParameters {
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *ListenerInitParameters) DeepCopyInto(out *ListenerInitParameters) {
+	*out = *in
+	if in.FrontendIPConfigurationName != nil {
+		in, out := &in.FrontendIPConfigurationName, &out.FrontendIPConfigurationName
+		*out = new(string)
+		**out = **in
+	}
+	if in.FrontendPortName != nil {
+		in, out := &in.FrontendPortName, &out.FrontendPortName
+		*out = new(string)
+		**out = **in
+	}
+	if in.HostNames != nil {
+		in, out := &in.HostNames, &out.HostNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLCertificateName != nil {
+		in, out := &in.SSLCertificateName, &out.SSLCertificateName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLProfileName != nil {
+		in, out := &in.SSLProfileName, &out.SSLProfileName
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ListenerInitParameters.
+func (in *ListenerInitParameters) DeepCopy() *ListenerInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(ListenerInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *ListenerObservation) DeepCopyInto(out *ListenerObservation) {
+	*out = *in
+	if in.FrontendIPConfigurationID != nil {
+		in, out := &in.FrontendIPConfigurationID, &out.FrontendIPConfigurationID
+		*out = new(string)
+		**out = **in
+	}
+	if in.FrontendIPConfigurationName != nil {
+		in, out := &in.FrontendIPConfigurationName, &out.FrontendIPConfigurationName
+		*out = new(string)
+		**out = **in
+	}
+	if in.FrontendPortID != nil {
+		in, out := &in.FrontendPortID, &out.FrontendPortID
+		*out = new(string)
+		**out = **in
+	}
+	if in.FrontendPortName != nil {
+		in, out := &in.FrontendPortName, &out.FrontendPortName
+		*out = new(string)
+		**out = **in
+	}
+	if in.HostNames != nil {
+		in, out := &in.HostNames, &out.HostNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.ID != nil {
+		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLCertificateID != nil {
+		in, out := &in.SSLCertificateID, &out.SSLCertificateID
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLCertificateName != nil {
+		in, out := &in.SSLCertificateName, &out.SSLCertificateName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLProfileID != nil {
+		in, out := &in.SSLProfileID, &out.SSLProfileID
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLProfileName != nil {
+		in, out := &in.SSLProfileName, &out.SSLProfileName
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ListenerObservation.
+func (in *ListenerObservation) DeepCopy() *ListenerObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(ListenerObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *ListenerParameters) DeepCopyInto(out *ListenerParameters) {
+	*out = *in
+	if in.FrontendIPConfigurationName != nil {
+		in, out := &in.FrontendIPConfigurationName, &out.FrontendIPConfigurationName
+		*out = new(string)
+		**out = **in
+	}
+	if in.FrontendPortName != nil {
+		in, out := &in.FrontendPortName, &out.FrontendPortName
+		*out = new(string)
+		**out = **in
+	}
+	if in.HostNames != nil {
+		in, out := &in.HostNames, &out.HostNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.Name != nil {
+		in, out := &in.Name, &out.Name
+		*out = new(string)
+		**out = **in
+	}
+	if in.Protocol != nil {
+		in, out := &in.Protocol, &out.Protocol
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLCertificateName != nil {
+		in, out := &in.SSLCertificateName, &out.SSLCertificateName
+		*out = new(string)
+		**out = **in
+	}
+	if in.SSLProfileName != nil {
+		in, out := &in.SSLProfileName, &out.SSLProfileName
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ListenerParameters.
+func (in *ListenerParameters) DeepCopy() *ListenerParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(ListenerParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *LocalNetworkGateway) DeepCopyInto(out *LocalNetworkGateway) {
 	*out = *in
 	out.TypeMeta = in.TypeMeta
@@ -12448,12 +13181,12 @@ func (in *LocalNetworkGatewayParameters) DeepCopyInto(out *LocalNetworkGatewayPa
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -12487,7 +13220,7 @@ func (in *LocalNetworkGatewayParameters) DeepCopy() *LocalNetworkGatewayParamete
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *LocalNetworkGatewaySpec) DeepCopyInto(out *LocalNetworkGatewaySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -12505,7 +13238,7 @@ func (in *LocalNetworkGatewaySpec) DeepCopy() *LocalNetworkGatewaySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *LocalNetworkGatewayStatus) DeepCopyInto(out *LocalNetworkGatewayStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -13088,12 +13821,12 @@ func (in *ManagementIPConfigurationInitParameters) DeepCopyInto(out *ManagementI
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -13163,12 +13896,12 @@ func (in *ManagementIPConfigurationParameters) DeepCopyInto(out *ManagementIPCon
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -13393,12 +14126,12 @@ func (in *ManagerParameters) DeepCopyInto(out *ManagerParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Scope != nil {
@@ -13448,7 +14181,7 @@ func (in *ManagerParameters) DeepCopy() *ManagerParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ManagerSpec) DeepCopyInto(out *ManagerSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -13466,7 +14199,7 @@ func (in *ManagerSpec) DeepCopy() *ManagerSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ManagerStatus) DeepCopyInto(out *ManagerStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -14887,12 +15620,12 @@ func (in *PacketCaptureParameters) DeepCopyInto(out *PacketCaptureParameters) {
 	}
 	if in.NetworkWatcherNameRef != nil {
 		in, out := &in.NetworkWatcherNameRef, &out.NetworkWatcherNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkWatcherNameSelector != nil {
 		in, out := &in.NetworkWatcherNameSelector, &out.NetworkWatcherNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupName != nil {
@@ -14902,12 +15635,12 @@ func (in *PacketCaptureParameters) DeepCopyInto(out *PacketCaptureParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageLocation != nil {
@@ -14935,7 +15668,7 @@ func (in *PacketCaptureParameters) DeepCopy() *PacketCaptureParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PacketCaptureSpec) DeepCopyInto(out *PacketCaptureSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -14953,7 +15686,7 @@ func (in *PacketCaptureSpec) DeepCopy() *PacketCaptureSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PacketCaptureStatus) DeepCopyInto(out *PacketCaptureStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -15361,12 +16094,12 @@ func (in *PointToSiteVPNGatewayInitParameters) DeepCopyInto(out *PointToSiteVPNG
 	}
 	if in.VPNServerConfigurationIDRef != nil {
 		in, out := &in.VPNServerConfigurationIDRef, &out.VPNServerConfigurationIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VPNServerConfigurationIDSelector != nil {
 		in, out := &in.VPNServerConfigurationIDSelector, &out.VPNServerConfigurationIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubID != nil {
@@ -15376,12 +16109,12 @@ func (in *PointToSiteVPNGatewayInitParameters) DeepCopyInto(out *PointToSiteVPNG
 	}
 	if in.VirtualHubIDRef != nil {
 		in, out := &in.VirtualHubIDRef, &out.VirtualHubIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubIDSelector != nil {
 		in, out := &in.VirtualHubIDSelector, &out.VirtualHubIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -15545,12 +16278,12 @@ func (in *PointToSiteVPNGatewayParameters) DeepCopyInto(out *PointToSiteVPNGatew
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoutingPreferenceInternetEnabled != nil {
@@ -15586,12 +16319,12 @@ func (in *PointToSiteVPNGatewayParameters) DeepCopyInto(out *PointToSiteVPNGatew
 	}
 	if in.VPNServerConfigurationIDRef != nil {
 		in, out := &in.VPNServerConfigurationIDRef, &out.VPNServerConfigurationIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VPNServerConfigurationIDSelector != nil {
 		in, out := &in.VPNServerConfigurationIDSelector, &out.VPNServerConfigurationIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubID != nil {
@@ -15601,12 +16334,12 @@ func (in *PointToSiteVPNGatewayParameters) DeepCopyInto(out *PointToSiteVPNGatew
 	}
 	if in.VirtualHubIDRef != nil {
 		in, out := &in.VirtualHubIDRef, &out.VirtualHubIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubIDSelector != nil {
 		in, out := &in.VirtualHubIDSelector, &out.VirtualHubIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -15624,7 +16357,7 @@ func (in *PointToSiteVPNGatewayParameters) DeepCopy() *PointToSiteVPNGatewayPara
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PointToSiteVPNGatewaySpec) DeepCopyInto(out *PointToSiteVPNGatewaySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -15642,7 +16375,7 @@ func (in *PointToSiteVPNGatewaySpec) DeepCopy() *PointToSiteVPNGatewaySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PointToSiteVPNGatewayStatus) DeepCopyInto(out *PointToSiteVPNGatewayStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -16167,14 +16900,14 @@ func (in *PrivateDNSZoneGroupInitParameters) DeepCopyInto(out *PrivateDNSZoneGro
 	}
 	if in.PrivateDNSZoneIdsRefs != nil {
 		in, out := &in.PrivateDNSZoneIdsRefs, &out.PrivateDNSZoneIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.PrivateDNSZoneIdsSelector != nil {
 		in, out := &in.PrivateDNSZoneIdsSelector, &out.PrivateDNSZoneIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -16246,14 +16979,14 @@ func (in *PrivateDNSZoneGroupParameters) DeepCopyInto(out *PrivateDNSZoneGroupPa
 	}
 	if in.PrivateDNSZoneIdsRefs != nil {
 		in, out := &in.PrivateDNSZoneIdsRefs, &out.PrivateDNSZoneIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.PrivateDNSZoneIdsSelector != nil {
 		in, out := &in.PrivateDNSZoneIdsSelector, &out.PrivateDNSZoneIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -16412,12 +17145,12 @@ func (in *PrivateDNSZoneParameters) DeepCopyInto(out *PrivateDNSZoneParameters) 
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SoaRecord != nil {
@@ -16654,7 +17387,7 @@ func (in *PrivateDNSZoneSoaRecordParameters) DeepCopy() *PrivateDNSZoneSoaRecord
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PrivateDNSZoneSpec) DeepCopyInto(out *PrivateDNSZoneSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -16672,7 +17405,7 @@ func (in *PrivateDNSZoneSpec) DeepCopy() *PrivateDNSZoneSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PrivateDNSZoneStatus) DeepCopyInto(out *PrivateDNSZoneStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -16881,6 +17614,11 @@ func (in *PrivateEndpointInitParameters) DeepCopyInto(out *PrivateEndpointInitPa
 		*out = new(string)
 		**out = **in
 	}
+	if in.EdgeZone != nil {
+		in, out := &in.EdgeZone, &out.EdgeZone
+		*out = new(string)
+		**out = **in
+	}
 	if in.IPConfiguration != nil {
 		in, out := &in.IPConfiguration, &out.IPConfiguration
 		*out = make([]PrivateEndpointIPConfigurationInitParameters, len(*in))
@@ -16910,12 +17648,12 @@ func (in *PrivateEndpointInitParameters) DeepCopyInto(out *PrivateEndpointInitPa
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -16990,6 +17728,11 @@ func (in *PrivateEndpointObservation) DeepCopyInto(out *PrivateEndpointObservati
 	}
 	if in.CustomNetworkInterfaceName != nil {
 		in, out := &in.CustomNetworkInterfaceName, &out.CustomNetworkInterfaceName
+		*out = new(string)
+		**out = **in
+	}
+	if in.EdgeZone != nil {
+		in, out := &in.EdgeZone, &out.EdgeZone
 		*out = new(string)
 		**out = **in
 	}
@@ -17080,6 +17823,11 @@ func (in *PrivateEndpointParameters) DeepCopyInto(out *PrivateEndpointParameters
 		*out = new(string)
 		**out = **in
 	}
+	if in.EdgeZone != nil {
+		in, out := &in.EdgeZone, &out.EdgeZone
+		*out = new(string)
+		**out = **in
+	}
 	if in.IPConfiguration != nil {
 		in, out := &in.IPConfiguration, &out.IPConfiguration
 		*out = make([]PrivateEndpointIPConfigurationParameters, len(*in))
@@ -17109,12 +17857,12 @@ func (in *PrivateEndpointParameters) DeepCopyInto(out *PrivateEndpointParameters
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -17124,12 +17872,12 @@ func (in *PrivateEndpointParameters) DeepCopyInto(out *PrivateEndpointParameters
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -17163,7 +17911,7 @@ func (in *PrivateEndpointParameters) DeepCopy() *PrivateEndpointParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PrivateEndpointSpec) DeepCopyInto(out *PrivateEndpointSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -17181,7 +17929,7 @@ func (in *PrivateEndpointSpec) DeepCopy() *PrivateEndpointSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PrivateEndpointStatus) DeepCopyInto(out *PrivateEndpointStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -17487,6 +18235,11 @@ func (in *ProbeInitParameters) DeepCopyInto(out *ProbeInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ProxyProtocolHeaderEnabled != nil {
+		in, out := &in.ProxyProtocolHeaderEnabled, &out.ProxyProtocolHeaderEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Timeout != nil {
 		in, out := &in.Timeout, &out.Timeout
 		*out = new(float64)
@@ -17562,6 +18315,11 @@ func (in *ProbeObservation) DeepCopyInto(out *ProbeObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ProxyProtocolHeaderEnabled != nil {
+		in, out := &in.ProxyProtocolHeaderEnabled, &out.ProxyProtocolHeaderEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Timeout != nil {
 		in, out := &in.Timeout, &out.Timeout
 		*out = new(float64)
@@ -17630,6 +18388,11 @@ func (in *ProbeParameters) DeepCopyInto(out *ProbeParameters) {
 	if in.Protocol != nil {
 		in, out := &in.Protocol, &out.Protocol
 		*out = new(string)
+		**out = **in
+	}
+	if in.ProxyProtocolHeaderEnabled != nil {
+		in, out := &in.ProxyProtocolHeaderEnabled, &out.ProxyProtocolHeaderEnabled
+		*out = new(bool)
 		**out = **in
 	}
 	if in.Timeout != nil {
@@ -17836,12 +18599,12 @@ func (in *ProfileParameters) DeepCopyInto(out *ProfileParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -17875,7 +18638,7 @@ func (in *ProfileParameters) DeepCopy() *ProfileParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ProfileSpec) DeepCopyInto(out *ProfileSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -17893,7 +18656,7 @@ func (in *ProfileSpec) DeepCopy() *ProfileSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ProfileStatus) DeepCopyInto(out *ProfileStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -18214,7 +18977,7 @@ func (in *RadiusServerInitParameters) DeepCopyInto(out *RadiusServerInitParamete
 		*out = new(float64)
 		**out = **in
 	}
-	in.SecretSecretRef.DeepCopyInto(&out.SecretSecretRef)
+	out.SecretSecretRef = in.SecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new RadiusServerInitParameters.
@@ -18265,7 +19028,7 @@ func (in *RadiusServerParameters) DeepCopyInto(out *RadiusServerParameters) {
 		*out = new(float64)
 		**out = **in
 	}
-	in.SecretSecretRef.DeepCopyInto(&out.SecretSecretRef)
+	out.SecretSecretRef = in.SecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new RadiusServerParameters.
@@ -19674,12 +20437,12 @@ func (in *RouteFilterParameters) DeepCopyInto(out *RouteFilterParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Rule != nil {
@@ -19841,7 +20604,7 @@ func (in *RouteFilterRuleParameters) DeepCopy() *RouteFilterRuleParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RouteFilterSpec) DeepCopyInto(out *RouteFilterSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -19859,7 +20622,7 @@ func (in *RouteFilterSpec) DeepCopy() *RouteFilterSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RouteFilterStatus) DeepCopyInto(out *RouteFilterStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -20308,58 +21071,30 @@ func (in *RoutingPropagatedRouteTableParameters) DeepCopy() *RoutingPropagatedRo
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RoutingRuleInitParameters) DeepCopyInto(out *RoutingRuleInitParameters) {
 	*out = *in
-	if in.AcceptedProtocols != nil {
-		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.Enabled != nil {
-		in, out := &in.Enabled, &out.Enabled
-		*out = new(bool)
+	if in.BackendAddressPoolName != nil {
+		in, out := &in.BackendAddressPoolName, &out.BackendAddressPoolName
+		*out = new(string)
 		**out = **in
 	}
-	if in.ForwardingConfiguration != nil {
-		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
-		*out = new(ForwardingConfigurationInitParameters)
-		(*in).DeepCopyInto(*out)
+	if in.BackendName != nil {
+		in, out := &in.BackendName, &out.BackendName
+		*out = new(string)
+		**out = **in
 	}
-	if in.FrontendEndpoints != nil {
-		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
+	if in.ListenerName != nil {
+		in, out := &in.ListenerName, &out.ListenerName
+		*out = new(string)
+		**out = **in
 	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
 		**out = **in
 	}
-	if in.PatternsToMatch != nil {
-		in, out := &in.PatternsToMatch, &out.PatternsToMatch
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.RedirectConfiguration != nil {
-		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
-		*out = new(RoutingRuleRedirectConfigurationInitParameters)
-		(*in).DeepCopyInto(*out)
+	if in.Priority != nil {
+		in, out := &in.Priority, &out.Priority
+		*out = new(float64)
+		**out = **in
 	}
 }
 
@@ -20376,40 +21111,38 @@ func (in *RoutingRuleInitParameters) DeepCopy() *RoutingRuleInitParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RoutingRuleObservation) DeepCopyInto(out *RoutingRuleObservation) {
 	*out = *in
-	if in.AcceptedProtocols != nil {
-		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.Enabled != nil {
-		in, out := &in.Enabled, &out.Enabled
-		*out = new(bool)
+	if in.BackendAddressPoolID != nil {
+		in, out := &in.BackendAddressPoolID, &out.BackendAddressPoolID
+		*out = new(string)
 		**out = **in
 	}
-	if in.ForwardingConfiguration != nil {
-		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
-		*out = new(ForwardingConfigurationObservation)
-		(*in).DeepCopyInto(*out)
+	if in.BackendAddressPoolName != nil {
+		in, out := &in.BackendAddressPoolName, &out.BackendAddressPoolName
+		*out = new(string)
+		**out = **in
 	}
-	if in.FrontendEndpoints != nil {
-		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
+	if in.BackendID != nil {
+		in, out := &in.BackendID, &out.BackendID
+		*out = new(string)
+		**out = **in
+	}
+	if in.BackendName != nil {
+		in, out := &in.BackendName, &out.BackendName
+		*out = new(string)
+		**out = **in
 	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.ListenerID != nil {
+		in, out := &in.ListenerID, &out.ListenerID
+		*out = new(string)
+		**out = **in
+	}
+	if in.ListenerName != nil {
+		in, out := &in.ListenerName, &out.ListenerName
 		*out = new(string)
 		**out = **in
 	}
@@ -20418,21 +21151,10 @@ func (in *RoutingRuleObservation) DeepCopyInto(out *RoutingRuleObservation) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.PatternsToMatch != nil {
-		in, out := &in.PatternsToMatch, &out.PatternsToMatch
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.RedirectConfiguration != nil {
-		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
-		*out = new(RoutingRuleRedirectConfigurationObservation)
-		(*in).DeepCopyInto(*out)
+	if in.Priority != nil {
+		in, out := &in.Priority, &out.Priority
+		*out = new(float64)
+		**out = **in
 	}
 }
 
@@ -20449,58 +21171,30 @@ func (in *RoutingRuleObservation) DeepCopy() *RoutingRuleObservation {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RoutingRuleParameters) DeepCopyInto(out *RoutingRuleParameters) {
 	*out = *in
-	if in.AcceptedProtocols != nil {
-		in, out := &in.AcceptedProtocols, &out.AcceptedProtocols
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.Enabled != nil {
-		in, out := &in.Enabled, &out.Enabled
-		*out = new(bool)
+	if in.BackendAddressPoolName != nil {
+		in, out := &in.BackendAddressPoolName, &out.BackendAddressPoolName
+		*out = new(string)
 		**out = **in
 	}
-	if in.ForwardingConfiguration != nil {
-		in, out := &in.ForwardingConfiguration, &out.ForwardingConfiguration
-		*out = new(ForwardingConfigurationParameters)
-		(*in).DeepCopyInto(*out)
+	if in.BackendName != nil {
+		in, out := &in.BackendName, &out.BackendName
+		*out = new(string)
+		**out = **in
 	}
-	if in.FrontendEndpoints != nil {
-		in, out := &in.FrontendEndpoints, &out.FrontendEndpoints
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
+	if in.ListenerName != nil {
+		in, out := &in.ListenerName, &out.ListenerName
+		*out = new(string)
+		**out = **in
 	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
 		**out = **in
 	}
-	if in.PatternsToMatch != nil {
-		in, out := &in.PatternsToMatch, &out.PatternsToMatch
-		*out = make([]*string, len(*in))
-		for i := range *in {
-			if (*in)[i] != nil {
-				in, out := &(*in)[i], &(*out)[i]
-				*out = new(string)
-				**out = **in
-			}
-		}
-	}
-	if in.RedirectConfiguration != nil {
-		in, out := &in.RedirectConfiguration, &out.RedirectConfiguration
-		*out = new(RoutingRuleRedirectConfigurationParameters)
-		(*in).DeepCopyInto(*out)
+	if in.Priority != nil {
+		in, out := &in.Priority, &out.Priority
+		*out = new(float64)
+		**out = **in
 	}
 }
 
@@ -21029,7 +21723,7 @@ func (in *SSLCertificateInitParameters) DeepCopyInto(out *SSLCertificateInitPara
 	*out = *in
 	if in.DataSecretRef != nil {
 		in, out := &in.DataSecretRef, &out.DataSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyVaultSecretID != nil {
@@ -21044,7 +21738,7 @@ func (in *SSLCertificateInitParameters) DeepCopyInto(out *SSLCertificateInitPara
 	}
 	if in.PasswordSecretRef != nil {
 		in, out := &in.PasswordSecretRef, &out.PasswordSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 }
@@ -21099,7 +21793,7 @@ func (in *SSLCertificateParameters) DeepCopyInto(out *SSLCertificateParameters) 
 	*out = *in
 	if in.DataSecretRef != nil {
 		in, out := &in.DataSecretRef, &out.DataSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyVaultSecretID != nil {
@@ -21114,7 +21808,7 @@ func (in *SSLCertificateParameters) DeepCopyInto(out *SSLCertificateParameters) 
 	}
 	if in.PasswordSecretRef != nil {
 		in, out := &in.PasswordSecretRef, &out.PasswordSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 }
@@ -21314,6 +22008,11 @@ func (in *SSLProfileInitParameters) DeepCopyInto(out *SSLProfileInitParameters) 
 		*out = new(bool)
 		**out = **in
 	}
+	if in.VerifyClientCertificateIssuerDn != nil {
+		in, out := &in.VerifyClientCertificateIssuerDn, &out.VerifyClientCertificateIssuerDn
+		*out = new(bool)
+		**out = **in
+	}
 	if in.VerifyClientCertificateRevocation != nil {
 		in, out := &in.VerifyClientCertificateRevocation, &out.VerifyClientCertificateRevocation
 		*out = new(string)
@@ -21365,6 +22064,11 @@ func (in *SSLProfileObservation) DeepCopyInto(out *SSLProfileObservation) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.VerifyClientCertificateIssuerDn != nil {
+		in, out := &in.VerifyClientCertificateIssuerDn, &out.VerifyClientCertificateIssuerDn
+		*out = new(bool)
+		**out = **in
+	}
 	if in.VerifyClientCertificateRevocation != nil {
 		in, out := &in.VerifyClientCertificateRevocation, &out.VerifyClientCertificateRevocation
 		*out = new(string)
@@ -21408,6 +22112,11 @@ func (in *SSLProfileParameters) DeepCopyInto(out *SSLProfileParameters) {
 	}
 	if in.VerifyClientCertIssuerDn != nil {
 		in, out := &in.VerifyClientCertIssuerDn, &out.VerifyClientCertIssuerDn
+		*out = new(bool)
+		**out = **in
+	}
+	if in.VerifyClientCertificateIssuerDn != nil {
+		in, out := &in.VerifyClientCertificateIssuerDn, &out.VerifyClientCertificateIssuerDn
 		*out = new(bool)
 		**out = **in
 	}
@@ -21708,7 +22417,7 @@ func (in *ServerInitParameters) DeepCopyInto(out *ServerInitParameters) {
 		*out = new(float64)
 		**out = **in
 	}
-	in.SecretSecretRef.DeepCopyInto(&out.SecretSecretRef)
+	out.SecretSecretRef = in.SecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ServerInitParameters.
@@ -21759,7 +22468,7 @@ func (in *ServerParameters) DeepCopyInto(out *ServerParameters) {
 		*out = new(float64)
 		**out = **in
 	}
-	in.SecretSecretRef.DeepCopyInto(&out.SecretSecretRef)
+	out.SecretSecretRef = in.SecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ServerParameters.
@@ -22436,12 +23145,12 @@ func (in *StorageLocationInitParameters) DeepCopyInto(out *StorageLocationInitPa
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -22501,12 +23210,12 @@ func (in *StorageLocationParameters) DeepCopyInto(out *StorageLocationParameters
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -22858,12 +23567,12 @@ func (in *SubnetParameters) DeepCopyInto(out *SubnetParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceEndpointPolicyIds != nil {
@@ -22900,12 +23609,12 @@ func (in *SubnetParameters) DeepCopyInto(out *SubnetParameters) {
 	}
 	if in.VirtualNetworkNameRef != nil {
 		in, out := &in.VirtualNetworkNameRef, &out.VirtualNetworkNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualNetworkNameSelector != nil {
 		in, out := &in.VirtualNetworkNameSelector, &out.VirtualNetworkNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -22923,7 +23632,7 @@ func (in *SubnetParameters) DeepCopy() *SubnetParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SubnetSpec) DeepCopyInto(out *SubnetSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -22941,7 +23650,7 @@ func (in *SubnetSpec) DeepCopy() *SubnetSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *SubnetStatus) DeepCopyInto(out *SubnetStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -23665,12 +24374,12 @@ func (in *TrafficAnalyticsInitParameters) DeepCopyInto(out *TrafficAnalyticsInit
 	}
 	if in.WorkspaceIDRef != nil {
 		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceIDSelector != nil {
 		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceRegion != nil {
@@ -23685,12 +24394,12 @@ func (in *TrafficAnalyticsInitParameters) DeepCopyInto(out *TrafficAnalyticsInit
 	}
 	if in.WorkspaceResourceIDRef != nil {
 		in, out := &in.WorkspaceResourceIDRef, &out.WorkspaceResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceResourceIDSelector != nil {
 		in, out := &in.WorkspaceResourceIDSelector, &out.WorkspaceResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -23765,12 +24474,12 @@ func (in *TrafficAnalyticsParameters) DeepCopyInto(out *TrafficAnalyticsParamete
 	}
 	if in.WorkspaceIDRef != nil {
 		in, out := &in.WorkspaceIDRef, &out.WorkspaceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceIDSelector != nil {
 		in, out := &in.WorkspaceIDSelector, &out.WorkspaceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceRegion != nil {
@@ -23785,12 +24494,12 @@ func (in *TrafficAnalyticsParameters) DeepCopyInto(out *TrafficAnalyticsParamete
 	}
 	if in.WorkspaceResourceIDRef != nil {
 		in, out := &in.WorkspaceResourceIDRef, &out.WorkspaceResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkspaceResourceIDSelector != nil {
 		in, out := &in.WorkspaceResourceIDSelector, &out.WorkspaceResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -24376,12 +25085,12 @@ func (in *TrafficManagerProfileParameters) DeepCopyInto(out *TrafficManagerProfi
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -24425,7 +25134,7 @@ func (in *TrafficManagerProfileParameters) DeepCopy() *TrafficManagerProfilePara
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TrafficManagerProfileSpec) DeepCopyInto(out *TrafficManagerProfileSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -24443,7 +25152,7 @@ func (in *TrafficManagerProfileSpec) DeepCopy() *TrafficManagerProfileSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TrafficManagerProfileStatus) DeepCopyInto(out *TrafficManagerProfileStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -24571,7 +25280,7 @@ func (in *TrafficSelectorPolicyParameters) DeepCopy() *TrafficSelectorPolicyPara
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TrustedClientCertificateInitParameters) DeepCopyInto(out *TrustedClientCertificateInitParameters) {
 	*out = *in
-	in.DataSecretRef.DeepCopyInto(&out.DataSecretRef)
+	out.DataSecretRef = in.DataSecretRef
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -24617,7 +25326,7 @@ func (in *TrustedClientCertificateObservation) DeepCopy() *TrustedClientCertific
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TrustedClientCertificateParameters) DeepCopyInto(out *TrustedClientCertificateParameters) {
 	*out = *in
-	in.DataSecretRef.DeepCopyInto(&out.DataSecretRef)
+	out.DataSecretRef = in.DataSecretRef
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -24640,7 +25349,7 @@ func (in *TrustedRootCertificateInitParameters) DeepCopyInto(out *TrustedRootCer
 	*out = *in
 	if in.DataSecretRef != nil {
 		in, out := &in.DataSecretRef, &out.DataSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyVaultSecretID != nil {
@@ -24700,7 +25409,7 @@ func (in *TrustedRootCertificateParameters) DeepCopyInto(out *TrustedRootCertifi
 	*out = *in
 	if in.DataSecretRef != nil {
 		in, out := &in.DataSecretRef, &out.DataSecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyVaultSecretID != nil {
@@ -25120,9 +25829,9 @@ func (in *VPNClientConfigurationInitParameters) DeepCopyInto(out *VPNClientConfi
 		*out = new(string)
 		**out = **in
 	}
-	if in.RadiusServerSecret != nil {
-		in, out := &in.RadiusServerSecret, &out.RadiusServerSecret
-		*out = new(string)
+	if in.RadiusServerSecretSecretRef != nil {
+		in, out := &in.RadiusServerSecretSecretRef, &out.RadiusServerSecretSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.RevokedCertificate != nil {
@@ -25223,11 +25932,6 @@ func (in *VPNClientConfigurationObservation) DeepCopyInto(out *VPNClientConfigur
 	}
 	if in.RadiusServerAddress != nil {
 		in, out := &in.RadiusServerAddress, &out.RadiusServerAddress
-		*out = new(string)
-		**out = **in
-	}
-	if in.RadiusServerSecret != nil {
-		in, out := &in.RadiusServerSecret, &out.RadiusServerSecret
 		*out = new(string)
 		**out = **in
 	}
@@ -25332,9 +26036,9 @@ func (in *VPNClientConfigurationParameters) DeepCopyInto(out *VPNClientConfigura
 		*out = new(string)
 		**out = **in
 	}
-	if in.RadiusServerSecret != nil {
-		in, out := &in.RadiusServerSecret, &out.RadiusServerSecret
-		*out = new(string)
+	if in.RadiusServerSecretSecretRef != nil {
+		in, out := &in.RadiusServerSecretSecretRef, &out.RadiusServerSecretSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.RevokedCertificate != nil {
@@ -25571,12 +26275,12 @@ func (in *VPNGatewayConnectionInitParameters) DeepCopyInto(out *VPNGatewayConnec
 	}
 	if in.RemoteVPNSiteIDRef != nil {
 		in, out := &in.RemoteVPNSiteIDRef, &out.RemoteVPNSiteIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RemoteVPNSiteIDSelector != nil {
 		in, out := &in.RemoteVPNSiteIDSelector, &out.RemoteVPNSiteIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Routing != nil {
@@ -25711,12 +26415,12 @@ func (in *VPNGatewayConnectionParameters) DeepCopyInto(out *VPNGatewayConnection
 	}
 	if in.RemoteVPNSiteIDRef != nil {
 		in, out := &in.RemoteVPNSiteIDRef, &out.RemoteVPNSiteIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RemoteVPNSiteIDSelector != nil {
 		in, out := &in.RemoteVPNSiteIDSelector, &out.RemoteVPNSiteIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Routing != nil {
@@ -25738,12 +26442,12 @@ func (in *VPNGatewayConnectionParameters) DeepCopyInto(out *VPNGatewayConnection
 	}
 	if in.VPNGatewayIDRef != nil {
 		in, out := &in.VPNGatewayIDRef, &out.VPNGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VPNGatewayIDSelector != nil {
 		in, out := &in.VPNGatewayIDSelector, &out.VPNGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VPNLink != nil {
@@ -25984,7 +26688,7 @@ func (in *VPNGatewayConnectionRoutingPropagatedRouteTableParameters) DeepCopy() 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNGatewayConnectionSpec) DeepCopyInto(out *VPNGatewayConnectionSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -26002,7 +26706,7 @@ func (in *VPNGatewayConnectionSpec) DeepCopy() *VPNGatewayConnectionSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNGatewayConnectionStatus) DeepCopyInto(out *VPNGatewayConnectionStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -26238,12 +26942,12 @@ func (in *VPNGatewayInitParameters) DeepCopyInto(out *VPNGatewayInitParameters) 
 	}
 	if in.VirtualHubIDRef != nil {
 		in, out := &in.VirtualHubIDRef, &out.VirtualHubIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubIDSelector != nil {
 		in, out := &in.VirtualHubIDSelector, &out.VirtualHubIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -26393,12 +27097,12 @@ func (in *VPNGatewayParameters) DeepCopyInto(out *VPNGatewayParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoutingPreference != nil {
@@ -26434,12 +27138,12 @@ func (in *VPNGatewayParameters) DeepCopyInto(out *VPNGatewayParameters) {
 	}
 	if in.VirtualHubIDRef != nil {
 		in, out := &in.VirtualHubIDRef, &out.VirtualHubIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubIDSelector != nil {
 		in, out := &in.VirtualHubIDSelector, &out.VirtualHubIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -26457,7 +27161,7 @@ func (in *VPNGatewayParameters) DeepCopy() *VPNGatewayParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNGatewaySpec) DeepCopyInto(out *VPNGatewaySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -26475,7 +27179,7 @@ func (in *VPNGatewaySpec) DeepCopy() *VPNGatewaySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNGatewayStatus) DeepCopyInto(out *VPNGatewayStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -27445,12 +28149,12 @@ func (in *VPNServerConfigurationParameters) DeepCopyInto(out *VPNServerConfigura
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -27506,7 +28210,7 @@ func (in *VPNServerConfigurationParameters) DeepCopy() *VPNServerConfigurationPa
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNServerConfigurationSpec) DeepCopyInto(out *VPNServerConfigurationSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -27524,7 +28228,7 @@ func (in *VPNServerConfigurationSpec) DeepCopy() *VPNServerConfigurationSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNServerConfigurationStatus) DeepCopyInto(out *VPNServerConfigurationStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -27629,12 +28333,12 @@ func (in *VPNSiteInitParameters) DeepCopyInto(out *VPNSiteInitParameters) {
 	}
 	if in.VirtualWanIDRef != nil {
 		in, out := &in.VirtualWanIDRef, &out.VirtualWanIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualWanIDSelector != nil {
 		in, out := &in.VirtualWanIDSelector, &out.VirtualWanIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -27813,12 +28517,12 @@ func (in *VPNSiteParameters) DeepCopyInto(out *VPNSiteParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -27844,12 +28548,12 @@ func (in *VPNSiteParameters) DeepCopyInto(out *VPNSiteParameters) {
 	}
 	if in.VirtualWanIDRef != nil {
 		in, out := &in.VirtualWanIDRef, &out.VirtualWanIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualWanIDSelector != nil {
 		in, out := &in.VirtualWanIDSelector, &out.VirtualWanIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -27867,7 +28571,7 @@ func (in *VPNSiteParameters) DeepCopy() *VPNSiteParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNSiteSpec) DeepCopyInto(out *VPNSiteSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -27885,7 +28589,7 @@ func (in *VPNSiteSpec) DeepCopy() *VPNSiteSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VPNSiteStatus) DeepCopyInto(out *VPNSiteStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -27941,12 +28645,12 @@ func (in *VirtualHubConnectionInitParameters) DeepCopyInto(out *VirtualHubConnec
 	}
 	if in.RemoteVirtualNetworkIDRef != nil {
 		in, out := &in.RemoteVirtualNetworkIDRef, &out.RemoteVirtualNetworkIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RemoteVirtualNetworkIDSelector != nil {
 		in, out := &in.RemoteVirtualNetworkIDSelector, &out.RemoteVirtualNetworkIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Routing != nil {
@@ -28053,12 +28757,12 @@ func (in *VirtualHubConnectionParameters) DeepCopyInto(out *VirtualHubConnection
 	}
 	if in.RemoteVirtualNetworkIDRef != nil {
 		in, out := &in.RemoteVirtualNetworkIDRef, &out.RemoteVirtualNetworkIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RemoteVirtualNetworkIDSelector != nil {
 		in, out := &in.RemoteVirtualNetworkIDSelector, &out.RemoteVirtualNetworkIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Routing != nil {
@@ -28073,12 +28777,12 @@ func (in *VirtualHubConnectionParameters) DeepCopyInto(out *VirtualHubConnection
 	}
 	if in.VirtualHubIDRef != nil {
 		in, out := &in.VirtualHubIDRef, &out.VirtualHubIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualHubIDSelector != nil {
 		in, out := &in.VirtualHubIDSelector, &out.VirtualHubIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -28103,12 +28807,12 @@ func (in *VirtualHubConnectionRoutingInitParameters) DeepCopyInto(out *VirtualHu
 	}
 	if in.AssociatedRouteTableIDRef != nil {
 		in, out := &in.AssociatedRouteTableIDRef, &out.AssociatedRouteTableIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AssociatedRouteTableIDSelector != nil {
 		in, out := &in.AssociatedRouteTableIDSelector, &out.AssociatedRouteTableIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.InboundRouteMapID != nil {
@@ -28217,12 +28921,12 @@ func (in *VirtualHubConnectionRoutingParameters) DeepCopyInto(out *VirtualHubCon
 	}
 	if in.AssociatedRouteTableIDRef != nil {
 		in, out := &in.AssociatedRouteTableIDRef, &out.AssociatedRouteTableIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.AssociatedRouteTableIDSelector != nil {
 		in, out := &in.AssociatedRouteTableIDSelector, &out.AssociatedRouteTableIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.InboundRouteMapID != nil {
@@ -28272,7 +28976,7 @@ func (in *VirtualHubConnectionRoutingParameters) DeepCopy() *VirtualHubConnectio
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualHubConnectionSpec) DeepCopyInto(out *VirtualHubConnectionSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -28290,7 +28994,7 @@ func (in *VirtualHubConnectionSpec) DeepCopy() *VirtualHubConnectionSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualHubConnectionStatus) DeepCopyInto(out *VirtualHubConnectionStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -28703,7 +29407,12 @@ func (in *VirtualNetworkGatewayConnectionInitParameters) DeepCopyInto(out *Virtu
 	*out = *in
 	if in.AuthorizationKeySecretRef != nil {
 		in, out := &in.AuthorizationKeySecretRef, &out.AuthorizationKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
+		**out = **in
+	}
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
+		*out = new(bool)
 		**out = **in
 	}
 	if in.ConnectionMode != nil {
@@ -28780,12 +29489,12 @@ func (in *VirtualNetworkGatewayConnectionInitParameters) DeepCopyInto(out *Virtu
 	}
 	if in.LocalNetworkGatewayIDRef != nil {
 		in, out := &in.LocalNetworkGatewayIDRef, &out.LocalNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.LocalNetworkGatewayIDSelector != nil {
 		in, out := &in.LocalNetworkGatewayIDSelector, &out.LocalNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Location != nil {
@@ -28800,12 +29509,12 @@ func (in *VirtualNetworkGatewayConnectionInitParameters) DeepCopyInto(out *Virtu
 	}
 	if in.PeerVirtualNetworkGatewayIDRef != nil {
 		in, out := &in.PeerVirtualNetworkGatewayIDRef, &out.PeerVirtualNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PeerVirtualNetworkGatewayIDSelector != nil {
 		in, out := &in.PeerVirtualNetworkGatewayIDSelector, &out.PeerVirtualNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrivateLinkFastPathEnabled != nil {
@@ -28820,7 +29529,7 @@ func (in *VirtualNetworkGatewayConnectionInitParameters) DeepCopyInto(out *Virtu
 	}
 	if in.SharedKeySecretRef != nil {
 		in, out := &in.SharedKeySecretRef, &out.SharedKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.Tags != nil {
@@ -28863,12 +29572,12 @@ func (in *VirtualNetworkGatewayConnectionInitParameters) DeepCopyInto(out *Virtu
 	}
 	if in.VirtualNetworkGatewayIDRef != nil {
 		in, out := &in.VirtualNetworkGatewayIDRef, &out.VirtualNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualNetworkGatewayIDSelector != nil {
 		in, out := &in.VirtualNetworkGatewayIDSelector, &out.VirtualNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -29083,6 +29792,11 @@ func (in *VirtualNetworkGatewayConnectionList) DeepCopyObject() runtime.Object {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkGatewayConnectionObservation) DeepCopyInto(out *VirtualNetworkGatewayConnectionObservation) {
 	*out = *in
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ConnectionMode != nil {
 		in, out := &in.ConnectionMode, &out.ConnectionMode
 		*out = new(string)
@@ -29240,7 +29954,12 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	*out = *in
 	if in.AuthorizationKeySecretRef != nil {
 		in, out := &in.AuthorizationKeySecretRef, &out.AuthorizationKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
+		**out = **in
+	}
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
+		*out = new(bool)
 		**out = **in
 	}
 	if in.ConnectionMode != nil {
@@ -29317,12 +30036,12 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.LocalNetworkGatewayIDRef != nil {
 		in, out := &in.LocalNetworkGatewayIDRef, &out.LocalNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.LocalNetworkGatewayIDSelector != nil {
 		in, out := &in.LocalNetworkGatewayIDSelector, &out.LocalNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Location != nil {
@@ -29337,12 +30056,12 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.PeerVirtualNetworkGatewayIDRef != nil {
 		in, out := &in.PeerVirtualNetworkGatewayIDRef, &out.PeerVirtualNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PeerVirtualNetworkGatewayIDSelector != nil {
 		in, out := &in.PeerVirtualNetworkGatewayIDSelector, &out.PeerVirtualNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrivateLinkFastPathEnabled != nil {
@@ -29357,12 +30076,12 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoutingWeight != nil {
@@ -29372,7 +30091,7 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.SharedKeySecretRef != nil {
 		in, out := &in.SharedKeySecretRef, &out.SharedKeySecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.Tags != nil {
@@ -29415,12 +30134,12 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopyInto(out *VirtualNe
 	}
 	if in.VirtualNetworkGatewayIDRef != nil {
 		in, out := &in.VirtualNetworkGatewayIDRef, &out.VirtualNetworkGatewayIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualNetworkGatewayIDSelector != nil {
 		in, out := &in.VirtualNetworkGatewayIDSelector, &out.VirtualNetworkGatewayIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -29438,7 +30157,7 @@ func (in *VirtualNetworkGatewayConnectionParameters) DeepCopy() *VirtualNetworkG
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkGatewayConnectionSpec) DeepCopyInto(out *VirtualNetworkGatewayConnectionSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -29456,7 +30175,7 @@ func (in *VirtualNetworkGatewayConnectionSpec) DeepCopy() *VirtualNetworkGateway
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkGatewayConnectionStatus) DeepCopyInto(out *VirtualNetworkGatewayConnectionStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -29490,12 +30209,12 @@ func (in *VirtualNetworkGatewayIPConfigurationInitParameters) DeepCopyInto(out *
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -29505,12 +30224,12 @@ func (in *VirtualNetworkGatewayIPConfigurationInitParameters) DeepCopyInto(out *
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -29580,12 +30299,12 @@ func (in *VirtualNetworkGatewayIPConfigurationParameters) DeepCopyInto(out *Virt
 	}
 	if in.PublicIPAddressIDRef != nil {
 		in, out := &in.PublicIPAddressIDRef, &out.PublicIPAddressIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PublicIPAddressIDSelector != nil {
 		in, out := &in.PublicIPAddressIDSelector, &out.PublicIPAddressIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetID != nil {
@@ -29595,12 +30314,12 @@ func (in *VirtualNetworkGatewayIPConfigurationParameters) DeepCopyInto(out *Virt
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -29620,6 +30339,11 @@ func (in *VirtualNetworkGatewayInitParameters) DeepCopyInto(out *VirtualNetworkG
 	*out = *in
 	if in.ActiveActive != nil {
 		in, out := &in.ActiveActive, &out.ActiveActive
+		*out = new(bool)
+		**out = **in
+	}
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
 		*out = new(bool)
 		**out = **in
 	}
@@ -29678,6 +30402,16 @@ func (in *VirtualNetworkGatewayInitParameters) DeepCopyInto(out *VirtualNetworkG
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
 		*out = new(string)
+		**out = **in
+	}
+	if in.MaximumScaleUnit != nil {
+		in, out := &in.MaximumScaleUnit, &out.MaximumScaleUnit
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MinimumScaleUnit != nil {
+		in, out := &in.MinimumScaleUnit, &out.MinimumScaleUnit
+		*out = new(float64)
 		**out = **in
 	}
 	if in.PolicyGroup != nil {
@@ -29790,6 +30524,11 @@ func (in *VirtualNetworkGatewayObservation) DeepCopyInto(out *VirtualNetworkGate
 		*out = new(bool)
 		**out = **in
 	}
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.BGPRouteTranslationForNATEnabled != nil {
 		in, out := &in.BGPRouteTranslationForNATEnabled, &out.BGPRouteTranslationForNATEnabled
 		*out = new(bool)
@@ -29850,6 +30589,16 @@ func (in *VirtualNetworkGatewayObservation) DeepCopyInto(out *VirtualNetworkGate
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
 		*out = new(string)
+		**out = **in
+	}
+	if in.MaximumScaleUnit != nil {
+		in, out := &in.MaximumScaleUnit, &out.MaximumScaleUnit
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MinimumScaleUnit != nil {
+		in, out := &in.MinimumScaleUnit, &out.MinimumScaleUnit
+		*out = new(float64)
 		**out = **in
 	}
 	if in.PolicyGroup != nil {
@@ -29935,6 +30684,11 @@ func (in *VirtualNetworkGatewayParameters) DeepCopyInto(out *VirtualNetworkGatew
 		*out = new(bool)
 		**out = **in
 	}
+	if in.BGPEnabled != nil {
+		in, out := &in.BGPEnabled, &out.BGPEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.BGPRouteTranslationForNATEnabled != nil {
 		in, out := &in.BGPRouteTranslationForNATEnabled, &out.BGPRouteTranslationForNATEnabled
 		*out = new(bool)
@@ -29992,6 +30746,16 @@ func (in *VirtualNetworkGatewayParameters) DeepCopyInto(out *VirtualNetworkGatew
 		*out = new(string)
 		**out = **in
 	}
+	if in.MaximumScaleUnit != nil {
+		in, out := &in.MaximumScaleUnit, &out.MaximumScaleUnit
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MinimumScaleUnit != nil {
+		in, out := &in.MinimumScaleUnit, &out.MinimumScaleUnit
+		*out = new(float64)
+		**out = **in
+	}
 	if in.PolicyGroup != nil {
 		in, out := &in.PolicyGroup, &out.PolicyGroup
 		*out = make([]PolicyGroupParameters, len(*in))
@@ -30016,12 +30780,12 @@ func (in *VirtualNetworkGatewayParameters) DeepCopyInto(out *VirtualNetworkGatew
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Sku != nil {
@@ -30080,7 +30844,7 @@ func (in *VirtualNetworkGatewayParameters) DeepCopy() *VirtualNetworkGatewayPara
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkGatewaySpec) DeepCopyInto(out *VirtualNetworkGatewaySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -30098,7 +30862,7 @@ func (in *VirtualNetworkGatewaySpec) DeepCopy() *VirtualNetworkGatewaySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkGatewayStatus) DeepCopyInto(out *VirtualNetworkGatewayStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -30494,12 +31258,12 @@ func (in *VirtualNetworkParameters) DeepCopyInto(out *VirtualNetworkParameters) 
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -30533,7 +31297,7 @@ func (in *VirtualNetworkParameters) DeepCopy() *VirtualNetworkParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkSpec) DeepCopyInto(out *VirtualNetworkSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -30551,7 +31315,7 @@ func (in *VirtualNetworkSpec) DeepCopy() *VirtualNetworkSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *VirtualNetworkStatus) DeepCopyInto(out *VirtualNetworkStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -30922,12 +31686,12 @@ func (in *WatcherFlowLogInitParameters) DeepCopyInto(out *WatcherFlowLogInitPara
 	}
 	if in.NetworkSecurityGroupIDRef != nil {
 		in, out := &in.NetworkSecurityGroupIDRef, &out.NetworkSecurityGroupIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkSecurityGroupIDSelector != nil {
 		in, out := &in.NetworkSecurityGroupIDSelector, &out.NetworkSecurityGroupIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RetentionPolicy != nil {
@@ -30942,12 +31706,12 @@ func (in *WatcherFlowLogInitParameters) DeepCopyInto(out *WatcherFlowLogInitPara
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -30973,12 +31737,12 @@ func (in *WatcherFlowLogInitParameters) DeepCopyInto(out *WatcherFlowLogInitPara
 	}
 	if in.TargetResourceIDRef != nil {
 		in, out := &in.TargetResourceIDRef, &out.TargetResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetResourceIDSelector != nil {
 		in, out := &in.TargetResourceIDSelector, &out.TargetResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TrafficAnalytics != nil {
@@ -31141,12 +31905,12 @@ func (in *WatcherFlowLogParameters) DeepCopyInto(out *WatcherFlowLogParameters) 
 	}
 	if in.NetworkSecurityGroupIDRef != nil {
 		in, out := &in.NetworkSecurityGroupIDRef, &out.NetworkSecurityGroupIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkSecurityGroupIDSelector != nil {
 		in, out := &in.NetworkSecurityGroupIDSelector, &out.NetworkSecurityGroupIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkWatcherName != nil {
@@ -31156,12 +31920,12 @@ func (in *WatcherFlowLogParameters) DeepCopyInto(out *WatcherFlowLogParameters) 
 	}
 	if in.NetworkWatcherNameRef != nil {
 		in, out := &in.NetworkWatcherNameRef, &out.NetworkWatcherNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.NetworkWatcherNameSelector != nil {
 		in, out := &in.NetworkWatcherNameSelector, &out.NetworkWatcherNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupName != nil {
@@ -31171,12 +31935,12 @@ func (in *WatcherFlowLogParameters) DeepCopyInto(out *WatcherFlowLogParameters) 
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RetentionPolicy != nil {
@@ -31191,12 +31955,12 @@ func (in *WatcherFlowLogParameters) DeepCopyInto(out *WatcherFlowLogParameters) 
 	}
 	if in.StorageAccountIDRef != nil {
 		in, out := &in.StorageAccountIDRef, &out.StorageAccountIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.StorageAccountIDSelector != nil {
 		in, out := &in.StorageAccountIDSelector, &out.StorageAccountIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -31222,12 +31986,12 @@ func (in *WatcherFlowLogParameters) DeepCopyInto(out *WatcherFlowLogParameters) 
 	}
 	if in.TargetResourceIDRef != nil {
 		in, out := &in.TargetResourceIDRef, &out.TargetResourceIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetResourceIDSelector != nil {
 		in, out := &in.TargetResourceIDSelector, &out.TargetResourceIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TrafficAnalytics != nil {
@@ -31255,7 +32019,7 @@ func (in *WatcherFlowLogParameters) DeepCopy() *WatcherFlowLogParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WatcherFlowLogSpec) DeepCopyInto(out *WatcherFlowLogSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -31273,7 +32037,7 @@ func (in *WatcherFlowLogSpec) DeepCopy() *WatcherFlowLogSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WatcherFlowLogStatus) DeepCopyInto(out *WatcherFlowLogStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -31516,12 +32280,12 @@ func (in *WebApplicationFirewallPolicyParameters) DeepCopyInto(out *WebApplicati
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -31555,7 +32319,7 @@ func (in *WebApplicationFirewallPolicyParameters) DeepCopy() *WebApplicationFire
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WebApplicationFirewallPolicySpec) DeepCopyInto(out *WebApplicationFirewallPolicySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -31573,7 +32337,7 @@ func (in *WebApplicationFirewallPolicySpec) DeepCopy() *WebApplicationFirewallPo
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WebApplicationFirewallPolicyStatus) DeepCopyInto(out *WebApplicationFirewallPolicyStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 

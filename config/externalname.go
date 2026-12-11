@@ -225,6 +225,20 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_cognitive_account_rai_blocklist": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/raiBlocklists/{{ .external_name }}"),
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.CognitiveServices/accounts/account1/raiPolicies/policy1
 	"azurerm_cognitive_account_rai_policy": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/raiPolicies/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.CognitiveServices/accounts/account1/projects/project1
+	"azurerm_cognitive_account_project": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/projects/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.CognitiveServices/accounts/account1
+	"azurerm_cognitive_account_customer_managed_key": config.TemplatedStringAsIdentifier("", "{{ .parameters.cognitive_account_id }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.CognitiveServices/accounts/account1/connections/connection1
+	"azurerm_cognitive_account_connection_account_key": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/connections/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.CognitiveServices/accounts/account1/connections/connection1
+	"azurerm_cognitive_account_connection_account_managed_identity": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/connections/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.CognitiveServices/accounts/account1/connections/connection1
+	"azurerm_cognitive_account_connection_api_key": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/connections/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.CognitiveServices/accounts/account1/connections/connection1
+	"azurerm_cognitive_account_connection_custom_keys": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/connections/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.CognitiveServices/accounts/account1/connections/connection1
+	"azurerm_cognitive_account_connection_entra_id": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cognitive_account_id }}/connections/{{ .external_name }}"),
 
 	// communication
 	//
@@ -724,6 +738,9 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_redis_cache_access_policy_assignment": config.TemplatedStringAsIdentifier("name", "{{ .parameters.redis_cache_id }}/accessPolicyAssignments/{{ .external_name }}"),
 	// terraform import azurerm_managed_redis.example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.Cache/redisEnterprise/cluster1
 	"azurerm_managed_redis": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Cache/redisEnterprise/{{ .external_name }}"),
+	// The access policy assignment name is always the object_id and the database
+	// is always "default"; the ID is fully derived from managed_redis_id and object_id.
+	"azurerm_managed_redis_access_policy_assignment": config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_redis_id }}/databases/default/accessPolicyAssignments/{{ .parameters.object_id }}"),
 
 	// resource
 	"azurerm_resource_group_template_deployment": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Resources/deployments/{{ .external_name }}"),
@@ -807,7 +824,7 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_mssql_managed_instance_transparent_data_encryption":    config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_instance_id }}/encryptionProtector/current"),
 	"azurerm_mssql_managed_database":                                config.TemplatedStringAsIdentifier("name", "{{ .parameters.managed_instance_id }}/databases/{{ .external_name }}"),
 	"azurerm_mssql_managed_instance_active_directory_administrator": config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_instance_id }}/administrators/activeDirectory"),
-	"azurerm_mssql_managed_instance_failover_group":                 config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Sql/locations/{{ .parameters.location }}/instanceFailoverGroups/{{ .external_name }}"),
+	"azurerm_mssql_managed_instance_failover_group":                 mssqlManagedInstanceFailoverGroupExternalName(),
 	"azurerm_mssql_managed_instance_vulnerability_assessment":       config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_instance_id }}/vulnerabilityAssessments/Default"),
 	"azurerm_mssql_outbound_firewall_rule":                          config.TemplatedStringAsIdentifier("name", "{{ .parameters.server_id }}/outboundFirewallRules/{{ .external_name }}"),
 	"azurerm_mssql_server_dns_alias":                                config.TemplatedStringAsIdentifier("name", "{{ .parameters.mssql_server_id }}/dnsAliases/{{ .external_name }}"),
@@ -1107,7 +1124,7 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_relay_hybrid_connection": config.IdentifierFromProvider,
 	// Azure Relay Hybrid Connection Authorization Rules can be imported using the resource id
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.Relay/namespaces/namespace1/hybridConnections/connection1/authorizationRules/rule1
-	"azurerm_relay_hybrid_connection_authorization_rule": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Relay/namespaces/{{ .parameters.relay_namespace_name }}/hybridConnections/{{ .parameters.hybrid_connection_name }}/authorizationRules/{{ .external_name }}"),
+	"azurerm_relay_hybrid_connection_authorization_rule": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Relay/namespaces/{{ .parameters.namespace_name }}/hybridConnections/{{ .parameters.hybrid_connection_name }}/authorizationRules/{{ .external_name }}"),
 
 	// resource
 	//
@@ -1256,6 +1273,12 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// Dev Center Project can be imported using the resource id
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.DevCenter/projects/example
 	"azurerm_dev_center_project": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.DevCenter/projects/{{ .external_name }}"),
+
+	// devopsinfrastructure
+	//
+	// Managed DevOps Pool can be imported using the resource id
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.DevOpsInfrastructure/pools/pool1
+	"azurerm_managed_devops_pool": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.DevOpsInfrastructure/pools/{{ .external_name }}"),
 
 	// security
 	//
@@ -1912,6 +1935,18 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// AI Foundry Projects can be imported using the resource id
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.MachineLearningServices/workspaces/project1
 	"azurerm_ai_foundry_project": aiFoundryProjectExternalName(),
+	// Machine Learning Blob Storage DataStores can be imported using the resource id
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.MachineLearningServices/workspaces/mlw1/dataStores/datastore1
+	"azurerm_machine_learning_datastore_blobstorage": config.TemplatedStringAsIdentifier("name", "{{ .parameters.workspace_id }}/dataStores/{{ .external_name }}"),
+	// Machine Learning Data Lake Gen2 DataStores can be imported using the resource id
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.MachineLearningServices/workspaces/mlw1/dataStores/datastore1
+	"azurerm_machine_learning_datastore_datalake_gen2": config.TemplatedStringAsIdentifier("name", "{{ .parameters.workspace_id }}/dataStores/{{ .external_name }}"),
+	// Machine Learning File Share DataStores can be imported using the resource id
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.MachineLearningServices/workspaces/mlw1/dataStores/datastore1
+	"azurerm_machine_learning_datastore_fileshare": config.TemplatedStringAsIdentifier("name", "{{ .parameters.workspace_id }}/dataStores/{{ .external_name }}"),
+	// Machine Learning Inference Clusters can be imported using the resource id
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resGroup1/providers/Microsoft.MachineLearningServices/workspaces/workspace1/computes/cluster1
+	"azurerm_machine_learning_inference_cluster": config.TemplatedStringAsIdentifier("name", "{{ .parameters.machine_learning_workspace_id }}/computes/{{ .external_name }}"),
 
 	// maintenance
 	//
@@ -2458,6 +2493,44 @@ func apiManagementSubscription() config.ExternalName {
 		return templatedGetIDFn(ctx, externalName, parameters, terraformProviderConfig)
 	}
 	e.DisableNameInitializer = true
+	return e
+}
+
+// mssqlManagedInstanceFailoverGroupExternalName returns the ExternalName
+// configuration for azurerm_mssql_managed_instance_failover_group. The
+// resource has no resource_group_name argument, so the subscription and the
+// resource group must be parsed from managed_instance_id to construct the
+// Terraform resource ID, mirroring how the Terraform provider builds it:
+// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Sql/locations/{location}/instanceFailoverGroups/{name}
+func mssqlManagedInstanceFailoverGroupExternalName() config.ExternalName {
+	e := config.NameAsIdentifier
+	e.GetExternalNameFn = func(tfstate map[string]any) (string, error) {
+		id, ok := tfstate["id"].(string)
+		if !ok || id == "" {
+			return "", errors.New("id does not exist in tfstate")
+		}
+		parts := strings.Split(id, "/")
+		return parts[len(parts)-1], nil
+	}
+	e.GetIDFn = func(_ context.Context, externalName string, parameters map[string]any, _ map[string]any) (string, error) {
+		miID, ok := parameters["managed_instance_id"].(string)
+		if !ok || miID == "" {
+			return "", errors.New("managed_instance_id is required to construct the resource ID")
+		}
+		parts := strings.Split(miID, "/")
+		if len(parts) < 5 {
+			return "", fmt.Errorf("invalid managed_instance_id format: %s", miID)
+		}
+		location, ok := parameters["location"].(string)
+		if !ok || location == "" {
+			return "", errors.New("location is required to construct the resource ID")
+		}
+		// The Terraform provider normalizes the location when building the
+		// ID, e.g. "West Europe" becomes "westeurope".
+		location = strings.ReplaceAll(strings.ToLower(location), " ", "")
+		return fmt.Sprintf("/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Sql/locations/%s/instanceFailoverGroups/%s",
+			parts[2], parts[4], location, externalName), nil
+	}
 	return e
 }
 

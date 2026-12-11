@@ -19,7 +19,6 @@ import (
 	"github.com/upbound/provider-azure/v2/config/cluster"
 	"github.com/upbound/provider-azure/v2/config/cluster/common"
 	"github.com/upbound/provider-azure/v2/config/templates"
-	"github.com/upbound/provider-azure/v2/hack"
 )
 
 // GetProvider returns provider configuration
@@ -49,7 +48,7 @@ func GetProvider(_ context.Context, sdkProvider *schema.Provider, generationProv
 		ujconfig.WithControllerTemplate(templates.ControllerTemplate),
 		ujconfig.WithReferenceInjectors([]ujconfig.ReferenceInjector{reference.NewInjector(modulePath)}),
 		ujconfig.WithFeaturesPackage("internal/features"),
-		ujconfig.WithMainTemplate(hack.MainTemplate),
+		ujconfig.WithMainTemplate(templates.MainTemplate),
 		ujconfig.WithTerraformProvider(sdkProvider),
 		ujconfig.WithSchemaTraversers(&ujconfig.SingletonListEmbedder{}),
 	)
@@ -105,6 +104,16 @@ func bumpVersionsWithEmbeddedLists(pc *ujconfig.Provider) {
 		if _, ok := oldSLAPIs[name]; ok {
 			r.Version = "v1beta2"
 			r.PreviousVersions = []string{"v1beta1"}
+			// Every version still in PreviousVersions here predates the
+			// singleton list to embedded object flattening, so its CRD type
+			// declares the field as a list - already the shape Terraform
+			// expects. Recording them tells a consumer that works at a
+			// requested API version rather than the reconciled one, i.e. the
+			// diff server, to skip the singleton list conversion for those
+			// versions; applying it would wrap the list into a list of lists.
+			// The reconciler itself is unaffected, as the API server converts
+			// every object to r.Version before a controller sees it.
+			r.SingletonListVersions = append([]string(nil), r.PreviousVersions...)
 			r.SetCRDStorageVersion(r.Version)
 			r.ControllerReconcileVersion = r.Version //nolint:staticcheck
 			r.Conversions = []conversion.Conversion{

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ExpressRoutePortIdentityInitParameters struct {
@@ -170,11 +169,11 @@ type ExpressRoutePortParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags which should be assigned to the Express Route Port.
 	// +kubebuilder:validation:Optional
@@ -190,7 +189,7 @@ type Link1InitParameters struct {
 	// The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
 	// The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
@@ -217,7 +216,7 @@ type Link1Observation struct {
 	// The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
 	// The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
@@ -246,7 +245,7 @@ type Link1Parameters struct {
 	// +kubebuilder:validation:Optional
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	// +kubebuilder:validation:Optional
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
@@ -267,7 +266,7 @@ type Link2InitParameters struct {
 	// The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
 	// The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
@@ -294,7 +293,7 @@ type Link2Observation struct {
 	// The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
 	// The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
@@ -323,7 +322,7 @@ type Link2Parameters struct {
 	// +kubebuilder:validation:Optional
 	MacsecCakKeyvaultSecretID *string `json:"macsecCakKeyvaultSecretId,omitempty" tf:"macsec_cak_keyvault_secret_id,omitempty"`
 
-	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128 and GcmAes256. Defaults to GcmAes128.
+	// The MACSec cipher used for this Express Route Port Link. Possible values are GcmAes128, GcmAes256, GcmAesXpn128 and GcmAesXpn256. Defaults to GcmAes128.
 	// +kubebuilder:validation:Optional
 	MacsecCipher *string `json:"macsecCipher,omitempty" tf:"macsec_cipher,omitempty"`
 
@@ -355,8 +354,8 @@ type ExpressRoutePortSpec struct {
 
 // ExpressRoutePortStatus defines the observed state of ExpressRoutePort.
 type ExpressRoutePortStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ExpressRoutePortObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ExpressRoutePortObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,14 +10,23 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AttachedDatabaseConfigurationInitParameters struct {
 
 	// The resource id of the cluster where the databases you would like to attach reside.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	ClusterID *string `json:"clusterId,omitempty" tf:"cluster_id,omitempty"`
+
+	// Reference to a Cluster in kusto to populate clusterId.
+	// +kubebuilder:validation:Optional
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+
+	// Selector for a Cluster in kusto to populate clusterId.
+	// +kubebuilder:validation:Optional
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Specifies the name of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
@@ -25,36 +34,42 @@ type AttachedDatabaseConfigurationInitParameters struct {
 
 	// Reference to a Cluster in kusto to populate clusterName.
 	// +kubebuilder:validation:Optional
-	ClusterNameRef *v1.NamespacedReference `json:"clusterNameRef,omitempty" tf:"-"`
+	ClusterNameRef *v2.NamespacedReference `json:"clusterNameRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kusto to populate clusterName.
 	// +kubebuilder:validation:Optional
-	ClusterNameSelector *v1.NamespacedSelector `json:"clusterNameSelector,omitempty" tf:"-"`
+	ClusterNameSelector *v2.NamespacedSelector `json:"clusterNameSelector,omitempty" tf:"-"`
 
 	// The Kusto Attached Database Configuration ID.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v2/apis/namespaced/rconfig.ExtractResourceID()
 	ClusterResourceID *string `json:"clusterResourceId,omitempty" tf:"cluster_resource_id,omitempty"`
 
 	// Reference to a Cluster in kusto to populate clusterResourceId.
 	// +kubebuilder:validation:Optional
-	ClusterResourceIDRef *v1.NamespacedReference `json:"clusterResourceIdRef,omitempty" tf:"-"`
+	ClusterResourceIDRef *v2.NamespacedReference `json:"clusterResourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kusto to populate clusterResourceId.
 	// +kubebuilder:validation:Optional
-	ClusterResourceIDSelector *v1.NamespacedSelector `json:"clusterResourceIdSelector,omitempty" tf:"-"`
+	ClusterResourceIDSelector *v2.NamespacedSelector `json:"clusterResourceIdSelector,omitempty" tf:"-"`
 
 	// The name of the database which you would like to attach, use * if you want to follow all current and future databases. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Database
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
+	// The database name to use for the attached database instead of using the original database name. Relevant only when attaching to a specific database.
+	DatabaseNameOverride *string `json:"databaseNameOverride,omitempty" tf:"database_name_override,omitempty"`
+
+	// Adds a prefix to the attached databases name. When following an entire cluster, that prefix would be added to all of the databases original names from leader cluster.
+	DatabaseNamePrefix *string `json:"databaseNamePrefix,omitempty" tf:"database_name_prefix,omitempty"`
+
 	// Reference to a Database in kusto to populate databaseName.
 	// +kubebuilder:validation:Optional
-	DatabaseNameRef *v1.NamespacedReference `json:"databaseNameRef,omitempty" tf:"-"`
+	DatabaseNameRef *v2.NamespacedReference `json:"databaseNameRef,omitempty" tf:"-"`
 
 	// Selector for a Database in kusto to populate databaseName.
 	// +kubebuilder:validation:Optional
-	DatabaseNameSelector *v1.NamespacedSelector `json:"databaseNameSelector,omitempty" tf:"-"`
+	DatabaseNameSelector *v2.NamespacedSelector `json:"databaseNameSelector,omitempty" tf:"-"`
 
 	// The default principals modification kind. Valid values are: None (default), Replace and Union. Defaults to None.
 	DefaultPrincipalModificationKind *string `json:"defaultPrincipalModificationKind,omitempty" tf:"default_principal_modification_kind,omitempty"`
@@ -71,11 +86,11 @@ type AttachedDatabaseConfigurationInitParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A sharing block as defined below.
 	Sharing *SharingInitParameters `json:"sharing,omitempty" tf:"sharing,omitempty"`
@@ -97,6 +112,12 @@ type AttachedDatabaseConfigurationObservation struct {
 
 	// The name of the database which you would like to attach, use * if you want to follow all current and future databases. Changing this forces a new resource to be created.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
+
+	// The database name to use for the attached database instead of using the original database name. Relevant only when attaching to a specific database.
+	DatabaseNameOverride *string `json:"databaseNameOverride,omitempty" tf:"database_name_override,omitempty"`
+
+	// Adds a prefix to the attached databases name. When following an entire cluster, that prefix would be added to all of the databases original names from leader cluster.
+	DatabaseNamePrefix *string `json:"databaseNamePrefix,omitempty" tf:"database_name_prefix,omitempty"`
 
 	// The default principals modification kind. Valid values are: None (default), Replace and Union. Defaults to None.
 	DefaultPrincipalModificationKind *string `json:"defaultPrincipalModificationKind,omitempty" tf:"default_principal_modification_kind,omitempty"`
@@ -120,8 +141,18 @@ type AttachedDatabaseConfigurationObservation struct {
 type AttachedDatabaseConfigurationParameters struct {
 
 	// The resource id of the cluster where the databases you would like to attach reside.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
 	ClusterID *string `json:"clusterId,omitempty" tf:"cluster_id,omitempty"`
+
+	// Reference to a Cluster in kusto to populate clusterId.
+	// +kubebuilder:validation:Optional
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+
+	// Selector for a Cluster in kusto to populate clusterId.
+	// +kubebuilder:validation:Optional
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Specifies the name of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
@@ -130,38 +161,46 @@ type AttachedDatabaseConfigurationParameters struct {
 
 	// Reference to a Cluster in kusto to populate clusterName.
 	// +kubebuilder:validation:Optional
-	ClusterNameRef *v1.NamespacedReference `json:"clusterNameRef,omitempty" tf:"-"`
+	ClusterNameRef *v2.NamespacedReference `json:"clusterNameRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kusto to populate clusterName.
 	// +kubebuilder:validation:Optional
-	ClusterNameSelector *v1.NamespacedSelector `json:"clusterNameSelector,omitempty" tf:"-"`
+	ClusterNameSelector *v2.NamespacedSelector `json:"clusterNameSelector,omitempty" tf:"-"`
 
 	// The Kusto Attached Database Configuration ID.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Cluster
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v2/apis/namespaced/rconfig.ExtractResourceID()
 	// +kubebuilder:validation:Optional
 	ClusterResourceID *string `json:"clusterResourceId,omitempty" tf:"cluster_resource_id,omitempty"`
 
 	// Reference to a Cluster in kusto to populate clusterResourceId.
 	// +kubebuilder:validation:Optional
-	ClusterResourceIDRef *v1.NamespacedReference `json:"clusterResourceIdRef,omitempty" tf:"-"`
+	ClusterResourceIDRef *v2.NamespacedReference `json:"clusterResourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in kusto to populate clusterResourceId.
 	// +kubebuilder:validation:Optional
-	ClusterResourceIDSelector *v1.NamespacedSelector `json:"clusterResourceIdSelector,omitempty" tf:"-"`
+	ClusterResourceIDSelector *v2.NamespacedSelector `json:"clusterResourceIdSelector,omitempty" tf:"-"`
 
 	// The name of the database which you would like to attach, use * if you want to follow all current and future databases. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/kusto/v1beta1.Database
 	// +kubebuilder:validation:Optional
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
+	// The database name to use for the attached database instead of using the original database name. Relevant only when attaching to a specific database.
+	// +kubebuilder:validation:Optional
+	DatabaseNameOverride *string `json:"databaseNameOverride,omitempty" tf:"database_name_override,omitempty"`
+
+	// Adds a prefix to the attached databases name. When following an entire cluster, that prefix would be added to all of the databases original names from leader cluster.
+	// +kubebuilder:validation:Optional
+	DatabaseNamePrefix *string `json:"databaseNamePrefix,omitempty" tf:"database_name_prefix,omitempty"`
+
 	// Reference to a Database in kusto to populate databaseName.
 	// +kubebuilder:validation:Optional
-	DatabaseNameRef *v1.NamespacedReference `json:"databaseNameRef,omitempty" tf:"-"`
+	DatabaseNameRef *v2.NamespacedReference `json:"databaseNameRef,omitempty" tf:"-"`
 
 	// Selector for a Database in kusto to populate databaseName.
 	// +kubebuilder:validation:Optional
-	DatabaseNameSelector *v1.NamespacedSelector `json:"databaseNameSelector,omitempty" tf:"-"`
+	DatabaseNameSelector *v2.NamespacedSelector `json:"databaseNameSelector,omitempty" tf:"-"`
 
 	// The default principals modification kind. Valid values are: None (default), Replace and Union. Defaults to None.
 	// +kubebuilder:validation:Optional
@@ -182,11 +221,11 @@ type AttachedDatabaseConfigurationParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A sharing block as defined below.
 	// +kubebuilder:validation:Optional
@@ -202,6 +241,14 @@ type SharingInitParameters struct {
 	// List of external tables to include in the follower database.
 	// +listType=set
 	ExternalTablesToInclude []*string `json:"externalTablesToInclude,omitempty" tf:"external_tables_to_include,omitempty"`
+
+	// List of functions to exclude from the follower database.
+	// +listType=set
+	FunctionsToExclude []*string `json:"functionsToExclude,omitempty" tf:"functions_to_exclude,omitempty"`
+
+	// List of functions to include in the follower database.
+	// +listType=set
+	FunctionsToInclude []*string `json:"functionsToInclude,omitempty" tf:"functions_to_include,omitempty"`
 
 	// List of materialized views exclude from the follower database.
 	// +listType=set
@@ -229,6 +276,14 @@ type SharingObservation struct {
 	// List of external tables to include in the follower database.
 	// +listType=set
 	ExternalTablesToInclude []*string `json:"externalTablesToInclude,omitempty" tf:"external_tables_to_include,omitempty"`
+
+	// List of functions to exclude from the follower database.
+	// +listType=set
+	FunctionsToExclude []*string `json:"functionsToExclude,omitempty" tf:"functions_to_exclude,omitempty"`
+
+	// List of functions to include in the follower database.
+	// +listType=set
+	FunctionsToInclude []*string `json:"functionsToInclude,omitempty" tf:"functions_to_include,omitempty"`
 
 	// List of materialized views exclude from the follower database.
 	// +listType=set
@@ -258,6 +313,16 @@ type SharingParameters struct {
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ExternalTablesToInclude []*string `json:"externalTablesToInclude,omitempty" tf:"external_tables_to_include,omitempty"`
+
+	// List of functions to exclude from the follower database.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	FunctionsToExclude []*string `json:"functionsToExclude,omitempty" tf:"functions_to_exclude,omitempty"`
+
+	// List of functions to include in the follower database.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	FunctionsToInclude []*string `json:"functionsToInclude,omitempty" tf:"functions_to_include,omitempty"`
 
 	// List of materialized views exclude from the follower database.
 	// +kubebuilder:validation:Optional
@@ -299,8 +364,8 @@ type AttachedDatabaseConfigurationSpec struct {
 
 // AttachedDatabaseConfigurationStatus defines the observed state of AttachedDatabaseConfiguration.
 type AttachedDatabaseConfigurationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AttachedDatabaseConfigurationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AttachedDatabaseConfigurationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

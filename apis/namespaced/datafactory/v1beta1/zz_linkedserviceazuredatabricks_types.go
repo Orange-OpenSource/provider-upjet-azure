@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type InstancePoolInitParameters struct {
@@ -66,7 +65,7 @@ type InstancePoolParameters struct {
 type LinkedServiceAzureDatabricksInitParameters struct {
 
 	// Authenticate to ADB via an access token.
-	AccessTokenSecretRef *v1.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
 	// The domain URL of the databricks instance.
 	AdbDomain *string `json:"adbDomain,omitempty" tf:"adb_domain,omitempty"`
@@ -93,18 +92,31 @@ type LinkedServiceAzureDatabricksInitParameters struct {
 	// Authenticate to ADB via Azure Key Vault Linked Service as defined in the key_vault_password block below.
 	KeyVaultPassword *LinkedServiceAzureDatabricksKeyVaultPasswordInitParameters `json:"keyVaultPassword,omitempty" tf:"key_vault_password,omitempty"`
 
-	// Authenticate to ADB via managed service identity.
+	// The ID of the Data Factory Linked Service.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/databricks/v1beta1.Workspace
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v2/apis/namespaced/rconfig.ExtractResourceID()
 	MsiWorkSpaceResourceID *string `json:"msiWorkSpaceResourceId,omitempty" tf:"msi_work_space_resource_id,omitempty"`
 
 	// Reference to a Workspace in databricks to populate msiWorkSpaceResourceId.
 	// +kubebuilder:validation:Optional
-	MsiWorkSpaceResourceIDRef *v1.NamespacedReference `json:"msiWorkSpaceResourceIdRef,omitempty" tf:"-"`
+	MsiWorkSpaceResourceIDRef *v2.NamespacedReference `json:"msiWorkSpaceResourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Workspace in databricks to populate msiWorkSpaceResourceId.
 	// +kubebuilder:validation:Optional
-	MsiWorkSpaceResourceIDSelector *v1.NamespacedSelector `json:"msiWorkSpaceResourceIdSelector,omitempty" tf:"-"`
+	MsiWorkSpaceResourceIDSelector *v2.NamespacedSelector `json:"msiWorkSpaceResourceIdSelector,omitempty" tf:"-"`
+
+	// Authenticate to ADB via managed service identity.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/databricks/v1beta1.Workspace
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	MsiWorkspaceID *string `json:"msiWorkspaceId,omitempty" tf:"msi_workspace_id,omitempty"`
+
+	// Reference to a Workspace in databricks to populate msiWorkspaceId.
+	// +kubebuilder:validation:Optional
+	MsiWorkspaceIDRef *v2.NamespacedReference `json:"msiWorkspaceIdRef,omitempty" tf:"-"`
+
+	// Selector for a Workspace in databricks to populate msiWorkspaceId.
+	// +kubebuilder:validation:Optional
+	MsiWorkspaceIDSelector *v2.NamespacedSelector `json:"msiWorkspaceIdSelector,omitempty" tf:"-"`
 
 	// Creates new clusters within the linked ADB instance as defined in the new_cluster_config block below.
 	NewClusterConfig *NewClusterConfigInitParameters `json:"newClusterConfig,omitempty" tf:"new_cluster_config,omitempty"`
@@ -176,8 +188,11 @@ type LinkedServiceAzureDatabricksObservation struct {
 	// Authenticate to ADB via Azure Key Vault Linked Service as defined in the key_vault_password block below.
 	KeyVaultPassword *LinkedServiceAzureDatabricksKeyVaultPasswordObservation `json:"keyVaultPassword,omitempty" tf:"key_vault_password,omitempty"`
 
-	// Authenticate to ADB via managed service identity.
+	// The ID of the Data Factory Linked Service.
 	MsiWorkSpaceResourceID *string `json:"msiWorkSpaceResourceId,omitempty" tf:"msi_work_space_resource_id,omitempty"`
+
+	// Authenticate to ADB via managed service identity.
+	MsiWorkspaceID *string `json:"msiWorkspaceId,omitempty" tf:"msi_workspace_id,omitempty"`
 
 	// Creates new clusters within the linked ADB instance as defined in the new_cluster_config block below.
 	NewClusterConfig *NewClusterConfigObservation `json:"newClusterConfig,omitempty" tf:"new_cluster_config,omitempty"`
@@ -191,7 +206,7 @@ type LinkedServiceAzureDatabricksParameters struct {
 
 	// Authenticate to ADB via an access token.
 	// +kubebuilder:validation:Optional
-	AccessTokenSecretRef *v1.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
 	// The domain URL of the databricks instance.
 	// +kubebuilder:validation:Optional
@@ -214,11 +229,11 @@ type LinkedServiceAzureDatabricksParameters struct {
 
 	// Reference to a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDRef *v1.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
+	DataFactoryIDRef *v2.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
 
 	// Selector for a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDSelector *v1.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
+	DataFactoryIDSelector *v2.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
 
 	// The description for the Data Factory Linked Service.
 	// +kubebuilder:validation:Optional
@@ -240,19 +255,33 @@ type LinkedServiceAzureDatabricksParameters struct {
 	// +kubebuilder:validation:Optional
 	KeyVaultPassword *LinkedServiceAzureDatabricksKeyVaultPasswordParameters `json:"keyVaultPassword,omitempty" tf:"key_vault_password,omitempty"`
 
-	// Authenticate to ADB via managed service identity.
+	// The ID of the Data Factory Linked Service.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/databricks/v1beta1.Workspace
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v2/apis/namespaced/rconfig.ExtractResourceID()
 	// +kubebuilder:validation:Optional
 	MsiWorkSpaceResourceID *string `json:"msiWorkSpaceResourceId,omitempty" tf:"msi_work_space_resource_id,omitempty"`
 
 	// Reference to a Workspace in databricks to populate msiWorkSpaceResourceId.
 	// +kubebuilder:validation:Optional
-	MsiWorkSpaceResourceIDRef *v1.NamespacedReference `json:"msiWorkSpaceResourceIdRef,omitempty" tf:"-"`
+	MsiWorkSpaceResourceIDRef *v2.NamespacedReference `json:"msiWorkSpaceResourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Workspace in databricks to populate msiWorkSpaceResourceId.
 	// +kubebuilder:validation:Optional
-	MsiWorkSpaceResourceIDSelector *v1.NamespacedSelector `json:"msiWorkSpaceResourceIdSelector,omitempty" tf:"-"`
+	MsiWorkSpaceResourceIDSelector *v2.NamespacedSelector `json:"msiWorkSpaceResourceIdSelector,omitempty" tf:"-"`
+
+	// Authenticate to ADB via managed service identity.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/databricks/v1beta1.Workspace
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +kubebuilder:validation:Optional
+	MsiWorkspaceID *string `json:"msiWorkspaceId,omitempty" tf:"msi_workspace_id,omitempty"`
+
+	// Reference to a Workspace in databricks to populate msiWorkspaceId.
+	// +kubebuilder:validation:Optional
+	MsiWorkspaceIDRef *v2.NamespacedReference `json:"msiWorkspaceIdRef,omitempty" tf:"-"`
+
+	// Selector for a Workspace in databricks to populate msiWorkspaceId.
+	// +kubebuilder:validation:Optional
+	MsiWorkspaceIDSelector *v2.NamespacedSelector `json:"msiWorkspaceIdSelector,omitempty" tf:"-"`
 
 	// Creates new clusters within the linked ADB instance as defined in the new_cluster_config block below.
 	// +kubebuilder:validation:Optional
@@ -401,8 +430,8 @@ type LinkedServiceAzureDatabricksSpec struct {
 
 // LinkedServiceAzureDatabricksStatus defines the observed state of LinkedServiceAzureDatabricks.
 type LinkedServiceAzureDatabricksStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LinkedServiceAzureDatabricksObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LinkedServiceAzureDatabricksObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

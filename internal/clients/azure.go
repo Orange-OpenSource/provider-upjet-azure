@@ -7,6 +7,7 @@ package clients
 import (
 	"context"
 	"encoding/json"
+	"net/http"
 	"os"
 	"strings"
 	"sync/atomic"
@@ -14,9 +15,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	tfsdk "github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	xpresource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
+	upjetmetrics "github.com/crossplane/upjet/v2/pkg/metrics"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
+	tfazureclient "github.com/hashicorp/terraform-provider-azurerm/xpprovider"
 	"github.com/pkg/errors"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -59,21 +62,55 @@ const (
 	keyStorageUseAzureAD                      = "storage_use_azuread"
 	keyPostgreSQLFlexibleServer               = "postgresql_flexible_server"
 	keyPSQLRestartServerOnConfigurationChange = "restart_server_on_configuration_value_change"
-	// Default OidcTokenFilePath
+	// Default OidcTokenFilePath, used only if AZURE_FEDERATED_TOKEN_FILE is
+	// not set and no explicit oidcTokenFilePath is configured. The azure
+	// workload identity webhook owns this path and has changed it before
+	// (see https://github.com/Azure/azure-workload-identity/releases/tag/v1.6.0),
+	// so AZURE_FEDERATED_TOKEN_FILE is the source of truth whenever available.
 	defaultOidcTokenFilePath = "/var/run/secrets/azure/tokens/azure-identity-token"
+	// envAzureFederatedTokenFile is set by the azure workload identity
+	// webhook to the current projected token path.
+	envAzureFederatedTokenFile = "AZURE_FEDERATED_TOKEN_FILE"
 )
 
 var (
-	credentialsSourceUserAssignedManagedIdentity   xpv1.CredentialsSource = "UserAssignedManagedIdentity"
-	credentialsSourceSystemAssignedManagedIdentity xpv1.CredentialsSource = "SystemAssignedManagedIdentity"
-	credentialsSourceOIDCTokenFile                 xpv1.CredentialsSource = "OIDCTokenFile"
-	credentialsSourceUpbound                       xpv1.CredentialsSource = "Upbound"
+	credentialsSourceUserAssignedManagedIdentity   xpv2.CredentialsSource = "UserAssignedManagedIdentity"
+	credentialsSourceSystemAssignedManagedIdentity xpv2.CredentialsSource = "SystemAssignedManagedIdentity"
+	credentialsSourceOIDCTokenFile                 xpv2.CredentialsSource = "OIDCTokenFile"
+	credentialsSourceUpbound                       xpv2.CredentialsSource = "Upbound"
 
 	upboundProviderIdentityTokenFile = "/var/run/secrets/upbound.io/provider/token"
 
 	// Round-robin counter for service principal selection
 	servicePrincipalCounter uint64
 )
+
+// armServiceFromPath extracts a short service label from an ARM request path.
+//
+// Priority order:
+//  1. Resource provider namespace after /providers/ (most specific):
+//     .../providers/Microsoft.Compute/... → "Microsoft.Compute"
+//  2. Collection name after /subscriptions/{sub}/:
+//     /subscriptions/{sub}/resourceGroups/... → "resourceGroups"
+//     /subscriptions/{sub}                    → "subscriptions"
+//  3. "unknown" for anything else (e.g. data-plane endpoints)
+func armServiceFromPath(path string) string {
+	if _, after, ok := strings.Cut(path, "/providers/"); ok {
+		if ns, _, _ := strings.Cut(after, "/"); ns != "" {
+			return ns
+		}
+	}
+	if _, after, ok := strings.Cut(path, "/subscriptions/"); ok {
+		_, rest, found := strings.Cut(after, "/")
+		if !found {
+			return "subscriptions"
+		}
+		if seg, _, _ := strings.Cut(rest, "/"); seg != "" {
+			return seg
+		}
+	}
+	return "unknown"
+}
 
 // TerraformSetupBuilder returns Terraform setup with provider specific
 // configuration like provider credentials used to connect to cloud APIs in the
@@ -141,6 +178,15 @@ func configureNoForkAzureClient(ctx context.Context, ps *terraform.Setup, p sche
 		return errors.Errorf("failed to configure the provider: %v", diag)
 	}
 	ps.Meta = p.Meta()
+	// RegisterResponseMiddleware will increment the `external_api_calls_total` metric multiple times if the request is retried e.g. as a result of HTTP 429
+	// It will NOT increment the metric if we do not receive a response back e.g. connection failure
+	tfazureclient.RegisterResponseMiddleware(ps.Meta, func(req *http.Request, resp *http.Response) (*http.Response, error) {
+		if req == nil || req.URL == nil || resp == nil {
+			return resp, nil
+		}
+		upjetmetrics.ExternalAPICalls.WithLabelValues(armServiceFromPath(req.URL.Path), req.Method).Inc()
+		return resp, nil
+	})
 	return nil
 }
 
@@ -226,8 +272,14 @@ func oidcAuth(pcSpec *namespacedv1beta1.ProviderConfigSpec, ps *terraform.Setup)
 	if pcSpec.ClientID == nil || len(*pcSpec.ClientID) == 0 {
 		return errors.New(errClientIDNotSet)
 	}
-	// OIDC Token File Path defaults to a projected-volume path mounted in the pod running in the AKS cluster, when workload identity is enabled on the pod.
+	// OIDC Token File Path: an explicit oidcTokenFilePath always wins. Otherwise
+	// prefer AZURE_FEDERATED_TOKEN_FILE, which the azure workload identity webhook
+	// sets to wherever it actually projected the token, falling back to the
+	// historical hardcoded default only if that env var isn't set.
 	ps.Configuration[keyOidcTokenFilePath] = defaultOidcTokenFilePath
+	if tokenFile := os.Getenv(envAzureFederatedTokenFile); tokenFile != "" {
+		ps.Configuration[keyOidcTokenFilePath] = tokenFile
+	}
 	if pcSpec.OidcTokenFilePath != nil {
 		ps.Configuration[keyOidcTokenFilePath] = *pcSpec.OidcTokenFilePath
 	}
@@ -327,8 +379,19 @@ func resolveProviderConfigModern(ctx context.Context, crClient client.Client, mg
 		return nil, errors.Errorf("referenced provider config kind %q is not a provider config type %s/%s", configRef.Kind, mg.GetNamespace(), mg.GetName())
 	}
 
-	// Namespace will be ignored if the PC is a cluster-scoped type
-	if err := crClient.Get(ctx, types.NamespacedName{Name: configRef.Name, Namespace: mg.GetNamespace()}, pcObj); err != nil {
+	// A real API server's RESTMapper-aware client ignores the namespace for a
+	// cluster-scoped kind on its own; the diff server's in-memory client has
+	// no RESTMapper and keys its store by an exact (GVK, namespace, name)
+	// match, holding a ClusterProviderConfig under an empty namespace. So a
+	// namespaced managed resource referencing a ClusterProviderConfig (the
+	// default when providerConfigRef is unset) must clear the namespace here
+	// itself to resolve it, regardless of the managed resource's own
+	// namespace.
+	ns := mg.GetNamespace()
+	if configRef.Kind == namespacedv1beta1.ClusterProviderConfigKind {
+		ns = ""
+	}
+	if err := crClient.Get(ctx, types.NamespacedName{Name: configRef.Name, Namespace: ns}, pcObj); err != nil {
 		return nil, errors.Wrap(err, errGetProviderConfig)
 	}
 

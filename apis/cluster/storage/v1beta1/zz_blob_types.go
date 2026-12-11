@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BlobInitParameters struct {
@@ -55,11 +55,24 @@ type BlobInitParameters struct {
 
 	// Reference to a Account in storage to populate storageAccountName.
 	// +kubebuilder:validation:Optional
-	StorageAccountNameRef *v1.Reference `json:"storageAccountNameRef,omitempty" tf:"-"`
+	StorageAccountNameRef *v2.Reference `json:"storageAccountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in storage to populate storageAccountName.
 	// +kubebuilder:validation:Optional
-	StorageAccountNameSelector *v1.Selector `json:"storageAccountNameSelector,omitempty" tf:"-"`
+	StorageAccountNameSelector *v2.Selector `json:"storageAccountNameSelector,omitempty" tf:"-"`
+
+	// The ID of the storage container in which this blob should be created. Changing this forces a new resource to be created.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/storage/v1beta1.Container
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	StorageContainerID *string `json:"storageContainerId,omitempty" tf:"storage_container_id,omitempty"`
+
+	// Reference to a Container in storage to populate storageContainerId.
+	// +kubebuilder:validation:Optional
+	StorageContainerIDRef *v2.Reference `json:"storageContainerIdRef,omitempty" tf:"-"`
+
+	// Selector for a Container in storage to populate storageContainerId.
+	// +kubebuilder:validation:Optional
+	StorageContainerIDSelector *v2.Selector `json:"storageContainerIdSelector,omitempty" tf:"-"`
 
 	// The name of the storage container in which this blob should be created. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/storage/v1beta1.Container
@@ -67,11 +80,11 @@ type BlobInitParameters struct {
 
 	// Reference to a Container in storage to populate storageContainerName.
 	// +kubebuilder:validation:Optional
-	StorageContainerNameRef *v1.Reference `json:"storageContainerNameRef,omitempty" tf:"-"`
+	StorageContainerNameRef *v2.Reference `json:"storageContainerNameRef,omitempty" tf:"-"`
 
 	// Selector for a Container in storage to populate storageContainerName.
 	// +kubebuilder:validation:Optional
-	StorageContainerNameSelector *v1.Selector `json:"storageContainerNameSelector,omitempty" tf:"-"`
+	StorageContainerNameSelector *v2.Selector `json:"storageContainerNameSelector,omitempty" tf:"-"`
 
 	// The type of the storage blob to be created. Possible values are Append, Block or Page. Changing this forces a new resource to be created.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -118,6 +131,9 @@ type BlobObservation struct {
 
 	// Specifies the storage account in which to create the storage container. Changing this forces a new resource to be created.
 	StorageAccountName *string `json:"storageAccountName,omitempty" tf:"storage_account_name,omitempty"`
+
+	// The ID of the storage container in which this blob should be created. Changing this forces a new resource to be created.
+	StorageContainerID *string `json:"storageContainerId,omitempty" tf:"storage_container_id,omitempty"`
 
 	// The name of the storage container in which this blob should be created. Changing this forces a new resource to be created.
 	StorageContainerName *string `json:"storageContainerName,omitempty" tf:"storage_container_name,omitempty"`
@@ -183,11 +199,25 @@ type BlobParameters struct {
 
 	// Reference to a Account in storage to populate storageAccountName.
 	// +kubebuilder:validation:Optional
-	StorageAccountNameRef *v1.Reference `json:"storageAccountNameRef,omitempty" tf:"-"`
+	StorageAccountNameRef *v2.Reference `json:"storageAccountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in storage to populate storageAccountName.
 	// +kubebuilder:validation:Optional
-	StorageAccountNameSelector *v1.Selector `json:"storageAccountNameSelector,omitempty" tf:"-"`
+	StorageAccountNameSelector *v2.Selector `json:"storageAccountNameSelector,omitempty" tf:"-"`
+
+	// The ID of the storage container in which this blob should be created. Changing this forces a new resource to be created.
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/storage/v1beta1.Container
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
+	// +kubebuilder:validation:Optional
+	StorageContainerID *string `json:"storageContainerId,omitempty" tf:"storage_container_id,omitempty"`
+
+	// Reference to a Container in storage to populate storageContainerId.
+	// +kubebuilder:validation:Optional
+	StorageContainerIDRef *v2.Reference `json:"storageContainerIdRef,omitempty" tf:"-"`
+
+	// Selector for a Container in storage to populate storageContainerId.
+	// +kubebuilder:validation:Optional
+	StorageContainerIDSelector *v2.Selector `json:"storageContainerIdSelector,omitempty" tf:"-"`
 
 	// The name of the storage container in which this blob should be created. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/storage/v1beta1.Container
@@ -196,11 +226,11 @@ type BlobParameters struct {
 
 	// Reference to a Container in storage to populate storageContainerName.
 	// +kubebuilder:validation:Optional
-	StorageContainerNameRef *v1.Reference `json:"storageContainerNameRef,omitempty" tf:"-"`
+	StorageContainerNameRef *v2.Reference `json:"storageContainerNameRef,omitempty" tf:"-"`
 
 	// Selector for a Container in storage to populate storageContainerName.
 	// +kubebuilder:validation:Optional
-	StorageContainerNameSelector *v1.Selector `json:"storageContainerNameSelector,omitempty" tf:"-"`
+	StorageContainerNameSelector *v2.Selector `json:"storageContainerNameSelector,omitempty" tf:"-"`
 
 	// The type of the storage blob to be created. Possible values are Append, Block or Page. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
@@ -209,8 +239,8 @@ type BlobParameters struct {
 
 // BlobSpec defines the desired state of Blob
 type BlobSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BlobParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BlobParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -226,8 +256,8 @@ type BlobSpec struct {
 
 // BlobStatus defines the observed state of Blob.
 type BlobStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BlobObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BlobObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

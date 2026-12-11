@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BotChannelsRegistrationInitParameters struct {
@@ -22,7 +22,7 @@ type BotChannelsRegistrationInitParameters struct {
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// The Application Insights API Key to associate with the Bot Channels Registration.
-	DeveloperAppInsightsAPIKeySecretRef *v1.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
+	DeveloperAppInsightsAPIKeySecretRef *v2.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
 
 	// The Application Insights Application ID to associate with the Bot Channels Registration.
 	DeveloperAppInsightsApplicationID *string `json:"developerAppInsightsApplicationId,omitempty" tf:"developer_app_insights_application_id,omitempty"`
@@ -45,6 +45,15 @@ type BotChannelsRegistrationInitParameters struct {
 	// The Microsoft Application ID for the Bot Channels Registration. Changing this forces a new resource to be created.
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
 
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Changing this forces a new resource to be created.
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
+
 	// Specifies the name of the Bot Channels Registration. Changing this forces a new resource to be created. Must be globally unique.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -57,11 +66,11 @@ type BotChannelsRegistrationInitParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The SKU of the Bot Channels Registration. Valid values include F0 or S1. Changing this forces a new resource to be created.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
@@ -106,6 +115,15 @@ type BotChannelsRegistrationObservation struct {
 	// The Microsoft Application ID for the Bot Channels Registration. Changing this forces a new resource to be created.
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
 
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Changing this forces a new resource to be created.
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
+
 	// Specifies the name of the Bot Channels Registration. Changing this forces a new resource to be created. Must be globally unique.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -138,7 +156,7 @@ type BotChannelsRegistrationParameters struct {
 
 	// The Application Insights API Key to associate with the Bot Channels Registration.
 	// +kubebuilder:validation:Optional
-	DeveloperAppInsightsAPIKeySecretRef *v1.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
+	DeveloperAppInsightsAPIKeySecretRef *v2.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
 
 	// The Application Insights Application ID to associate with the Bot Channels Registration.
 	// +kubebuilder:validation:Optional
@@ -168,6 +186,18 @@ type BotChannelsRegistrationParameters struct {
 	// +kubebuilder:validation:Optional
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
 
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
+
 	// Specifies the name of the Bot Channels Registration. Changing this forces a new resource to be created. Must be globally unique.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -183,11 +213,11 @@ type BotChannelsRegistrationParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The SKU of the Bot Channels Registration. Valid values include F0 or S1. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
@@ -205,8 +235,8 @@ type BotChannelsRegistrationParameters struct {
 
 // BotChannelsRegistrationSpec defines the desired state of BotChannelsRegistration
 type BotChannelsRegistrationSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BotChannelsRegistrationParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BotChannelsRegistrationParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -222,8 +252,8 @@ type BotChannelsRegistrationSpec struct {
 
 // BotChannelsRegistrationStatus defines the observed state of BotChannelsRegistration.
 type BotChannelsRegistrationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BotChannelsRegistrationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BotChannelsRegistrationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

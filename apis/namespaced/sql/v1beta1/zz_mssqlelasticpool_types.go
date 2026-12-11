@@ -10,14 +10,16 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MSSQLElasticPoolInitParameters struct {
 
 	// Specifies the type of enclave to be used by the elastic pool. When enclave_type is not specified (e.g., the default) enclaves are not enabled on the elastic pool. Once enabled (e.g., by specifying Default or VBS) removing the enclave_type field from the configuration file will force the creation of a new resource. Possible values are Default or VBS.
 	EnclaveType *string `json:"enclaveType,omitempty" tf:"enclave_type,omitempty"`
+
+	// Specifies the number of high availability replicas for the elastic pool. Defaults to 1. Possible values are between 0 and 4.
+	HighAvailabilityReplicaCount *float64 `json:"highAvailabilityReplicaCount,omitempty" tf:"high_availability_replica_count,omitempty"`
 
 	// Specifies the license type applied to this database. Possible values are LicenseIncluded and BasePrice.
 	LicenseType *string `json:"licenseType,omitempty" tf:"license_type,omitempty"`
@@ -52,6 +54,9 @@ type MSSQLElasticPoolObservation struct {
 
 	// Specifies the type of enclave to be used by the elastic pool. When enclave_type is not specified (e.g., the default) enclaves are not enabled on the elastic pool. Once enabled (e.g., by specifying Default or VBS) removing the enclave_type field from the configuration file will force the creation of a new resource. Possible values are Default or VBS.
 	EnclaveType *string `json:"enclaveType,omitempty" tf:"enclave_type,omitempty"`
+
+	// Specifies the number of high availability replicas for the elastic pool. Defaults to 1. Possible values are between 0 and 4.
+	HighAvailabilityReplicaCount *float64 `json:"highAvailabilityReplicaCount,omitempty" tf:"high_availability_replica_count,omitempty"`
 
 	// The ID of the MS SQL Elastic Pool.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -97,6 +102,10 @@ type MSSQLElasticPoolParameters struct {
 	// +kubebuilder:validation:Optional
 	EnclaveType *string `json:"enclaveType,omitempty" tf:"enclave_type,omitempty"`
 
+	// Specifies the number of high availability replicas for the elastic pool. Defaults to 1. Possible values are between 0 and 4.
+	// +kubebuilder:validation:Optional
+	HighAvailabilityReplicaCount *float64 `json:"highAvailabilityReplicaCount,omitempty" tf:"high_availability_replica_count,omitempty"`
+
 	// Specifies the license type applied to this database. Possible values are LicenseIncluded and BasePrice.
 	// +kubebuilder:validation:Optional
 	LicenseType *string `json:"licenseType,omitempty" tf:"license_type,omitempty"`
@@ -128,11 +137,11 @@ type MSSQLElasticPoolParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The name of the SQL Server on which to create the elastic pool. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/sql/v1beta1.MSSQLServer
@@ -141,11 +150,11 @@ type MSSQLElasticPoolParameters struct {
 
 	// Reference to a MSSQLServer in sql to populate serverName.
 	// +kubebuilder:validation:Optional
-	ServerNameRef *v1.NamespacedReference `json:"serverNameRef,omitempty" tf:"-"`
+	ServerNameRef *v2.NamespacedReference `json:"serverNameRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLServer in sql to populate serverName.
 	// +kubebuilder:validation:Optional
-	ServerNameSelector *v1.NamespacedSelector `json:"serverNameSelector,omitempty" tf:"-"`
+	ServerNameSelector *v2.NamespacedSelector `json:"serverNameSelector,omitempty" tf:"-"`
 
 	// A sku block as defined below.
 	// +kubebuilder:validation:Optional
@@ -201,7 +210,7 @@ type SkuInitParameters struct {
 	// Specifies the SKU Name for this Elasticpool. The name of the SKU, will be either vCore based or DTU based. Possible DTU based values are BasicPool, StandardPool, PremiumPool while possible vCore based values are GP_Gen4, GP_Gen5, GP_Fsv2, GP_DC, BC_Gen4, BC_Gen5, BC_DC, HS_PRMS, HS_MOPRMS, or HS_Gen5.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or HyperScale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
+	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or Hyperscale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
 	Tier *string `json:"tier,omitempty" tf:"tier,omitempty"`
 }
 
@@ -216,7 +225,7 @@ type SkuObservation struct {
 	// Specifies the SKU Name for this Elasticpool. The name of the SKU, will be either vCore based or DTU based. Possible DTU based values are BasicPool, StandardPool, PremiumPool while possible vCore based values are GP_Gen4, GP_Gen5, GP_Fsv2, GP_DC, BC_Gen4, BC_Gen5, BC_DC, HS_PRMS, HS_MOPRMS, or HS_Gen5.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or HyperScale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
+	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or Hyperscale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
 	Tier *string `json:"tier,omitempty" tf:"tier,omitempty"`
 }
 
@@ -234,7 +243,7 @@ type SkuParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or HyperScale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
+	// The tier of the particular SKU. Possible values are GeneralPurpose, BusinessCritical, Basic, Standard, Premium, or Hyperscale. For more information see the documentation for your Elasticpool configuration: vCore-based or DTU-based.
 	// +kubebuilder:validation:Optional
 	Tier *string `json:"tier" tf:"tier,omitempty"`
 }
@@ -258,8 +267,8 @@ type MSSQLElasticPoolSpec struct {
 
 // MSSQLElasticPoolStatus defines the observed state of MSSQLElasticPool.
 type MSSQLElasticPoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MSSQLElasticPoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MSSQLElasticPoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

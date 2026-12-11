@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BackupInitParameters struct {
@@ -57,6 +57,9 @@ type BackupPolicyFileShareInitParameters struct {
 	// Configures the Policy backup frequency and times as documented in the backup block below.
 	Backup []BackupInitParameters `json:"backup,omitempty" tf:"backup,omitempty"`
 
+	// The backup tier to use. Possible values are vault-standard and snapshot. Defaults to snapshot.
+	BackupTier *string `json:"backupTier,omitempty" tf:"backup_tier,omitempty"`
+
 	// Configures the policy daily retention as documented in the retention_daily block below.
 	RetentionDaily []RetentionDailyInitParameters `json:"retentionDaily,omitempty" tf:"retention_daily,omitempty"`
 
@@ -69,6 +72,9 @@ type BackupPolicyFileShareInitParameters struct {
 	// Configures the policy yearly retention as documented in the retention_yearly block below.
 	RetentionYearly []RetentionYearlyInitParameters `json:"retentionYearly,omitempty" tf:"retention_yearly,omitempty"`
 
+	// The number of days to retain the snapshots. Defaults to 0.
+	SnapshotRetentionInDays *float64 `json:"snapshotRetentionInDays,omitempty" tf:"snapshot_retention_in_days,omitempty"`
+
 	// Specifies the timezone. the possible values are defined here. Defaults to UTC
 	Timezone *string `json:"timezone,omitempty" tf:"timezone,omitempty"`
 }
@@ -77,6 +83,9 @@ type BackupPolicyFileShareObservation struct {
 
 	// Configures the Policy backup frequency and times as documented in the backup block below.
 	Backup []BackupObservation `json:"backup,omitempty" tf:"backup,omitempty"`
+
+	// The backup tier to use. Possible values are vault-standard and snapshot. Defaults to snapshot.
+	BackupTier *string `json:"backupTier,omitempty" tf:"backup_tier,omitempty"`
 
 	// The ID of the Azure File Share Backup Policy.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -99,6 +108,9 @@ type BackupPolicyFileShareObservation struct {
 	// Configures the policy yearly retention as documented in the retention_yearly block below.
 	RetentionYearly []RetentionYearlyObservation `json:"retentionYearly,omitempty" tf:"retention_yearly,omitempty"`
 
+	// The number of days to retain the snapshots. Defaults to 0.
+	SnapshotRetentionInDays *float64 `json:"snapshotRetentionInDays,omitempty" tf:"snapshot_retention_in_days,omitempty"`
+
 	// Specifies the timezone. the possible values are defined here. Defaults to UTC
 	Timezone *string `json:"timezone,omitempty" tf:"timezone,omitempty"`
 }
@@ -109,6 +121,10 @@ type BackupPolicyFileShareParameters struct {
 	// +kubebuilder:validation:Optional
 	Backup []BackupParameters `json:"backup,omitempty" tf:"backup,omitempty"`
 
+	// The backup tier to use. Possible values are vault-standard and snapshot. Defaults to snapshot.
+	// +kubebuilder:validation:Optional
+	BackupTier *string `json:"backupTier,omitempty" tf:"backup_tier,omitempty"`
+
 	// Specifies the name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/recoveryservices/v1beta1.Vault
 	// +kubebuilder:validation:Optional
@@ -116,11 +132,11 @@ type BackupPolicyFileShareParameters struct {
 
 	// Reference to a Vault in recoveryservices to populate recoveryVaultName.
 	// +kubebuilder:validation:Optional
-	RecoveryVaultNameRef *v1.Reference `json:"recoveryVaultNameRef,omitempty" tf:"-"`
+	RecoveryVaultNameRef *v2.Reference `json:"recoveryVaultNameRef,omitempty" tf:"-"`
 
 	// Selector for a Vault in recoveryservices to populate recoveryVaultName.
 	// +kubebuilder:validation:Optional
-	RecoveryVaultNameSelector *v1.Selector `json:"recoveryVaultNameSelector,omitempty" tf:"-"`
+	RecoveryVaultNameSelector *v2.Selector `json:"recoveryVaultNameSelector,omitempty" tf:"-"`
 
 	// The name of the resource group in which to create the policy. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/azure/v1beta1.ResourceGroup
@@ -129,11 +145,11 @@ type BackupPolicyFileShareParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// Configures the policy daily retention as documented in the retention_daily block below.
 	// +kubebuilder:validation:Optional
@@ -150,6 +166,10 @@ type BackupPolicyFileShareParameters struct {
 	// Configures the policy yearly retention as documented in the retention_yearly block below.
 	// +kubebuilder:validation:Optional
 	RetentionYearly []RetentionYearlyParameters `json:"retentionYearly,omitempty" tf:"retention_yearly,omitempty"`
+
+	// The number of days to retain the snapshots. Defaults to 0.
+	// +kubebuilder:validation:Optional
+	SnapshotRetentionInDays *float64 `json:"snapshotRetentionInDays,omitempty" tf:"snapshot_retention_in_days,omitempty"`
 
 	// Specifies the timezone. the possible values are defined here. Defaults to UTC
 	// +kubebuilder:validation:Optional
@@ -397,8 +417,8 @@ type RetentionYearlyParameters struct {
 
 // BackupPolicyFileShareSpec defines the desired state of BackupPolicyFileShare
 type BackupPolicyFileShareSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BackupPolicyFileShareParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BackupPolicyFileShareParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -414,8 +434,8 @@ type BackupPolicyFileShareSpec struct {
 
 // BackupPolicyFileShareStatus defines the observed state of BackupPolicyFileShare.
 type BackupPolicyFileShareStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BackupPolicyFileShareObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BackupPolicyFileShareObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

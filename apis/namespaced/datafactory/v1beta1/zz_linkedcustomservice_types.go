@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IntegrationRuntimeInitParameters struct {
@@ -68,7 +67,8 @@ type LinkedCustomServiceInitParameters struct {
 	// The type of data stores that will be connected to Data Factory. For full list of supported data stores, please refer to Azure Data Factory connector. Please refer to Microsoft.DataFactory factories/linkedservices for the type values syntax. Changing this forces a new resource to be created.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// A JSON object that contains the properties of the Data Factory Linked Service.
+	// A JSON object that contains the properties of the Data Factory Linked Service. Refer to
+	// datafactory/models.go for the shape of the expected JSON. For example, the JSON object for AzureBlobStorage-typed Linked Service will be unmarshaled into AzureBlobStorageLinkedServiceTypeProperties struct.
 	TypePropertiesJSON *string `json:"typePropertiesJson,omitempty" tf:"type_properties_json,omitempty"`
 }
 
@@ -100,7 +100,8 @@ type LinkedCustomServiceObservation struct {
 	// The type of data stores that will be connected to Data Factory. For full list of supported data stores, please refer to Azure Data Factory connector. Please refer to Microsoft.DataFactory factories/linkedservices for the type values syntax. Changing this forces a new resource to be created.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// A JSON object that contains the properties of the Data Factory Linked Service.
+	// A JSON object that contains the properties of the Data Factory Linked Service. Refer to
+	// datafactory/models.go for the shape of the expected JSON. For example, the JSON object for AzureBlobStorage-typed Linked Service will be unmarshaled into AzureBlobStorageLinkedServiceTypeProperties struct.
 	TypePropertiesJSON *string `json:"typePropertiesJson,omitempty" tf:"type_properties_json,omitempty"`
 }
 
@@ -123,11 +124,11 @@ type LinkedCustomServiceParameters struct {
 
 	// Reference to a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDRef *v1.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
+	DataFactoryIDRef *v2.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
 
 	// Selector for a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDSelector *v1.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
+	DataFactoryIDSelector *v2.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
 
 	// The description for the Data Factory Linked Service.
 	// +kubebuilder:validation:Optional
@@ -146,7 +147,8 @@ type LinkedCustomServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// A JSON object that contains the properties of the Data Factory Linked Service.
+	// A JSON object that contains the properties of the Data Factory Linked Service. Refer to
+	// datafactory/models.go for the shape of the expected JSON. For example, the JSON object for AzureBlobStorage-typed Linked Service will be unmarshaled into AzureBlobStorageLinkedServiceTypeProperties struct.
 	// +kubebuilder:validation:Optional
 	TypePropertiesJSON *string `json:"typePropertiesJson,omitempty" tf:"type_properties_json,omitempty"`
 }
@@ -170,8 +172,8 @@ type LinkedCustomServiceSpec struct {
 
 // LinkedCustomServiceStatus defines the observed state of LinkedCustomService.
 type LinkedCustomServiceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LinkedCustomServiceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LinkedCustomServiceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

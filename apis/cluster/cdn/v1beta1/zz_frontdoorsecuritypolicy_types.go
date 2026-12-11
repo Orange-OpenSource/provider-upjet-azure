@@ -10,66 +10,66 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AssociationInitParameters struct {
 
-	// One or more domain blocks as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A domain block as defined below.
 	Domain []DomainInitParameters `json:"domain,omitempty" tf:"domain,omitempty"`
 
-	// The list of paths to match for this firewall policy. Possible value includes /*. Changing this forces a new Front Door Security Policy to be created.
+	// The list of paths to match for this firewall policy. The only possible value is /*. Changing this forces a new resource to be created.
 	PatternsToMatch []*string `json:"patternsToMatch,omitempty" tf:"patterns_to_match,omitempty"`
 }
 
 type AssociationObservation struct {
 
-	// One or more domain blocks as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A domain block as defined below.
 	Domain []DomainObservation `json:"domain,omitempty" tf:"domain,omitempty"`
 
-	// The list of paths to match for this firewall policy. Possible value includes /*. Changing this forces a new Front Door Security Policy to be created.
+	// The list of paths to match for this firewall policy. The only possible value is /*. Changing this forces a new resource to be created.
 	PatternsToMatch []*string `json:"patternsToMatch,omitempty" tf:"patterns_to_match,omitempty"`
 }
 
 type AssociationParameters struct {
 
-	// One or more domain blocks as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A domain block as defined below.
 	// +kubebuilder:validation:Optional
 	Domain []DomainParameters `json:"domain" tf:"domain,omitempty"`
 
-	// The list of paths to match for this firewall policy. Possible value includes /*. Changing this forces a new Front Door Security Policy to be created.
+	// The list of paths to match for this firewall policy. The only possible value is /*. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	PatternsToMatch []*string `json:"patternsToMatch" tf:"patterns_to_match,omitempty"`
 }
 
 type DomainInitParameters struct {
 
-	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/cdn/v1beta1.FrontdoorCustomDomain
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	CdnFrontdoorDomainID *string `json:"cdnFrontdoorDomainId,omitempty" tf:"cdn_frontdoor_domain_id,omitempty"`
 
 	// Reference to a FrontdoorCustomDomain in cdn to populate cdnFrontdoorDomainId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorDomainIDRef *v1.Reference `json:"cdnFrontdoorDomainIdRef,omitempty" tf:"-"`
+	CdnFrontdoorDomainIDRef *v2.Reference `json:"cdnFrontdoorDomainIdRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorCustomDomain in cdn to populate cdnFrontdoorDomainId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorDomainIDSelector *v1.Selector `json:"cdnFrontdoorDomainIdSelector,omitempty" tf:"-"`
+	CdnFrontdoorDomainIDSelector *v2.Selector `json:"cdnFrontdoorDomainIdSelector,omitempty" tf:"-"`
 }
 
 type DomainObservation struct {
 
-	// (Computed) Is the Front Door Custom Domain/Endpoint activated?
+	// Whether the Front Door Custom Domain or Front Door Endpoint is active.
 	Active *bool `json:"active,omitempty" tf:"active,omitempty"`
 
-	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy.
 	CdnFrontdoorDomainID *string `json:"cdnFrontdoorDomainId,omitempty" tf:"cdn_frontdoor_domain_id,omitempty"`
 }
 
 type DomainParameters struct {
 
-	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Custom Domain or Front Door Endpoint that should be bound to this Front Door Security Policy.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/cdn/v1beta1.FrontdoorCustomDomain
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -77,48 +77,48 @@ type DomainParameters struct {
 
 	// Reference to a FrontdoorCustomDomain in cdn to populate cdnFrontdoorDomainId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorDomainIDRef *v1.Reference `json:"cdnFrontdoorDomainIdRef,omitempty" tf:"-"`
+	CdnFrontdoorDomainIDRef *v2.Reference `json:"cdnFrontdoorDomainIdRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorCustomDomain in cdn to populate cdnFrontdoorDomainId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorDomainIDSelector *v1.Selector `json:"cdnFrontdoorDomainIdSelector,omitempty" tf:"-"`
+	CdnFrontdoorDomainIDSelector *v2.Selector `json:"cdnFrontdoorDomainIdSelector,omitempty" tf:"-"`
 }
 
 type FirewallInitParameters struct {
 
-	// An association block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// An association block as defined below.
 	Association []AssociationInitParameters `json:"association,omitempty" tf:"association,omitempty"`
 
-	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/cdn/v1beta1.FrontdoorFirewallPolicy
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	CdnFrontdoorFirewallPolicyID *string `json:"cdnFrontdoorFirewallPolicyId,omitempty" tf:"cdn_frontdoor_firewall_policy_id,omitempty"`
 
 	// Reference to a FrontdoorFirewallPolicy in cdn to populate cdnFrontdoorFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorFirewallPolicyIDRef *v1.Reference `json:"cdnFrontdoorFirewallPolicyIdRef,omitempty" tf:"-"`
+	CdnFrontdoorFirewallPolicyIDRef *v2.Reference `json:"cdnFrontdoorFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorFirewallPolicy in cdn to populate cdnFrontdoorFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorFirewallPolicyIDSelector *v1.Selector `json:"cdnFrontdoorFirewallPolicyIdSelector,omitempty" tf:"-"`
+	CdnFrontdoorFirewallPolicyIDSelector *v2.Selector `json:"cdnFrontdoorFirewallPolicyIdSelector,omitempty" tf:"-"`
 }
 
 type FirewallObservation struct {
 
-	// An association block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// An association block as defined below.
 	Association []AssociationObservation `json:"association,omitempty" tf:"association,omitempty"`
 
-	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new resource to be created.
 	CdnFrontdoorFirewallPolicyID *string `json:"cdnFrontdoorFirewallPolicyId,omitempty" tf:"cdn_frontdoor_firewall_policy_id,omitempty"`
 }
 
 type FirewallParameters struct {
 
-	// An association block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// An association block as defined below.
 	// +kubebuilder:validation:Optional
 	Association []AssociationParameters `json:"association" tf:"association,omitempty"`
 
-	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Resource Id of the Front Door Firewall Policy that should be linked to this Front Door Security Policy. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/cdn/v1beta1.FrontdoorFirewallPolicy
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -126,34 +126,34 @@ type FirewallParameters struct {
 
 	// Reference to a FrontdoorFirewallPolicy in cdn to populate cdnFrontdoorFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorFirewallPolicyIDRef *v1.Reference `json:"cdnFrontdoorFirewallPolicyIdRef,omitempty" tf:"-"`
+	CdnFrontdoorFirewallPolicyIDRef *v2.Reference `json:"cdnFrontdoorFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorFirewallPolicy in cdn to populate cdnFrontdoorFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorFirewallPolicyIDSelector *v1.Selector `json:"cdnFrontdoorFirewallPolicyIdSelector,omitempty" tf:"-"`
+	CdnFrontdoorFirewallPolicyIDSelector *v2.Selector `json:"cdnFrontdoorFirewallPolicyIdSelector,omitempty" tf:"-"`
 }
 
 type FrontdoorSecurityPolicyInitParameters struct {
 
-	// An security_policies block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A security_policies block as defined below.
 	SecurityPolicies []SecurityPoliciesInitParameters `json:"securityPolicies,omitempty" tf:"security_policies,omitempty"`
 }
 
 type FrontdoorSecurityPolicyObservation struct {
 
-	// The Front Door Profile Resource Id that is linked to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Front Door Profile Resource Id that is linked to this Front Door Security Policy. Changing this forces a new resource to be created.
 	CdnFrontdoorProfileID *string `json:"cdnFrontdoorProfileId,omitempty" tf:"cdn_frontdoor_profile_id,omitempty"`
 
 	// The ID of the Front Door Security Policy.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// An security_policies block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A security_policies block as defined below.
 	SecurityPolicies []SecurityPoliciesObservation `json:"securityPolicies,omitempty" tf:"security_policies,omitempty"`
 }
 
 type FrontdoorSecurityPolicyParameters struct {
 
-	// The Front Door Profile Resource Id that is linked to this Front Door Security Policy. Changing this forces a new Front Door Security Policy to be created.
+	// The Front Door Profile Resource Id that is linked to this Front Door Security Policy. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/cdn/v1beta1.FrontdoorProfile
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -161,40 +161,40 @@ type FrontdoorSecurityPolicyParameters struct {
 
 	// Reference to a FrontdoorProfile in cdn to populate cdnFrontdoorProfileId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorProfileIDRef *v1.Reference `json:"cdnFrontdoorProfileIdRef,omitempty" tf:"-"`
+	CdnFrontdoorProfileIDRef *v2.Reference `json:"cdnFrontdoorProfileIdRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorProfile in cdn to populate cdnFrontdoorProfileId.
 	// +kubebuilder:validation:Optional
-	CdnFrontdoorProfileIDSelector *v1.Selector `json:"cdnFrontdoorProfileIdSelector,omitempty" tf:"-"`
+	CdnFrontdoorProfileIDSelector *v2.Selector `json:"cdnFrontdoorProfileIdSelector,omitempty" tf:"-"`
 
-	// An security_policies block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A security_policies block as defined below.
 	// +kubebuilder:validation:Optional
 	SecurityPolicies []SecurityPoliciesParameters `json:"securityPolicies,omitempty" tf:"security_policies,omitempty"`
 }
 
 type SecurityPoliciesInitParameters struct {
 
-	// An firewall block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A firewall block as defined below.
 	Firewall []FirewallInitParameters `json:"firewall,omitempty" tf:"firewall,omitempty"`
 }
 
 type SecurityPoliciesObservation struct {
 
-	// An firewall block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A firewall block as defined below.
 	Firewall []FirewallObservation `json:"firewall,omitempty" tf:"firewall,omitempty"`
 }
 
 type SecurityPoliciesParameters struct {
 
-	// An firewall block as defined below. Changing this forces a new Front Door Security Policy to be created.
+	// A firewall block as defined below.
 	// +kubebuilder:validation:Optional
 	Firewall []FirewallParameters `json:"firewall" tf:"firewall,omitempty"`
 }
 
 // FrontdoorSecurityPolicySpec defines the desired state of FrontdoorSecurityPolicy
 type FrontdoorSecurityPolicySpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FrontdoorSecurityPolicyParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FrontdoorSecurityPolicyParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -210,8 +210,8 @@ type FrontdoorSecurityPolicySpec struct {
 
 // FrontdoorSecurityPolicyStatus defines the observed state of FrontdoorSecurityPolicy.
 type FrontdoorSecurityPolicyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FrontdoorSecurityPolicyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FrontdoorSecurityPolicyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

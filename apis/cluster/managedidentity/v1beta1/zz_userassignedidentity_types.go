@@ -10,10 +10,13 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type UserAssignedIdentityInitParameters struct {
+
+	// The isolation scope for the User Assigned Identity. The only possible value is Regional.
+	IsolationScope *string `json:"isolationScope,omitempty" tf:"isolation_scope,omitempty"`
 
 	// The Azure Region where the User Assigned Identity should exist. Changing this forces a new User Assigned Identity to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
@@ -27,11 +30,11 @@ type UserAssignedIdentityInitParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags which should be assigned to the User Assigned Identity.
 	// +mapType=granular
@@ -45,6 +48,9 @@ type UserAssignedIdentityObservation struct {
 
 	// The ID of the User Assigned Identity.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// The isolation scope for the User Assigned Identity. The only possible value is Regional.
+	IsolationScope *string `json:"isolationScope,omitempty" tf:"isolation_scope,omitempty"`
 
 	// The Azure Region where the User Assigned Identity should exist. Changing this forces a new User Assigned Identity to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
@@ -68,6 +74,10 @@ type UserAssignedIdentityObservation struct {
 
 type UserAssignedIdentityParameters struct {
 
+	// The isolation scope for the User Assigned Identity. The only possible value is Regional.
+	// +kubebuilder:validation:Optional
+	IsolationScope *string `json:"isolationScope,omitempty" tf:"isolation_scope,omitempty"`
+
 	// The Azure Region where the User Assigned Identity should exist. Changing this forces a new User Assigned Identity to be created.
 	// +kubebuilder:validation:Optional
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
@@ -83,11 +93,11 @@ type UserAssignedIdentityParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags which should be assigned to the User Assigned Identity.
 	// +kubebuilder:validation:Optional
@@ -97,8 +107,8 @@ type UserAssignedIdentityParameters struct {
 
 // UserAssignedIdentitySpec defines the desired state of UserAssignedIdentity
 type UserAssignedIdentitySpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     UserAssignedIdentityParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   UserAssignedIdentityParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -114,8 +124,8 @@ type UserAssignedIdentitySpec struct {
 
 // UserAssignedIdentityStatus defines the observed state of UserAssignedIdentity.
 type UserAssignedIdentityStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        UserAssignedIdentityObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               UserAssignedIdentityObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

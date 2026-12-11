@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FactoryInitParameters struct {
@@ -19,7 +18,7 @@ type FactoryInitParameters struct {
 	// Specifies the Azure Key Vault Key ID to be used as the Customer Managed Key (CMK) for double encryption. Required with user assigned identity.
 	CustomerManagedKeyID *string `json:"customerManagedKeyId,omitempty" tf:"customer_managed_key_id,omitempty"`
 
-	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied if customer_managed_key_id is set.
+	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied at factory creation if customer_managed_key_id is set. Can be left empty once factory is created to use the system assigned identity. See the Microsoft documentation for more information.
 	CustomerManagedKeyIdentityID *string `json:"customerManagedKeyIdentityId,omitempty" tf:"customer_managed_key_identity_id,omitempty"`
 
 	// A github_configuration block as defined below.
@@ -56,7 +55,7 @@ type FactoryObservation struct {
 	// Specifies the Azure Key Vault Key ID to be used as the Customer Managed Key (CMK) for double encryption. Required with user assigned identity.
 	CustomerManagedKeyID *string `json:"customerManagedKeyId,omitempty" tf:"customer_managed_key_id,omitempty"`
 
-	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied if customer_managed_key_id is set.
+	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied at factory creation if customer_managed_key_id is set. Can be left empty once factory is created to use the system assigned identity. See the Microsoft documentation for more information.
 	CustomerManagedKeyIdentityID *string `json:"customerManagedKeyIdentityId,omitempty" tf:"customer_managed_key_identity_id,omitempty"`
 
 	// A github_configuration block as defined below.
@@ -100,7 +99,7 @@ type FactoryParameters struct {
 	// +kubebuilder:validation:Optional
 	CustomerManagedKeyID *string `json:"customerManagedKeyId,omitempty" tf:"customer_managed_key_id,omitempty"`
 
-	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied if customer_managed_key_id is set.
+	// Specifies the ID of the user assigned identity associated with the Customer Managed Key. Must be supplied at factory creation if customer_managed_key_id is set. Can be left empty once factory is created to use the system assigned identity. See the Microsoft documentation for more information.
 	// +kubebuilder:validation:Optional
 	CustomerManagedKeyIdentityID *string `json:"customerManagedKeyIdentityId,omitempty" tf:"customer_managed_key_identity_id,omitempty"`
 
@@ -139,11 +138,11 @@ type FactoryParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the resource.
 	// +kubebuilder:validation:Optional
@@ -399,8 +398,8 @@ type FactorySpec struct {
 
 // FactoryStatus defines the observed state of Factory.
 type FactoryStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FactoryObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FactoryObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

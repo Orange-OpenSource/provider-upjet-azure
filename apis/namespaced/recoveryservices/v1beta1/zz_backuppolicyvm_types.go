@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ArchivedRestorePointInitParameters struct {
@@ -120,6 +119,9 @@ type BackupPolicyVMInitParameters struct {
 	// Configures the Policy backup frequency, times & days as documented in the backup block below.
 	Backup *BackupPolicyVMBackupInitParameters `json:"backup,omitempty" tf:"backup,omitempty"`
 
+	// The consistency type for the backup policy. The only possible value is OnlyCrashConsistent.
+	ConsistencyType *string `json:"consistencyType,omitempty" tf:"consistency_type,omitempty"`
+
 	// Specifies the instant restore resource group name as documented in the instant_restore_resource_group block below.
 	InstantRestoreResourceGroup *InstantRestoreResourceGroupInitParameters `json:"instantRestoreResourceGroup,omitempty" tf:"instant_restore_resource_group,omitempty"`
 
@@ -152,6 +154,9 @@ type BackupPolicyVMObservation struct {
 
 	// Configures the Policy backup frequency, times & days as documented in the backup block below.
 	Backup *BackupPolicyVMBackupObservation `json:"backup,omitempty" tf:"backup,omitempty"`
+
+	// The consistency type for the backup policy. The only possible value is OnlyCrashConsistent.
+	ConsistencyType *string `json:"consistencyType,omitempty" tf:"consistency_type,omitempty"`
 
 	// The ID of the VM Backup Policy.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -196,6 +201,10 @@ type BackupPolicyVMParameters struct {
 	// +kubebuilder:validation:Optional
 	Backup *BackupPolicyVMBackupParameters `json:"backup,omitempty" tf:"backup,omitempty"`
 
+	// The consistency type for the backup policy. The only possible value is OnlyCrashConsistent.
+	// +kubebuilder:validation:Optional
+	ConsistencyType *string `json:"consistencyType,omitempty" tf:"consistency_type,omitempty"`
+
 	// Specifies the instant restore resource group name as documented in the instant_restore_resource_group block below.
 	// +kubebuilder:validation:Optional
 	InstantRestoreResourceGroup *InstantRestoreResourceGroupParameters `json:"instantRestoreResourceGroup,omitempty" tf:"instant_restore_resource_group,omitempty"`
@@ -215,11 +224,11 @@ type BackupPolicyVMParameters struct {
 
 	// Reference to a Vault in recoveryservices to populate recoveryVaultName.
 	// +kubebuilder:validation:Optional
-	RecoveryVaultNameRef *v1.NamespacedReference `json:"recoveryVaultNameRef,omitempty" tf:"-"`
+	RecoveryVaultNameRef *v2.NamespacedReference `json:"recoveryVaultNameRef,omitempty" tf:"-"`
 
 	// Selector for a Vault in recoveryservices to populate recoveryVaultName.
 	// +kubebuilder:validation:Optional
-	RecoveryVaultNameSelector *v1.NamespacedSelector `json:"recoveryVaultNameSelector,omitempty" tf:"-"`
+	RecoveryVaultNameSelector *v2.NamespacedSelector `json:"recoveryVaultNameSelector,omitempty" tf:"-"`
 
 	// The name of the resource group in which to create the policy. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/azure/v1beta1.ResourceGroup
@@ -228,11 +237,11 @@ type BackupPolicyVMParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// Configures the policy daily retention as documented in the retention_daily block below. Required when backup frequency is Daily.
 	// +kubebuilder:validation:Optional
@@ -526,8 +535,8 @@ type BackupPolicyVMSpec struct {
 
 // BackupPolicyVMStatus defines the observed state of BackupPolicyVM.
 type BackupPolicyVMStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BackupPolicyVMObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BackupPolicyVMObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
