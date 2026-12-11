@@ -177,6 +177,30 @@ jobs:
           key: ${{ runner.os }}-tools-${{ hashFiles('Makefile', 'build/makelib/*.mk') }}
           restore-keys: ${{ runner.os }}-tools-
 
+      # Temporary workaround for crossplane/upjet#713 (open, unmerged): the
+      # async create/delete callback loses the optimistic-concurrency race
+      # against the managed reconciler's status writes, so the operation
+      # result is dropped and provisioning falls back to generic reconciler
+      # backoff. The committed patch adds retry-on-conflict around the
+      # callback status update. It is applied to a pristine checkout of the
+      # upjet version pinned in go.mod and wired with a build-time
+      # `go mod edit -replace` (the committed go.mod stays clean).
+      # Remove this step once crossplane/upjet#713 is merged and released,
+      # then bump upjet normally.
+      - name: Apply upjet async-callback patch (crossplane/upjet#713)
+        run: |
+          set -euo pipefail
+          upjet_dir="$RUNNER_TEMP/upjet-patched"
+          upjet_sha="7b0ca4f362e7ecec64ddc819a52a97f5ad4a397d"
+          rm -rf "$upjet_dir"
+          git init -q "$upjet_dir"
+          git -C "$upjet_dir" remote add origin https://github.com/crossplane/upjet.git
+          git -C "$upjet_dir" fetch -q --depth 1 origin "$upjet_sha"
+          git -C "$upjet_dir" checkout -q --force "$upjet_sha"
+          git -C "$upjet_dir" apply "$GITHUB_WORKSPACE/hack/patches/upjet-pr713-async-callback-retry.patch"
+          go mod edit -replace "github.com/crossplane/upjet/v2=$upjet_dir"
+          go list -m github.com/crossplane/upjet/v2
+
       - name: Vendor Dependencies
         if: ${{ inputs.verify-dependencies }}
         run: make vendor vendor.check
