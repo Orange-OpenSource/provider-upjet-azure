@@ -177,6 +177,10 @@ jobs:
           key: ${{ runner.os }}-tools-${{ hashFiles('Makefile', 'build/makelib/*.mk') }}
           restore-keys: ${{ runner.os }}-tools-
 
+      - name: Vendor Dependencies
+        if: ${{ inputs.verify-dependencies }}
+        run: make vendor vendor.check
+
       # Temporary workaround for crossplane/upjet#713 (open, unmerged): the
       # async create/delete callback loses the optimistic-concurrency race
       # against the managed reconciler's status writes, so the operation
@@ -185,6 +189,9 @@ jobs:
       # callback status update. It is applied to a pristine checkout of the
       # upjet version pinned in go.mod and wired with a build-time
       # `go mod edit -replace` (the committed go.mod stays clean).
+      # This step must stay AFTER "Vendor Dependencies": the
+      # `go mod edit -replace` it runs dirties go.mod/go.sum, which would
+      # fail the tidy check (go.modules.check) if it ran first.
       # Remove this step once crossplane/upjet#713 is merged and released,
       # then bump upjet normally.
       - name: Apply upjet async-callback patch (crossplane/upjet#713)
@@ -200,10 +207,6 @@ jobs:
           git -C "$upjet_dir" apply "$GITHUB_WORKSPACE/hack/patches/upjet-pr713-async-callback-retry.patch"
           go mod edit -replace "github.com/crossplane/upjet/v2=$upjet_dir"
           go list -m github.com/crossplane/upjet/v2
-
-      - name: Vendor Dependencies
-        if: ${{ inputs.verify-dependencies }}
-        run: make vendor vendor.check
 
       - name: Calculate packages to build & push
         id: packages
