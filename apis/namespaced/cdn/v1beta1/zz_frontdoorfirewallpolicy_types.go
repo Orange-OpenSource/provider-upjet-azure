@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CustomRuleInitParameters struct {
@@ -150,7 +149,7 @@ type FrontdoorFirewallPolicyInitParameters struct {
 	// If a custom_rule block's action type is block, this is the response body. The body must be specified in base64 encoding.
 	CustomBlockResponseBody *string `json:"customBlockResponseBody,omitempty" tf:"custom_block_response_body,omitempty"`
 
-	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, or 429.
+	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, 429, 990, 991, 992, 993, 994, 995, 996, 997, 998, or 999.
 	CustomBlockResponseStatusCode *float64 `json:"customBlockResponseStatusCode,omitempty" tf:"custom_block_response_status_code,omitempty"`
 
 	// One or more custom_rule blocks as defined below.
@@ -184,11 +183,11 @@ type FrontdoorFirewallPolicyInitParameters struct {
 
 	// Reference to a FrontdoorProfile in cdn to populate skuName.
 	// +kubebuilder:validation:Optional
-	SkuNameRef *v1.NamespacedReference `json:"skuNameRef,omitempty" tf:"-"`
+	SkuNameRef *v2.NamespacedReference `json:"skuNameRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorProfile in cdn to populate skuName.
 	// +kubebuilder:validation:Optional
-	SkuNameSelector *v1.NamespacedSelector `json:"skuNameSelector,omitempty" tf:"-"`
+	SkuNameSelector *v2.NamespacedSelector `json:"skuNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the Front Door Firewall Policy.
 	// +mapType=granular
@@ -203,7 +202,7 @@ type FrontdoorFirewallPolicyObservation struct {
 	// If a custom_rule block's action type is block, this is the response body. The body must be specified in base64 encoding.
 	CustomBlockResponseBody *string `json:"customBlockResponseBody,omitempty" tf:"custom_block_response_body,omitempty"`
 
-	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, or 429.
+	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, 429, 990, 991, 992, 993, 994, 995, 996, 997, 998, or 999.
 	CustomBlockResponseStatusCode *float64 `json:"customBlockResponseStatusCode,omitempty" tf:"custom_block_response_status_code,omitempty"`
 
 	// One or more custom_rule blocks as defined below.
@@ -257,7 +256,7 @@ type FrontdoorFirewallPolicyParameters struct {
 	// +kubebuilder:validation:Optional
 	CustomBlockResponseBody *string `json:"customBlockResponseBody,omitempty" tf:"custom_block_response_body,omitempty"`
 
-	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, or 429.
+	// If a custom_rule block's action type is block, this is the response status code. Possible values are 200, 403, 405, 406, 429, 990, 991, 992, 993, 994, 995, 996, 997, 998, or 999.
 	// +kubebuilder:validation:Optional
 	CustomBlockResponseStatusCode *float64 `json:"customBlockResponseStatusCode,omitempty" tf:"custom_block_response_status_code,omitempty"`
 
@@ -300,11 +299,11 @@ type FrontdoorFirewallPolicyParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The sku's pricing tier for this Front Door Firewall Policy. Possible values include Standard_AzureFrontDoor or Premium_AzureFrontDoor. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/cdn/v1beta1.FrontdoorProfile
@@ -314,11 +313,11 @@ type FrontdoorFirewallPolicyParameters struct {
 
 	// Reference to a FrontdoorProfile in cdn to populate skuName.
 	// +kubebuilder:validation:Optional
-	SkuNameRef *v1.NamespacedReference `json:"skuNameRef,omitempty" tf:"-"`
+	SkuNameRef *v2.NamespacedReference `json:"skuNameRef,omitempty" tf:"-"`
 
 	// Selector for a FrontdoorProfile in cdn to populate skuName.
 	// +kubebuilder:validation:Optional
-	SkuNameSelector *v1.NamespacedSelector `json:"skuNameSelector,omitempty" tf:"-"`
+	SkuNameSelector *v2.NamespacedSelector `json:"skuNameSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the Front Door Firewall Policy.
 	// +kubebuilder:validation:Optional
@@ -717,8 +716,8 @@ type FrontdoorFirewallPolicySpec struct {
 
 // FrontdoorFirewallPolicyStatus defines the observed state of FrontdoorFirewallPolicy.
 type FrontdoorFirewallPolicyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FrontdoorFirewallPolicyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FrontdoorFirewallPolicyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

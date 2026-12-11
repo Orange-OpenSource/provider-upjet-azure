@@ -9,7 +9,7 @@
 package v1beta1
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -34,12 +34,12 @@ func (in *APIServerAccessProfileInitParameters) DeepCopyInto(out *APIServerAcces
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualNetworkIntegrationEnabled != nil {
@@ -116,12 +116,12 @@ func (in *APIServerAccessProfileParameters) DeepCopyInto(out *APIServerAccessPro
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VirtualNetworkIntegrationEnabled != nil {
@@ -151,12 +151,12 @@ func (in *AciConnectorLinuxInitParameters) DeepCopyInto(out *AciConnectorLinuxIn
 	}
 	if in.SubnetNameRef != nil {
 		in, out := &in.SubnetNameRef, &out.SubnetNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetNameSelector != nil {
 		in, out := &in.SubnetNameSelector, &out.SubnetNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -208,12 +208,12 @@ func (in *AciConnectorLinuxParameters) DeepCopyInto(out *AciConnectorLinuxParame
 	}
 	if in.SubnetNameRef != nil {
 		in, out := &in.SubnetNameRef, &out.SubnetNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetNameSelector != nil {
 		in, out := &in.SubnetNameSelector, &out.SubnetNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -1461,12 +1461,12 @@ func (in *DefaultNodePoolInitParameters) DeepCopyInto(out *DefaultNodePoolInitPa
 	}
 	if in.PodSubnetIDRef != nil {
 		in, out := &in.PodSubnetIDRef, &out.PodSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PodSubnetIDSelector != nil {
 		in, out := &in.PodSubnetIDSelector, &out.PodSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ProximityPlacementGroupID != nil {
@@ -1534,12 +1534,12 @@ func (in *DefaultNodePoolInitParameters) DeepCopyInto(out *DefaultNodePoolInitPa
 	}
 	if in.VnetSubnetIDRef != nil {
 		in, out := &in.VnetSubnetIDRef, &out.VnetSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VnetSubnetIDSelector != nil {
 		in, out := &in.VnetSubnetIDSelector, &out.VnetSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkloadRuntime != nil {
@@ -1953,12 +1953,12 @@ func (in *DefaultNodePoolParameters) DeepCopyInto(out *DefaultNodePoolParameters
 	}
 	if in.PodSubnetIDRef != nil {
 		in, out := &in.PodSubnetIDRef, &out.PodSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PodSubnetIDSelector != nil {
 		in, out := &in.PodSubnetIDSelector, &out.PodSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ProximityPlacementGroupID != nil {
@@ -2026,12 +2026,12 @@ func (in *DefaultNodePoolParameters) DeepCopyInto(out *DefaultNodePoolParameters
 	}
 	if in.VnetSubnetIDRef != nil {
 		in, out := &in.VnetSubnetIDRef, &out.VnetSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VnetSubnetIDSelector != nil {
 		in, out := &in.VnetSubnetIDSelector, &out.VnetSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WorkloadRuntime != nil {
@@ -2163,7 +2163,7 @@ func (in *HTTPProxyConfigInitParameters) DeepCopyInto(out *HTTPProxyConfigInitPa
 	}
 	if in.TrustedCASecretRef != nil {
 		in, out := &in.TrustedCASecretRef, &out.TrustedCASecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 }
@@ -2240,7 +2240,7 @@ func (in *HTTPProxyConfigParameters) DeepCopyInto(out *HTTPProxyConfigParameters
 	}
 	if in.TrustedCASecretRef != nil {
 		in, out := &in.TrustedCASecretRef, &out.TrustedCASecretRef
-		*out = new(v1.SecretKeySelector)
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 }
@@ -2341,14 +2341,14 @@ func (in *IdentityInitParameters) DeepCopyInto(out *IdentityInitParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -2425,14 +2425,14 @@ func (in *IdentityParameters) DeepCopyInto(out *IdentityParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -2537,12 +2537,12 @@ func (in *IngressApplicationGatewayInitParameters) DeepCopyInto(out *IngressAppl
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2629,12 +2629,12 @@ func (in *IngressApplicationGatewayParameters) DeepCopyInto(out *IngressApplicat
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -2945,6 +2945,11 @@ func (in *KubeletConfigInitParameters) DeepCopyInto(out *KubeletConfigInitParame
 		*out = new(string)
 		**out = **in
 	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ContainerLogMaxLine != nil {
 		in, out := &in.ContainerLogMaxLine, &out.ContainerLogMaxLine
 		*out = new(float64)
@@ -3016,6 +3021,11 @@ func (in *KubeletConfigObservation) DeepCopyInto(out *KubeletConfigObservation) 
 		*out = new(string)
 		**out = **in
 	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ContainerLogMaxLine != nil {
 		in, out := &in.ContainerLogMaxLine, &out.ContainerLogMaxLine
 		*out = new(float64)
@@ -3085,6 +3095,11 @@ func (in *KubeletConfigParameters) DeepCopyInto(out *KubeletConfigParameters) {
 	if in.CPUManagerPolicy != nil {
 		in, out := &in.CPUManagerPolicy, &out.CPUManagerPolicy
 		*out = new(string)
+		**out = **in
+	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ContainerLogMaxLine != nil {
@@ -3491,12 +3506,12 @@ func (in *KubernetesClusterExtensionParameters) DeepCopyInto(out *KubernetesClus
 	}
 	if in.ClusterIDRef != nil {
 		in, out := &in.ClusterIDRef, &out.ClusterIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ClusterIDSelector != nil {
 		in, out := &in.ClusterIDSelector, &out.ClusterIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ConfigurationProtectedSettings != nil {
@@ -3576,7 +3591,7 @@ func (in *KubernetesClusterExtensionParameters) DeepCopy() *KubernetesClusterExt
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterExtensionSpec) DeepCopyInto(out *KubernetesClusterExtensionSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -3594,7 +3609,7 @@ func (in *KubernetesClusterExtensionSpec) DeepCopy() *KubernetesClusterExtension
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterExtensionStatus) DeepCopyInto(out *KubernetesClusterExtensionStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -3837,6 +3852,13 @@ func (in *KubernetesClusterInitParameters) DeepCopyInto(out *KubernetesClusterIn
 		*out = new(string)
 		**out = **in
 	}
+	if in.NodeProvisioningProfile != nil {
+		in, out := &in.NodeProvisioningProfile, &out.NodeProvisioningProfile
+		*out = make([]NodeProvisioningProfileInitParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.NodeResourceGroup != nil {
 		in, out := &in.NodeResourceGroup, &out.NodeResourceGroup
 		*out = new(string)
@@ -3876,12 +3898,12 @@ func (in *KubernetesClusterInitParameters) DeepCopyInto(out *KubernetesClusterIn
 	}
 	if in.PrivateDNSZoneIDRef != nil {
 		in, out := &in.PrivateDNSZoneIDRef, &out.PrivateDNSZoneIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrivateDNSZoneIDSelector != nil {
 		in, out := &in.PrivateDNSZoneIDSelector, &out.PrivateDNSZoneIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoleBasedAccessControlEnabled != nil {
@@ -4208,12 +4230,12 @@ func (in *KubernetesClusterNodePoolInitParameters) DeepCopyInto(out *KubernetesC
 	}
 	if in.PodSubnetIDRef != nil {
 		in, out := &in.PodSubnetIDRef, &out.PodSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PodSubnetIDSelector != nil {
 		in, out := &in.PodSubnetIDSelector, &out.PodSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Priority != nil {
@@ -4286,12 +4308,12 @@ func (in *KubernetesClusterNodePoolInitParameters) DeepCopyInto(out *KubernetesC
 	}
 	if in.VnetSubnetIDRef != nil {
 		in, out := &in.VnetSubnetIDRef, &out.VnetSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VnetSubnetIDSelector != nil {
 		in, out := &in.VnetSubnetIDSelector, &out.VnetSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WindowsProfile != nil {
@@ -4356,6 +4378,11 @@ func (in *KubernetesClusterNodePoolKubeletConfigInitParameters) DeepCopyInto(out
 	if in.CPUManagerPolicy != nil {
 		in, out := &in.CPUManagerPolicy, &out.CPUManagerPolicy
 		*out = new(string)
+		**out = **in
+	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ContainerLogMaxLine != nil {
@@ -4429,6 +4456,11 @@ func (in *KubernetesClusterNodePoolKubeletConfigObservation) DeepCopyInto(out *K
 		*out = new(string)
 		**out = **in
 	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ContainerLogMaxLine != nil {
 		in, out := &in.ContainerLogMaxLine, &out.ContainerLogMaxLine
 		*out = new(float64)
@@ -4498,6 +4530,11 @@ func (in *KubernetesClusterNodePoolKubeletConfigParameters) DeepCopyInto(out *Ku
 	if in.CPUManagerPolicy != nil {
 		in, out := &in.CPUManagerPolicy, &out.CPUManagerPolicy
 		*out = new(string)
+		**out = **in
+	}
+	if in.ContainerLogMaxFiles != nil {
+		in, out := &in.ContainerLogMaxFiles, &out.ContainerLogMaxFiles
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ContainerLogMaxLine != nil {
@@ -4944,6 +4981,11 @@ func (in *KubernetesClusterNodePoolObservation) DeepCopyInto(out *KubernetesClus
 		*out = new(float64)
 		**out = **in
 	}
+	if in.NodeImageVersion != nil {
+		in, out := &in.NodeImageVersion, &out.NodeImageVersion
+		*out = new(string)
+		**out = **in
+	}
 	if in.NodeLabels != nil {
 		in, out := &in.NodeLabels, &out.NodeLabels
 		*out = make(map[string]*string, len(*in))
@@ -5183,12 +5225,12 @@ func (in *KubernetesClusterNodePoolParameters) DeepCopyInto(out *KubernetesClust
 	}
 	if in.KubernetesClusterIDRef != nil {
 		in, out := &in.KubernetesClusterIDRef, &out.KubernetesClusterIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KubernetesClusterIDSelector != nil {
 		in, out := &in.KubernetesClusterIDSelector, &out.KubernetesClusterIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.LinuxOsConfig != nil {
@@ -5299,12 +5341,12 @@ func (in *KubernetesClusterNodePoolParameters) DeepCopyInto(out *KubernetesClust
 	}
 	if in.PodSubnetIDRef != nil {
 		in, out := &in.PodSubnetIDRef, &out.PodSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PodSubnetIDSelector != nil {
 		in, out := &in.PodSubnetIDSelector, &out.PodSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Priority != nil {
@@ -5377,12 +5419,12 @@ func (in *KubernetesClusterNodePoolParameters) DeepCopyInto(out *KubernetesClust
 	}
 	if in.VnetSubnetIDRef != nil {
 		in, out := &in.VnetSubnetIDRef, &out.VnetSubnetIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.VnetSubnetIDSelector != nil {
 		in, out := &in.VnetSubnetIDSelector, &out.VnetSubnetIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.WindowsProfile != nil {
@@ -5423,7 +5465,7 @@ func (in *KubernetesClusterNodePoolParameters) DeepCopy() *KubernetesClusterNode
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterNodePoolSpec) DeepCopyInto(out *KubernetesClusterNodePoolSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -5441,7 +5483,7 @@ func (in *KubernetesClusterNodePoolSpec) DeepCopy() *KubernetesClusterNodePoolSp
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterNodePoolStatus) DeepCopyInto(out *KubernetesClusterNodePoolStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -5884,6 +5926,13 @@ func (in *KubernetesClusterObservation) DeepCopyInto(out *KubernetesClusterObser
 		*out = new(string)
 		**out = **in
 	}
+	if in.NodeProvisioningProfile != nil {
+		in, out := &in.NodeProvisioningProfile, &out.NodeProvisioningProfile
+		*out = make([]NodeProvisioningProfileObservation, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.NodeResourceGroup != nil {
 		in, out := &in.NodeResourceGroup, &out.NodeResourceGroup
 		*out = new(string)
@@ -6277,6 +6326,13 @@ func (in *KubernetesClusterParameters) DeepCopyInto(out *KubernetesClusterParame
 		*out = new(string)
 		**out = **in
 	}
+	if in.NodeProvisioningProfile != nil {
+		in, out := &in.NodeProvisioningProfile, &out.NodeProvisioningProfile
+		*out = make([]NodeProvisioningProfileParameters, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.NodeResourceGroup != nil {
 		in, out := &in.NodeResourceGroup, &out.NodeResourceGroup
 		*out = new(string)
@@ -6316,12 +6372,12 @@ func (in *KubernetesClusterParameters) DeepCopyInto(out *KubernetesClusterParame
 	}
 	if in.PrivateDNSZoneIDRef != nil {
 		in, out := &in.PrivateDNSZoneIDRef, &out.PrivateDNSZoneIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.PrivateDNSZoneIDSelector != nil {
 		in, out := &in.PrivateDNSZoneIDSelector, &out.PrivateDNSZoneIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupName != nil {
@@ -6331,12 +6387,12 @@ func (in *KubernetesClusterParameters) DeepCopyInto(out *KubernetesClusterParame
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RoleBasedAccessControlEnabled != nil {
@@ -6444,7 +6500,7 @@ func (in *KubernetesClusterParameters) DeepCopy() *KubernetesClusterParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterSpec) DeepCopyInto(out *KubernetesClusterSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -6462,7 +6518,7 @@ func (in *KubernetesClusterSpec) DeepCopy() *KubernetesClusterSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesClusterStatus) DeepCopyInto(out *KubernetesClusterStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -6653,12 +6709,12 @@ func (in *KubernetesFleetManagerParameters) DeepCopyInto(out *KubernetesFleetMan
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Tags != nil {
@@ -6692,7 +6748,7 @@ func (in *KubernetesFleetManagerParameters) DeepCopy() *KubernetesFleetManagerPa
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesFleetManagerSpec) DeepCopyInto(out *KubernetesFleetManagerSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -6710,7 +6766,7 @@ func (in *KubernetesFleetManagerSpec) DeepCopy() *KubernetesFleetManagerSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *KubernetesFleetManagerStatus) DeepCopyInto(out *KubernetesFleetManagerStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -9063,6 +9119,81 @@ func (in *NodeNetworkProfileParameters) DeepCopy() *NodeNetworkProfileParameters
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *NodeProvisioningProfileInitParameters) DeepCopyInto(out *NodeProvisioningProfileInitParameters) {
+	*out = *in
+	if in.DefaultNodePools != nil {
+		in, out := &in.DefaultNodePools, &out.DefaultNodePools
+		*out = new(string)
+		**out = **in
+	}
+	if in.Mode != nil {
+		in, out := &in.Mode, &out.Mode
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new NodeProvisioningProfileInitParameters.
+func (in *NodeProvisioningProfileInitParameters) DeepCopy() *NodeProvisioningProfileInitParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(NodeProvisioningProfileInitParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *NodeProvisioningProfileObservation) DeepCopyInto(out *NodeProvisioningProfileObservation) {
+	*out = *in
+	if in.DefaultNodePools != nil {
+		in, out := &in.DefaultNodePools, &out.DefaultNodePools
+		*out = new(string)
+		**out = **in
+	}
+	if in.Mode != nil {
+		in, out := &in.Mode, &out.Mode
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new NodeProvisioningProfileObservation.
+func (in *NodeProvisioningProfileObservation) DeepCopy() *NodeProvisioningProfileObservation {
+	if in == nil {
+		return nil
+	}
+	out := new(NodeProvisioningProfileObservation)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *NodeProvisioningProfileParameters) DeepCopyInto(out *NodeProvisioningProfileParameters) {
+	*out = *in
+	if in.DefaultNodePools != nil {
+		in, out := &in.DefaultNodePools, &out.DefaultNodePools
+		*out = new(string)
+		**out = **in
+	}
+	if in.Mode != nil {
+		in, out := &in.Mode, &out.Mode
+		*out = new(string)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new NodeProvisioningProfileParameters.
+func (in *NodeProvisioningProfileParameters) DeepCopy() *NodeProvisioningProfileParameters {
+	if in == nil {
+		return nil
+	}
+	out := new(NodeProvisioningProfileParameters)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *NotAllowedInitParameters) DeepCopyInto(out *NotAllowedInitParameters) {
 	*out = *in
 	if in.End != nil {
@@ -9671,7 +9802,7 @@ func (in *ServicePrincipalInitParameters) DeepCopyInto(out *ServicePrincipalInit
 		*out = new(string)
 		**out = **in
 	}
-	in.ClientSecretSecretRef.DeepCopyInto(&out.ClientSecretSecretRef)
+	out.ClientSecretSecretRef = in.ClientSecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ServicePrincipalInitParameters.
@@ -9712,7 +9843,7 @@ func (in *ServicePrincipalParameters) DeepCopyInto(out *ServicePrincipalParamete
 		*out = new(string)
 		**out = **in
 	}
-	in.ClientSecretSecretRef.DeepCopyInto(&out.ClientSecretSecretRef)
+	out.ClientSecretSecretRef = in.ClientSecretSecretRef
 }
 
 // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ServicePrincipalParameters.
@@ -10653,7 +10784,7 @@ func (in *WebAppRoutingParameters) DeepCopy() *WebAppRoutingParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WindowsProfileInitParameters) DeepCopyInto(out *WindowsProfileInitParameters) {
 	*out = *in
-	in.AdminPasswordSecretRef.DeepCopyInto(&out.AdminPasswordSecretRef)
+	out.AdminPasswordSecretRef = in.AdminPasswordSecretRef
 	if in.AdminUsername != nil {
 		in, out := &in.AdminUsername, &out.AdminUsername
 		*out = new(string)
@@ -10718,7 +10849,7 @@ func (in *WindowsProfileObservation) DeepCopy() *WindowsProfileObservation {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *WindowsProfileParameters) DeepCopyInto(out *WindowsProfileParameters) {
 	*out = *in
-	in.AdminPasswordSecretRef.DeepCopyInto(&out.AdminPasswordSecretRef)
+	out.AdminPasswordSecretRef = in.AdminPasswordSecretRef
 	if in.AdminUsername != nil {
 		in, out := &in.AdminUsername, &out.AdminUsername
 		*out = new(string)

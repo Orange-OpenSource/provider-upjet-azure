@@ -10,14 +10,17 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccountRaiBlocklistInitParameters struct {
 
 	// A short description for the Cognitive Account Rai Blocklist.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// A mapping of tags assigned to the resource.
+	// +mapType=granular
+	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 }
 
 type AccountRaiBlocklistObservation struct {
@@ -30,6 +33,10 @@ type AccountRaiBlocklistObservation struct {
 
 	// The ID of the Cognitive Account Rai Blocklist.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// A mapping of tags assigned to the resource.
+	// +mapType=granular
+	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 }
 
 type AccountRaiBlocklistParameters struct {
@@ -42,15 +49,20 @@ type AccountRaiBlocklistParameters struct {
 
 	// Reference to a Account in cognitiveservices to populate cognitiveAccountId.
 	// +kubebuilder:validation:Optional
-	CognitiveAccountIDRef *v1.NamespacedReference `json:"cognitiveAccountIdRef,omitempty" tf:"-"`
+	CognitiveAccountIDRef *v2.NamespacedReference `json:"cognitiveAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a Account in cognitiveservices to populate cognitiveAccountId.
 	// +kubebuilder:validation:Optional
-	CognitiveAccountIDSelector *v1.NamespacedSelector `json:"cognitiveAccountIdSelector,omitempty" tf:"-"`
+	CognitiveAccountIDSelector *v2.NamespacedSelector `json:"cognitiveAccountIdSelector,omitempty" tf:"-"`
 
 	// A short description for the Cognitive Account Rai Blocklist.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// A mapping of tags assigned to the resource.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 }
 
 // AccountRaiBlocklistSpec defines the desired state of AccountRaiBlocklist
@@ -72,15 +84,15 @@ type AccountRaiBlocklistSpec struct {
 
 // AccountRaiBlocklistStatus defines the observed state of AccountRaiBlocklist.
 type AccountRaiBlocklistStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AccountRaiBlocklistObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AccountRaiBlocklistObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// AccountRaiBlocklist is the Schema for the AccountRaiBlocklists API. Manages a Cognitive Account Rai Blocklist.
+// AccountRaiBlocklist is the Schema for the AccountRaiBlocklists API. Manages a Microsoft Foundry "Guardrails + Controls" blocklist. Microsoft Foundry was previously known as "Cognitive Account".
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EncryptionInitParameters struct {
@@ -23,11 +22,11 @@ type EncryptionInitParameters struct {
 
 	// Reference to a UserAssignedIdentity in managedidentity to populate identityClientId.
 	// +kubebuilder:validation:Optional
-	IdentityClientIDRef *v1.NamespacedReference `json:"identityClientIdRef,omitempty" tf:"-"`
+	IdentityClientIDRef *v2.NamespacedReference `json:"identityClientIdRef,omitempty" tf:"-"`
 
 	// Selector for a UserAssignedIdentity in managedidentity to populate identityClientId.
 	// +kubebuilder:validation:Optional
-	IdentityClientIDSelector *v1.NamespacedSelector `json:"identityClientIdSelector,omitempty" tf:"-"`
+	IdentityClientIDSelector *v2.NamespacedSelector `json:"identityClientIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Key Vault Key.
 	KeyVaultKeyID *string `json:"keyVaultKeyId,omitempty" tf:"key_vault_key_id"`
@@ -52,11 +51,11 @@ type EncryptionParameters struct {
 
 	// Reference to a UserAssignedIdentity in managedidentity to populate identityClientId.
 	// +kubebuilder:validation:Optional
-	IdentityClientIDRef *v1.NamespacedReference `json:"identityClientIdRef,omitempty" tf:"-"`
+	IdentityClientIDRef *v2.NamespacedReference `json:"identityClientIdRef,omitempty" tf:"-"`
 
 	// Selector for a UserAssignedIdentity in managedidentity to populate identityClientId.
 	// +kubebuilder:validation:Optional
-	IdentityClientIDSelector *v1.NamespacedSelector `json:"identityClientIdSelector,omitempty" tf:"-"`
+	IdentityClientIDSelector *v2.NamespacedSelector `json:"identityClientIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Key Vault Key.
 	// +kubebuilder:validation:Optional
@@ -154,11 +153,11 @@ type IdentityInitParameters struct {
 
 	// References to UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsRefs []v1.NamespacedReference `json:"identityIdsRefs,omitempty" tf:"-"`
+	IdentityIdsRefs []v2.NamespacedReference `json:"identityIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsSelector *v1.NamespacedSelector `json:"identityIdsSelector,omitempty" tf:"-"`
+	IdentityIdsSelector *v2.NamespacedSelector `json:"identityIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the type of Managed Service Identity that should be configured on this Container Registry. Possible values are SystemAssigned, UserAssigned, SystemAssigned, UserAssigned (to enable both).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -191,11 +190,11 @@ type IdentityParameters struct {
 
 	// References to UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsRefs []v1.NamespacedReference `json:"identityIdsRefs,omitempty" tf:"-"`
+	IdentityIdsRefs []v2.NamespacedReference `json:"identityIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsSelector *v1.NamespacedSelector `json:"identityIdsSelector,omitempty" tf:"-"`
+	IdentityIdsSelector *v2.NamespacedSelector `json:"identityIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the type of Managed Service Identity that should be configured on this Container Registry. Possible values are SystemAssigned, UserAssigned, SystemAssigned, UserAssigned (to enable both).
 	// +kubebuilder:validation:Optional
@@ -239,6 +238,9 @@ type RegistryInitParameters struct {
 	// Whether to allow anonymous (unauthenticated) pull access to this Container Registry. This is only supported on resources with the Standard or Premium SKU.
 	AnonymousPullEnabled *bool `json:"anonymousPullEnabled,omitempty" tf:"anonymous_pull_enabled,omitempty"`
 
+	// Whether to use Azure Resource Manager audience token for this Container Registry? Defaults to true.
+	AzureadAuthenticationAsArmPolicyEnabled *bool `json:"azureadAuthenticationAsArmPolicyEnabled,omitempty" tf:"azuread_authentication_as_arm_policy_enabled,omitempty"`
+
 	// Whether to enable dedicated data endpoints for this Container Registry? This is only supported on resources with the Premium SKU.
 	DataEndpointEnabled *bool `json:"dataEndpointEnabled,omitempty" tf:"data_endpoint_enabled,omitempty"`
 
@@ -257,6 +259,9 @@ type RegistryInitParameters struct {
 	// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
+	// Whether to allow Container Registry Tasks to access a network-restricted Container Registry? Defaults to false.
+	NetworkRuleBypassForTasksEnabled *bool `json:"networkRuleBypassForTasksEnabled,omitempty" tf:"network_rule_bypass_for_tasks_enabled,omitempty"`
+
 	// Whether to allow trusted Azure services to access a network-restricted Container Registry? Possible values are None and AzureServices. Defaults to AzureServices.
 	NetworkRuleBypassOption *string `json:"networkRuleBypassOption,omitempty" tf:"network_rule_bypass_option,omitempty"`
 
@@ -271,6 +276,9 @@ type RegistryInitParameters struct {
 
 	// The number of days to retain and untagged manifest after which it gets purged.
 	RetentionPolicyInDays *float64 `json:"retentionPolicyInDays,omitempty" tf:"retention_policy_in_days,omitempty"`
+
+	// The role assignment mode of this Container Registry. Possible values are AbacRepositoryPermissions and LegacyRegistryPermissions. Defaults to LegacyRegistryPermissions.
+	RoleAssignmentMode *string `json:"roleAssignmentMode,omitempty" tf:"role_assignment_mode,omitempty"`
 
 	// The SKU name of the container registry. Possible values are Basic, Standard and Premium.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
@@ -296,6 +304,9 @@ type RegistryObservation struct {
 
 	// Whether to allow anonymous (unauthenticated) pull access to this Container Registry. This is only supported on resources with the Standard or Premium SKU.
 	AnonymousPullEnabled *bool `json:"anonymousPullEnabled,omitempty" tf:"anonymous_pull_enabled,omitempty"`
+
+	// Whether to use Azure Resource Manager audience token for this Container Registry? Defaults to true.
+	AzureadAuthenticationAsArmPolicyEnabled *bool `json:"azureadAuthenticationAsArmPolicyEnabled,omitempty" tf:"azuread_authentication_as_arm_policy_enabled,omitempty"`
 
 	// Whether to enable dedicated data endpoints for this Container Registry? This is only supported on resources with the Premium SKU.
 	DataEndpointEnabled *bool `json:"dataEndpointEnabled,omitempty" tf:"data_endpoint_enabled,omitempty"`
@@ -325,6 +336,9 @@ type RegistryObservation struct {
 	// The URL that can be used to log into the container registry.
 	LoginServer *string `json:"loginServer,omitempty" tf:"login_server,omitempty"`
 
+	// Whether to allow Container Registry Tasks to access a network-restricted Container Registry? Defaults to false.
+	NetworkRuleBypassForTasksEnabled *bool `json:"networkRuleBypassForTasksEnabled,omitempty" tf:"network_rule_bypass_for_tasks_enabled,omitempty"`
+
 	// Whether to allow trusted Azure services to access a network-restricted Container Registry? Possible values are None and AzureServices. Defaults to AzureServices.
 	NetworkRuleBypassOption *string `json:"networkRuleBypassOption,omitempty" tf:"network_rule_bypass_option,omitempty"`
 
@@ -342,6 +356,9 @@ type RegistryObservation struct {
 
 	// The number of days to retain and untagged manifest after which it gets purged.
 	RetentionPolicyInDays *float64 `json:"retentionPolicyInDays,omitempty" tf:"retention_policy_in_days,omitempty"`
+
+	// The role assignment mode of this Container Registry. Possible values are AbacRepositoryPermissions and LegacyRegistryPermissions. Defaults to LegacyRegistryPermissions.
+	RoleAssignmentMode *string `json:"roleAssignmentMode,omitempty" tf:"role_assignment_mode,omitempty"`
 
 	// The SKU name of the container registry. Possible values are Basic, Standard and Premium.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
@@ -367,6 +384,10 @@ type RegistryParameters struct {
 	// +kubebuilder:validation:Optional
 	AnonymousPullEnabled *bool `json:"anonymousPullEnabled,omitempty" tf:"anonymous_pull_enabled,omitempty"`
 
+	// Whether to use Azure Resource Manager audience token for this Container Registry? Defaults to true.
+	// +kubebuilder:validation:Optional
+	AzureadAuthenticationAsArmPolicyEnabled *bool `json:"azureadAuthenticationAsArmPolicyEnabled,omitempty" tf:"azuread_authentication_as_arm_policy_enabled,omitempty"`
+
 	// Whether to enable dedicated data endpoints for this Container Registry? This is only supported on resources with the Premium SKU.
 	// +kubebuilder:validation:Optional
 	DataEndpointEnabled *bool `json:"dataEndpointEnabled,omitempty" tf:"data_endpoint_enabled,omitempty"`
@@ -391,6 +412,10 @@ type RegistryParameters struct {
 	// +kubebuilder:validation:Optional
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
+	// Whether to allow Container Registry Tasks to access a network-restricted Container Registry? Defaults to false.
+	// +kubebuilder:validation:Optional
+	NetworkRuleBypassForTasksEnabled *bool `json:"networkRuleBypassForTasksEnabled,omitempty" tf:"network_rule_bypass_for_tasks_enabled,omitempty"`
+
 	// Whether to allow trusted Azure services to access a network-restricted Container Registry? Possible values are None and AzureServices. Defaults to AzureServices.
 	// +kubebuilder:validation:Optional
 	NetworkRuleBypassOption *string `json:"networkRuleBypassOption,omitempty" tf:"network_rule_bypass_option,omitempty"`
@@ -414,15 +439,19 @@ type RegistryParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The number of days to retain and untagged manifest after which it gets purged.
 	// +kubebuilder:validation:Optional
 	RetentionPolicyInDays *float64 `json:"retentionPolicyInDays,omitempty" tf:"retention_policy_in_days,omitempty"`
+
+	// The role assignment mode of this Container Registry. Possible values are AbacRepositoryPermissions and LegacyRegistryPermissions. Defaults to LegacyRegistryPermissions.
+	// +kubebuilder:validation:Optional
+	RoleAssignmentMode *string `json:"roleAssignmentMode,omitempty" tf:"role_assignment_mode,omitempty"`
 
 	// The SKU name of the container registry. Possible values are Basic, Standard and Premium.
 	// +kubebuilder:validation:Optional
@@ -461,8 +490,8 @@ type RegistrySpec struct {
 
 // RegistryStatus defines the observed state of Registry.
 type RegistryStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RegistryObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RegistryObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

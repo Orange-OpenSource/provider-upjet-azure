@@ -9,7 +9,7 @@
 package v1beta2
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -23,12 +23,12 @@ func (in *EncryptionInitParameters) DeepCopyInto(out *EncryptionInitParameters) 
 	}
 	if in.IdentityClientIDRef != nil {
 		in, out := &in.IdentityClientIDRef, &out.IdentityClientIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IdentityClientIDSelector != nil {
 		in, out := &in.IdentityClientIDSelector, &out.IdentityClientIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultKeyID != nil {
@@ -83,12 +83,12 @@ func (in *EncryptionParameters) DeepCopyInto(out *EncryptionParameters) {
 	}
 	if in.IdentityClientIDRef != nil {
 		in, out := &in.IdentityClientIDRef, &out.IdentityClientIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IdentityClientIDSelector != nil {
 		in, out := &in.IdentityClientIDSelector, &out.IdentityClientIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.KeyVaultKeyID != nil {
@@ -337,14 +337,14 @@ func (in *IdentityInitParameters) DeepCopyInto(out *IdentityInitParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -421,14 +421,14 @@ func (in *IdentityParameters) DeepCopyInto(out *IdentityParameters) {
 	}
 	if in.IdentityIdsRefs != nil {
 		in, out := &in.IdentityIdsRefs, &out.IdentityIdsRefs
-		*out = make([]v1.Reference, len(*in))
+		*out = make([]v2.Reference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.IdentityIdsSelector != nil {
 		in, out := &in.IdentityIdsSelector, &out.IdentityIdsSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Type != nil {
@@ -689,6 +689,11 @@ func (in *RegistryInitParameters) DeepCopyInto(out *RegistryInitParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.AzureadAuthenticationAsArmPolicyEnabled != nil {
+		in, out := &in.AzureadAuthenticationAsArmPolicyEnabled, &out.AzureadAuthenticationAsArmPolicyEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DataEndpointEnabled != nil {
 		in, out := &in.DataEndpointEnabled, &out.DataEndpointEnabled
 		*out = new(bool)
@@ -721,6 +726,11 @@ func (in *RegistryInitParameters) DeepCopyInto(out *RegistryInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.NetworkRuleBypassForTasksEnabled != nil {
+		in, out := &in.NetworkRuleBypassForTasksEnabled, &out.NetworkRuleBypassForTasksEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NetworkRuleBypassOption != nil {
 		in, out := &in.NetworkRuleBypassOption, &out.NetworkRuleBypassOption
 		*out = new(string)
@@ -744,6 +754,11 @@ func (in *RegistryInitParameters) DeepCopyInto(out *RegistryInitParameters) {
 	if in.RetentionPolicyInDays != nil {
 		in, out := &in.RetentionPolicyInDays, &out.RetentionPolicyInDays
 		*out = new(float64)
+		**out = **in
+	}
+	if in.RoleAssignmentMode != nil {
+		in, out := &in.RoleAssignmentMode, &out.RoleAssignmentMode
+		*out = new(string)
 		**out = **in
 	}
 	if in.Sku != nil {
@@ -839,6 +854,11 @@ func (in *RegistryObservation) DeepCopyInto(out *RegistryObservation) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.AzureadAuthenticationAsArmPolicyEnabled != nil {
+		in, out := &in.AzureadAuthenticationAsArmPolicyEnabled, &out.AzureadAuthenticationAsArmPolicyEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DataEndpointEnabled != nil {
 		in, out := &in.DataEndpointEnabled, &out.DataEndpointEnabled
 		*out = new(bool)
@@ -892,6 +912,11 @@ func (in *RegistryObservation) DeepCopyInto(out *RegistryObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.NetworkRuleBypassForTasksEnabled != nil {
+		in, out := &in.NetworkRuleBypassForTasksEnabled, &out.NetworkRuleBypassForTasksEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NetworkRuleBypassOption != nil {
 		in, out := &in.NetworkRuleBypassOption, &out.NetworkRuleBypassOption
 		*out = new(string)
@@ -920,6 +945,11 @@ func (in *RegistryObservation) DeepCopyInto(out *RegistryObservation) {
 	if in.RetentionPolicyInDays != nil {
 		in, out := &in.RetentionPolicyInDays, &out.RetentionPolicyInDays
 		*out = new(float64)
+		**out = **in
+	}
+	if in.RoleAssignmentMode != nil {
+		in, out := &in.RoleAssignmentMode, &out.RoleAssignmentMode
+		*out = new(string)
 		**out = **in
 	}
 	if in.Sku != nil {
@@ -978,6 +1008,11 @@ func (in *RegistryParameters) DeepCopyInto(out *RegistryParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.AzureadAuthenticationAsArmPolicyEnabled != nil {
+		in, out := &in.AzureadAuthenticationAsArmPolicyEnabled, &out.AzureadAuthenticationAsArmPolicyEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DataEndpointEnabled != nil {
 		in, out := &in.DataEndpointEnabled, &out.DataEndpointEnabled
 		*out = new(bool)
@@ -1010,6 +1045,11 @@ func (in *RegistryParameters) DeepCopyInto(out *RegistryParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.NetworkRuleBypassForTasksEnabled != nil {
+		in, out := &in.NetworkRuleBypassForTasksEnabled, &out.NetworkRuleBypassForTasksEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.NetworkRuleBypassOption != nil {
 		in, out := &in.NetworkRuleBypassOption, &out.NetworkRuleBypassOption
 		*out = new(string)
@@ -1037,17 +1077,22 @@ func (in *RegistryParameters) DeepCopyInto(out *RegistryParameters) {
 	}
 	if in.ResourceGroupNameRef != nil {
 		in, out := &in.ResourceGroupNameRef, &out.ResourceGroupNameRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ResourceGroupNameSelector != nil {
 		in, out := &in.ResourceGroupNameSelector, &out.ResourceGroupNameSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.RetentionPolicyInDays != nil {
 		in, out := &in.RetentionPolicyInDays, &out.RetentionPolicyInDays
 		*out = new(float64)
+		**out = **in
+	}
+	if in.RoleAssignmentMode != nil {
+		in, out := &in.RoleAssignmentMode, &out.RoleAssignmentMode
+		*out = new(string)
 		**out = **in
 	}
 	if in.Sku != nil {
@@ -1096,7 +1141,7 @@ func (in *RegistryParameters) DeepCopy() *RegistryParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RegistrySpec) DeepCopyInto(out *RegistrySpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -1114,7 +1159,7 @@ func (in *RegistrySpec) DeepCopy() *RegistrySpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *RegistryStatus) DeepCopyInto(out *RegistryStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -1165,12 +1210,12 @@ func (in *TokenPasswordInitParameters) DeepCopyInto(out *TokenPasswordInitParame
 	}
 	if in.ContainerRegistryTokenIDRef != nil {
 		in, out := &in.ContainerRegistryTokenIDRef, &out.ContainerRegistryTokenIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryTokenIDSelector != nil {
 		in, out := &in.ContainerRegistryTokenIDSelector, &out.ContainerRegistryTokenIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Password1 != nil {
@@ -1272,12 +1317,12 @@ func (in *TokenPasswordParameters) DeepCopyInto(out *TokenPasswordParameters) {
 	}
 	if in.ContainerRegistryTokenIDRef != nil {
 		in, out := &in.ContainerRegistryTokenIDRef, &out.ContainerRegistryTokenIDRef
-		*out = new(v1.Reference)
+		*out = new(v2.Reference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ContainerRegistryTokenIDSelector != nil {
 		in, out := &in.ContainerRegistryTokenIDSelector, &out.ContainerRegistryTokenIDSelector
-		*out = new(v1.Selector)
+		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Password1 != nil {
@@ -1305,7 +1350,7 @@ func (in *TokenPasswordParameters) DeepCopy() *TokenPasswordParameters {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TokenPasswordSpec) DeepCopyInto(out *TokenPasswordSpec) {
 	*out = *in
-	in.ResourceSpec.DeepCopyInto(&out.ResourceSpec)
+	in.ClusterManagedResourceSpec.DeepCopyInto(&out.ClusterManagedResourceSpec)
 	in.ForProvider.DeepCopyInto(&out.ForProvider)
 	in.InitProvider.DeepCopyInto(&out.InitProvider)
 }
@@ -1323,7 +1368,7 @@ func (in *TokenPasswordSpec) DeepCopy() *TokenPasswordSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TokenPasswordStatus) DeepCopyInto(out *TokenPasswordStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 

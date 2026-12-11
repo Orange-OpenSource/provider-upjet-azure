@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KeyVaultSASTokenInitParameters struct {
@@ -22,13 +21,13 @@ type KeyVaultSASTokenInitParameters struct {
 
 	// Reference to a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameRef *v1.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
+	LinkedServiceNameRef *v2.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
 
 	// Selector for a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameSelector *v1.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
+	LinkedServiceNameSelector *v2.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
 
-	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	// Specifies the secret name in Azure Key Vault that stores the Service Principal key.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 }
 
@@ -37,7 +36,7 @@ type KeyVaultSASTokenObservation struct {
 	// Specifies the name of an existing Key Vault Data Factory Linked Service.
 	LinkedServiceName *string `json:"linkedServiceName,omitempty" tf:"linked_service_name,omitempty"`
 
-	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	// Specifies the secret name in Azure Key Vault that stores the Service Principal key.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 }
 
@@ -50,13 +49,13 @@ type KeyVaultSASTokenParameters struct {
 
 	// Reference to a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameRef *v1.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
+	LinkedServiceNameRef *v2.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
 
 	// Selector for a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameSelector *v1.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
+	LinkedServiceNameSelector *v2.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
 
-	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	// Specifies the secret name in Azure Key Vault that stores the Service Principal key.
 	// +kubebuilder:validation:Optional
 	SecretName *string `json:"secretName" tf:"secret_name,omitempty"`
 }
@@ -74,7 +73,7 @@ type LinkedServiceAzureBlobStorageInitParameters struct {
 	ConnectionStringInsecure *string `json:"connectionStringInsecure,omitempty" tf:"connection_string_insecure,omitempty"`
 
 	// The connection string. Conflicts with connection_string_insecure, sas_uri and service_endpoint.
-	ConnectionStringSecretRef *v1.LocalSecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
+	ConnectionStringSecretRef *v2.LocalSecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
 	// The description for the Data Factory Linked Service.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -82,18 +81,20 @@ type LinkedServiceAzureBlobStorageInitParameters struct {
 	// The integration runtime reference to associate with the Data Factory Linked Service.
 	IntegrationRuntimeName *string `json:"integrationRuntimeName,omitempty" tf:"integration_runtime_name,omitempty"`
 
-	// A key_vault_sas_token block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
 	KeyVaultSASToken *KeyVaultSASTokenInitParameters `json:"keyVaultSasToken,omitempty" tf:"key_vault_sas_token,omitempty"`
 
 	// A map of parameters to associate with the Data Factory Linked Service.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
+	// A sas_token_linked_key_vault_key block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
+	SASTokenLinkedKeyVaultKey *SASTokenLinkedKeyVaultKeyInitParameters `json:"sasTokenLinkedKeyVaultKey,omitempty" tf:"sas_token_linked_key_vault_key,omitempty"`
+
 	// The SAS URI. Conflicts with connection_string_insecure, connection_string and service_endpoint.
-	SASURISecretRef *v1.LocalSecretKeySelector `json:"sasuriSecretRef,omitempty" tf:"-"`
+	SASURISecretRef *v2.LocalSecretKeySelector `json:"sasuriSecretRef,omitempty" tf:"-"`
 
 	// The Service Endpoint. Conflicts with connection_string, connection_string_insecure and sas_uri.
-	ServiceEndpointSecretRef *v1.LocalSecretKeySelector `json:"serviceEndpointSecretRef,omitempty" tf:"-"`
+	ServiceEndpointSecretRef *v2.LocalSecretKeySelector `json:"serviceEndpointSecretRef,omitempty" tf:"-"`
 
 	// The service principal id in which to authenticate against the Azure Blob Storage account.
 	ServicePrincipalID *string `json:"servicePrincipalId,omitempty" tf:"service_principal_id,omitempty"`
@@ -138,12 +139,14 @@ type LinkedServiceAzureBlobStorageObservation struct {
 	// The integration runtime reference to associate with the Data Factory Linked Service.
 	IntegrationRuntimeName *string `json:"integrationRuntimeName,omitempty" tf:"integration_runtime_name,omitempty"`
 
-	// A key_vault_sas_token block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
 	KeyVaultSASToken *KeyVaultSASTokenObservation `json:"keyVaultSasToken,omitempty" tf:"key_vault_sas_token,omitempty"`
 
 	// A map of parameters to associate with the Data Factory Linked Service.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
+
+	// A sas_token_linked_key_vault_key block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
+	SASTokenLinkedKeyVaultKey *SASTokenLinkedKeyVaultKeyObservation `json:"sasTokenLinkedKeyVaultKey,omitempty" tf:"sas_token_linked_key_vault_key,omitempty"`
 
 	// The service principal id in which to authenticate against the Azure Blob Storage account.
 	ServicePrincipalID *string `json:"servicePrincipalId,omitempty" tf:"service_principal_id,omitempty"`
@@ -181,7 +184,7 @@ type LinkedServiceAzureBlobStorageParameters struct {
 
 	// The connection string. Conflicts with connection_string_insecure, sas_uri and service_endpoint.
 	// +kubebuilder:validation:Optional
-	ConnectionStringSecretRef *v1.LocalSecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
+	ConnectionStringSecretRef *v2.LocalSecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
 	// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/datafactory/v1beta1.Factory
@@ -191,11 +194,11 @@ type LinkedServiceAzureBlobStorageParameters struct {
 
 	// Reference to a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDRef *v1.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
+	DataFactoryIDRef *v2.NamespacedReference `json:"dataFactoryIdRef,omitempty" tf:"-"`
 
 	// Selector for a Factory in datafactory to populate dataFactoryId.
 	// +kubebuilder:validation:Optional
-	DataFactoryIDSelector *v1.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
+	DataFactoryIDSelector *v2.NamespacedSelector `json:"dataFactoryIdSelector,omitempty" tf:"-"`
 
 	// The description for the Data Factory Linked Service.
 	// +kubebuilder:validation:Optional
@@ -205,7 +208,6 @@ type LinkedServiceAzureBlobStorageParameters struct {
 	// +kubebuilder:validation:Optional
 	IntegrationRuntimeName *string `json:"integrationRuntimeName,omitempty" tf:"integration_runtime_name,omitempty"`
 
-	// A key_vault_sas_token block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
 	// +kubebuilder:validation:Optional
 	KeyVaultSASToken *KeyVaultSASTokenParameters `json:"keyVaultSasToken,omitempty" tf:"key_vault_sas_token,omitempty"`
 
@@ -214,13 +216,17 @@ type LinkedServiceAzureBlobStorageParameters struct {
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
+	// A sas_token_linked_key_vault_key block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A sas_uri is required.
+	// +kubebuilder:validation:Optional
+	SASTokenLinkedKeyVaultKey *SASTokenLinkedKeyVaultKeyParameters `json:"sasTokenLinkedKeyVaultKey,omitempty" tf:"sas_token_linked_key_vault_key,omitempty"`
+
 	// The SAS URI. Conflicts with connection_string_insecure, connection_string and service_endpoint.
 	// +kubebuilder:validation:Optional
-	SASURISecretRef *v1.LocalSecretKeySelector `json:"sasuriSecretRef,omitempty" tf:"-"`
+	SASURISecretRef *v2.LocalSecretKeySelector `json:"sasuriSecretRef,omitempty" tf:"-"`
 
 	// The Service Endpoint. Conflicts with connection_string, connection_string_insecure and sas_uri.
 	// +kubebuilder:validation:Optional
-	ServiceEndpointSecretRef *v1.LocalSecretKeySelector `json:"serviceEndpointSecretRef,omitempty" tf:"-"`
+	ServiceEndpointSecretRef *v2.LocalSecretKeySelector `json:"serviceEndpointSecretRef,omitempty" tf:"-"`
 
 	// The service principal id in which to authenticate against the Azure Blob Storage account.
 	// +kubebuilder:validation:Optional
@@ -247,6 +253,35 @@ type LinkedServiceAzureBlobStorageParameters struct {
 	UseManagedIdentity *bool `json:"useManagedIdentity,omitempty" tf:"use_managed_identity,omitempty"`
 }
 
+type SASTokenLinkedKeyVaultKeyInitParameters struct {
+
+	// Specifies the name of an existing Key Vault Data Factory Linked Service.
+	LinkedServiceName *string `json:"linkedServiceName,omitempty" tf:"linked_service_name,omitempty"`
+
+	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
+}
+
+type SASTokenLinkedKeyVaultKeyObservation struct {
+
+	// Specifies the name of an existing Key Vault Data Factory Linked Service.
+	LinkedServiceName *string `json:"linkedServiceName,omitempty" tf:"linked_service_name,omitempty"`
+
+	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
+}
+
+type SASTokenLinkedKeyVaultKeyParameters struct {
+
+	// Specifies the name of an existing Key Vault Data Factory Linked Service.
+	// +kubebuilder:validation:Optional
+	LinkedServiceName *string `json:"linkedServiceName" tf:"linked_service_name,omitempty"`
+
+	// Specifies the secret name in Azure Key Vault that stores the SAS token.
+	// +kubebuilder:validation:Optional
+	SecretName *string `json:"secretName" tf:"secret_name,omitempty"`
+}
+
 type ServicePrincipalLinkedKeyVaultKeyInitParameters struct {
 
 	// Specifies the name of an existing Key Vault Data Factory Linked Service.
@@ -255,11 +290,11 @@ type ServicePrincipalLinkedKeyVaultKeyInitParameters struct {
 
 	// Reference to a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameRef *v1.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
+	LinkedServiceNameRef *v2.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
 
 	// Selector for a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameSelector *v1.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
+	LinkedServiceNameSelector *v2.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
 
 	// Specifies the secret name in Azure Key Vault that stores the Service Principal key.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
@@ -283,11 +318,11 @@ type ServicePrincipalLinkedKeyVaultKeyParameters struct {
 
 	// Reference to a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameRef *v1.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
+	LinkedServiceNameRef *v2.NamespacedReference `json:"linkedServiceNameRef,omitempty" tf:"-"`
 
 	// Selector for a LinkedServiceKeyVault in datafactory to populate linkedServiceName.
 	// +kubebuilder:validation:Optional
-	LinkedServiceNameSelector *v1.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
+	LinkedServiceNameSelector *v2.NamespacedSelector `json:"linkedServiceNameSelector,omitempty" tf:"-"`
 
 	// Specifies the secret name in Azure Key Vault that stores the Service Principal key.
 	// +kubebuilder:validation:Optional
@@ -313,8 +348,8 @@ type LinkedServiceAzureBlobStorageSpec struct {
 
 // LinkedServiceAzureBlobStorageStatus defines the observed state of LinkedServiceAzureBlobStorage.
 type LinkedServiceAzureBlobStorageStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LinkedServiceAzureBlobStorageObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LinkedServiceAzureBlobStorageObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AzureMonitorWorkspaceIntegrationsInitParameters struct {
@@ -22,11 +22,11 @@ type AzureMonitorWorkspaceIntegrationsInitParameters struct {
 
 	// Reference to a MonitorWorkspace in insights to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.Reference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.Reference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MonitorWorkspace in insights to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
 }
 
 type AzureMonitorWorkspaceIntegrationsObservation struct {
@@ -45,11 +45,11 @@ type AzureMonitorWorkspaceIntegrationsParameters struct {
 
 	// Reference to a MonitorWorkspace in insights to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.Reference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.Reference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MonitorWorkspace in insights to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
 }
 
 type GrafanaInitParameters struct {
@@ -66,7 +66,7 @@ type GrafanaInitParameters struct {
 	// Whether to enable the Grafana instance to use deterministic outbound IPs. Defaults to false.
 	DeterministicOutboundIPEnabled *bool `json:"deterministicOutboundIpEnabled,omitempty" tf:"deterministic_outbound_ip_enabled,omitempty"`
 
-	// Which major version of Grafana to deploy. Possible values are 10, 11.
+	// Which major version of Grafana to deploy. Possible values are 11, 12.
 	GrafanaMajorVersion *string `json:"grafanaMajorVersion,omitempty" tf:"grafana_major_version,omitempty"`
 
 	// An identity block as defined below. Changing this forces a new Dashboard Grafana to be created.
@@ -81,8 +81,11 @@ type GrafanaInitParameters struct {
 	// A smtp block as defined below.
 	SMTP *SMTPInitParameters `json:"smtp,omitempty" tf:"smtp,omitempty"`
 
-	// The name of the SKU used for the Grafana instance. Possible values are Standard and Essential. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
+	// The name of the SKU used for the Grafana instance. The only possible value is Standard. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
+
+	// The size of the SKU used for the Grafana instance. Possible values are X1 and X2. Defaults to X1. Changing this forces a new Dashboard Grafana to be created.
+	SkuSize *string `json:"skuSize,omitempty" tf:"sku_size,omitempty"`
 
 	// A mapping of tags which should be assigned to the Dashboard Grafana.
 	// +mapType=granular
@@ -109,7 +112,7 @@ type GrafanaObservation struct {
 	// The endpoint of the Grafana instance.
 	Endpoint *string `json:"endpoint,omitempty" tf:"endpoint,omitempty"`
 
-	// Which major version of Grafana to deploy. Possible values are 10, 11.
+	// Which major version of Grafana to deploy. Possible values are 11, 12.
 	GrafanaMajorVersion *string `json:"grafanaMajorVersion,omitempty" tf:"grafana_major_version,omitempty"`
 
 	// The full Grafana software semantic version deployed.
@@ -136,8 +139,11 @@ type GrafanaObservation struct {
 	// A smtp block as defined below.
 	SMTP *SMTPObservation `json:"smtp,omitempty" tf:"smtp,omitempty"`
 
-	// The name of the SKU used for the Grafana instance. Possible values are Standard and Essential. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
+	// The name of the SKU used for the Grafana instance. The only possible value is Standard. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
+
+	// The size of the SKU used for the Grafana instance. Possible values are X1 and X2. Defaults to X1. Changing this forces a new Dashboard Grafana to be created.
+	SkuSize *string `json:"skuSize,omitempty" tf:"sku_size,omitempty"`
 
 	// A mapping of tags which should be assigned to the Dashboard Grafana.
 	// +mapType=granular
@@ -165,7 +171,7 @@ type GrafanaParameters struct {
 	// +kubebuilder:validation:Optional
 	DeterministicOutboundIPEnabled *bool `json:"deterministicOutboundIpEnabled,omitempty" tf:"deterministic_outbound_ip_enabled,omitempty"`
 
-	// Which major version of Grafana to deploy. Possible values are 10, 11.
+	// Which major version of Grafana to deploy. Possible values are 11, 12.
 	// +kubebuilder:validation:Optional
 	GrafanaMajorVersion *string `json:"grafanaMajorVersion,omitempty" tf:"grafana_major_version,omitempty"`
 
@@ -188,19 +194,23 @@ type GrafanaParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A smtp block as defined below.
 	// +kubebuilder:validation:Optional
 	SMTP *SMTPParameters `json:"smtp,omitempty" tf:"smtp,omitempty"`
 
-	// The name of the SKU used for the Grafana instance. Possible values are Standard and Essential. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
+	// The name of the SKU used for the Grafana instance. The only possible value is Standard. Defaults to Standard. Changing this forces a new Dashboard Grafana to be created.
 	// +kubebuilder:validation:Optional
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
+
+	// The size of the SKU used for the Grafana instance. Possible values are X1 and X2. Defaults to X1. Changing this forces a new Dashboard Grafana to be created.
+	// +kubebuilder:validation:Optional
+	SkuSize *string `json:"skuSize,omitempty" tf:"sku_size,omitempty"`
 
 	// A mapping of tags which should be assigned to the Dashboard Grafana.
 	// +kubebuilder:validation:Optional
@@ -222,11 +232,11 @@ type IdentityInitParameters struct {
 
 	// References to UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsRefs []v1.Reference `json:"identityIdsRefs,omitempty" tf:"-"`
+	IdentityIdsRefs []v2.Reference `json:"identityIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsSelector *v1.Selector `json:"identityIdsSelector,omitempty" tf:"-"`
+	IdentityIdsSelector *v2.Selector `json:"identityIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the type of Managed Service Identity. Possible values are SystemAssigned, UserAssigned. Changing this forces a new resource to be created.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -259,11 +269,11 @@ type IdentityParameters struct {
 
 	// References to UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsRefs []v1.Reference `json:"identityIdsRefs,omitempty" tf:"-"`
+	IdentityIdsRefs []v2.Reference `json:"identityIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of UserAssignedIdentity in managedidentity to populate identityIds.
 	// +kubebuilder:validation:Optional
-	IdentityIdsSelector *v1.Selector `json:"identityIdsSelector,omitempty" tf:"-"`
+	IdentityIdsSelector *v2.Selector `json:"identityIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the type of Managed Service Identity. Possible values are SystemAssigned, UserAssigned. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
@@ -285,7 +295,7 @@ type SMTPInitParameters struct {
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
 	// Password of SMTP authentication.
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// Whether to use TLS when connecting to SMTP server. Possible values are OpportunisticStartTLS, NoStartTLS, MandatoryStartTLS.
 	StartTLSPolicy *string `json:"startTlsPolicy,omitempty" tf:"start_tls_policy,omitempty"`
@@ -341,7 +351,7 @@ type SMTPParameters struct {
 
 	// Password of SMTP authentication.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// Whether to use TLS when connecting to SMTP server. Possible values are OpportunisticStartTLS, NoStartTLS, MandatoryStartTLS.
 	// +kubebuilder:validation:Optional
@@ -358,8 +368,8 @@ type SMTPParameters struct {
 
 // GrafanaSpec defines the desired state of Grafana
 type GrafanaSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     GrafanaParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   GrafanaParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -375,8 +385,8 @@ type GrafanaSpec struct {
 
 // GrafanaStatus defines the observed state of Grafana.
 type GrafanaStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        GrafanaObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               GrafanaObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,11 +10,13 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MSSQLManagedInstanceFailoverGroupInitParameters struct {
+
+	// The Azure Region where the Managed Instance Failover Group should exist. Changing this forces a new resource to be created.
+	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
 	// The ID of the Azure SQL Managed Instance which will be replicated using a Managed Instance Failover Group. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/sql/v1beta1.MSSQLManagedInstance
@@ -23,11 +25,11 @@ type MSSQLManagedInstanceFailoverGroupInitParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate managedInstanceId.
 	// +kubebuilder:validation:Optional
-	ManagedInstanceIDRef *v1.NamespacedReference `json:"managedInstanceIdRef,omitempty" tf:"-"`
+	ManagedInstanceIDRef *v2.NamespacedReference `json:"managedInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate managedInstanceId.
 	// +kubebuilder:validation:Optional
-	ManagedInstanceIDSelector *v1.NamespacedSelector `json:"managedInstanceIdSelector,omitempty" tf:"-"`
+	ManagedInstanceIDSelector *v2.NamespacedSelector `json:"managedInstanceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Azure SQL Managed Instance which will be replicated to. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/sql/v1beta1.MSSQLManagedInstance
@@ -36,11 +38,11 @@ type MSSQLManagedInstanceFailoverGroupInitParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate partnerManagedInstanceId.
 	// +kubebuilder:validation:Optional
-	PartnerManagedInstanceIDRef *v1.NamespacedReference `json:"partnerManagedInstanceIdRef,omitempty" tf:"-"`
+	PartnerManagedInstanceIDRef *v2.NamespacedReference `json:"partnerManagedInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate partnerManagedInstanceId.
 	// +kubebuilder:validation:Optional
-	PartnerManagedInstanceIDSelector *v1.NamespacedSelector `json:"partnerManagedInstanceIdSelector,omitempty" tf:"-"`
+	PartnerManagedInstanceIDSelector *v2.NamespacedSelector `json:"partnerManagedInstanceIdSelector,omitempty" tf:"-"`
 
 	// A read_write_endpoint_failover_policy block as defined below.
 	ReadWriteEndpointFailoverPolicy *MSSQLManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicyInitParameters `json:"readWriteEndpointFailoverPolicy,omitempty" tf:"read_write_endpoint_failover_policy,omitempty"`
@@ -85,8 +87,8 @@ type MSSQLManagedInstanceFailoverGroupObservation struct {
 type MSSQLManagedInstanceFailoverGroupParameters struct {
 
 	// The Azure Region where the Managed Instance Failover Group should exist. Changing this forces a new resource to be created.
-	// +kubebuilder:validation:Required
-	Location *string `json:"location" tf:"location,omitempty"`
+	// +kubebuilder:validation:Optional
+	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
 	// The ID of the Azure SQL Managed Instance which will be replicated using a Managed Instance Failover Group. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/sql/v1beta1.MSSQLManagedInstance
@@ -96,11 +98,11 @@ type MSSQLManagedInstanceFailoverGroupParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate managedInstanceId.
 	// +kubebuilder:validation:Optional
-	ManagedInstanceIDRef *v1.NamespacedReference `json:"managedInstanceIdRef,omitempty" tf:"-"`
+	ManagedInstanceIDRef *v2.NamespacedReference `json:"managedInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate managedInstanceId.
 	// +kubebuilder:validation:Optional
-	ManagedInstanceIDSelector *v1.NamespacedSelector `json:"managedInstanceIdSelector,omitempty" tf:"-"`
+	ManagedInstanceIDSelector *v2.NamespacedSelector `json:"managedInstanceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Azure SQL Managed Instance which will be replicated to. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/sql/v1beta1.MSSQLManagedInstance
@@ -110,11 +112,11 @@ type MSSQLManagedInstanceFailoverGroupParameters struct {
 
 	// Reference to a MSSQLManagedInstance in sql to populate partnerManagedInstanceId.
 	// +kubebuilder:validation:Optional
-	PartnerManagedInstanceIDRef *v1.NamespacedReference `json:"partnerManagedInstanceIdRef,omitempty" tf:"-"`
+	PartnerManagedInstanceIDRef *v2.NamespacedReference `json:"partnerManagedInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a MSSQLManagedInstance in sql to populate partnerManagedInstanceId.
 	// +kubebuilder:validation:Optional
-	PartnerManagedInstanceIDSelector *v1.NamespacedSelector `json:"partnerManagedInstanceIdSelector,omitempty" tf:"-"`
+	PartnerManagedInstanceIDSelector *v2.NamespacedSelector `json:"partnerManagedInstanceIdSelector,omitempty" tf:"-"`
 
 	// A read_write_endpoint_failover_policy block as defined below.
 	// +kubebuilder:validation:Optional
@@ -192,8 +194,8 @@ type MSSQLManagedInstanceFailoverGroupSpec struct {
 
 // MSSQLManagedInstanceFailoverGroupStatus defines the observed state of MSSQLManagedInstanceFailoverGroup.
 type MSSQLManagedInstanceFailoverGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MSSQLManagedInstanceFailoverGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MSSQLManagedInstanceFailoverGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
@@ -209,6 +211,7 @@ type MSSQLManagedInstanceFailoverGroupStatus struct {
 type MSSQLManagedInstanceFailoverGroup struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
+	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.location) || (has(self.initProvider) && has(self.initProvider.location))",message="spec.forProvider.location is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.readWriteEndpointFailoverPolicy) || (has(self.initProvider) && has(self.initProvider.readWriteEndpointFailoverPolicy))",message="spec.forProvider.readWriteEndpointFailoverPolicy is a required parameter"
 	Spec   MSSQLManagedInstanceFailoverGroupSpec   `json:"spec"`
 	Status MSSQLManagedInstanceFailoverGroupStatus `json:"status,omitempty"`

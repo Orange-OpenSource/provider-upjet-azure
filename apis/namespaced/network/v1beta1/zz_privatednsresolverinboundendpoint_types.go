@@ -10,55 +10,54 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IPConfigurationsInitParameters struct {
 
-	// Private IP address of the IP configuration.
+	// Private IP address of the IP configuration. Changing this forces a new resource to be created.
 	PrivateIPAddress *string `json:"privateIpAddress,omitempty" tf:"private_ip_address,omitempty"`
 
-	// Private IP address allocation method. Allowed value is Dynamic and Static. Defaults to Dynamic.
+	// Private IP address allocation method. Possible values are Dynamic and Static. Defaults to Dynamic. Changing this forces a new resource to be created.
 	PrivateIPAllocationMethod *string `json:"privateIpAllocationMethod,omitempty" tf:"private_ip_allocation_method,omitempty"`
 
-	// The subnet ID of the IP configuration.
+	// The subnet ID of the IP configuration. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/network/v1beta1.Subnet
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.NamespacedReference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.NamespacedReference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type IPConfigurationsObservation struct {
 
-	// Private IP address of the IP configuration.
+	// Private IP address of the IP configuration. Changing this forces a new resource to be created.
 	PrivateIPAddress *string `json:"privateIpAddress,omitempty" tf:"private_ip_address,omitempty"`
 
-	// Private IP address allocation method. Allowed value is Dynamic and Static. Defaults to Dynamic.
+	// Private IP address allocation method. Possible values are Dynamic and Static. Defaults to Dynamic. Changing this forces a new resource to be created.
 	PrivateIPAllocationMethod *string `json:"privateIpAllocationMethod,omitempty" tf:"private_ip_allocation_method,omitempty"`
 
-	// The subnet ID of the IP configuration.
+	// The subnet ID of the IP configuration. Changing this forces a new resource to be created.
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 }
 
 type IPConfigurationsParameters struct {
 
-	// Private IP address of the IP configuration.
+	// Private IP address of the IP configuration. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	PrivateIPAddress *string `json:"privateIpAddress,omitempty" tf:"private_ip_address,omitempty"`
 
-	// Private IP address allocation method. Allowed value is Dynamic and Static. Defaults to Dynamic.
+	// Private IP address allocation method. Possible values are Dynamic and Static. Defaults to Dynamic. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	PrivateIPAllocationMethod *string `json:"privateIpAllocationMethod,omitempty" tf:"private_ip_allocation_method,omitempty"`
 
-	// The subnet ID of the IP configuration.
+	// The subnet ID of the IP configuration. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/network/v1beta1.Subnet
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -66,19 +65,19 @@ type IPConfigurationsParameters struct {
 
 	// Reference to a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.NamespacedReference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.NamespacedReference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type PrivateDNSResolverInboundEndpointInitParameters struct {
 
-	// One ip_configurations block as defined below. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// One ip_configurations block as defined below. Changing this forces a new resource to be created.
 	IPConfigurations *IPConfigurationsInitParameters `json:"ipConfigurations,omitempty" tf:"ip_configurations,omitempty"`
 
-	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
 	// A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
@@ -91,13 +90,13 @@ type PrivateDNSResolverInboundEndpointObservation struct {
 	// The ID of the Private DNS Resolver Inbound Endpoint.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// One ip_configurations block as defined below. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// One ip_configurations block as defined below. Changing this forces a new resource to be created.
 	IPConfigurations *IPConfigurationsObservation `json:"ipConfigurations,omitempty" tf:"ip_configurations,omitempty"`
 
-	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
-	// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
 	PrivateDNSResolverID *string `json:"privateDnsResolverId,omitempty" tf:"private_dns_resolver_id,omitempty"`
 
 	// A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
@@ -107,15 +106,15 @@ type PrivateDNSResolverInboundEndpointObservation struct {
 
 type PrivateDNSResolverInboundEndpointParameters struct {
 
-	// One ip_configurations block as defined below. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// One ip_configurations block as defined below. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	IPConfigurations *IPConfigurationsParameters `json:"ipConfigurations,omitempty" tf:"ip_configurations,omitempty"`
 
-	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// Specifies the Azure Region where the Private DNS Resolver Inbound Endpoint should exist. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
-	// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new Private DNS Resolver Inbound Endpoint to be created.
+	// Specifies the ID of the Private DNS Resolver Inbound Endpoint. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/namespaced/network/v1beta1.PrivateDNSResolver
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -123,11 +122,11 @@ type PrivateDNSResolverInboundEndpointParameters struct {
 
 	// Reference to a PrivateDNSResolver in network to populate privateDnsResolverId.
 	// +kubebuilder:validation:Optional
-	PrivateDNSResolverIDRef *v1.NamespacedReference `json:"privateDnsResolverIdRef,omitempty" tf:"-"`
+	PrivateDNSResolverIDRef *v2.NamespacedReference `json:"privateDnsResolverIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateDNSResolver in network to populate privateDnsResolverId.
 	// +kubebuilder:validation:Optional
-	PrivateDNSResolverIDSelector *v1.NamespacedSelector `json:"privateDnsResolverIdSelector,omitempty" tf:"-"`
+	PrivateDNSResolverIDSelector *v2.NamespacedSelector `json:"privateDnsResolverIdSelector,omitempty" tf:"-"`
 
 	// A mapping of tags which should be assigned to the Private DNS Resolver Inbound Endpoint.
 	// +kubebuilder:validation:Optional
@@ -154,8 +153,8 @@ type PrivateDNSResolverInboundEndpointSpec struct {
 
 // PrivateDNSResolverInboundEndpointStatus defines the observed state of PrivateDNSResolverInboundEndpoint.
 type PrivateDNSResolverInboundEndpointStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivateDNSResolverInboundEndpointObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivateDNSResolverInboundEndpointObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

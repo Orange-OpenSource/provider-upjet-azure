@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AuthenticationInitParameters struct {
@@ -102,11 +101,11 @@ type ContainerAppInitParameters struct {
 
 	// Reference to a Environment in containerapp to populate containerAppEnvironmentId.
 	// +kubebuilder:validation:Optional
-	ContainerAppEnvironmentIDRef *v1.NamespacedReference `json:"containerAppEnvironmentIdRef,omitempty" tf:"-"`
+	ContainerAppEnvironmentIDRef *v2.NamespacedReference `json:"containerAppEnvironmentIdRef,omitempty" tf:"-"`
 
 	// Selector for a Environment in containerapp to populate containerAppEnvironmentId.
 	// +kubebuilder:validation:Optional
-	ContainerAppEnvironmentIDSelector *v1.NamespacedSelector `json:"containerAppEnvironmentIdSelector,omitempty" tf:"-"`
+	ContainerAppEnvironmentIDSelector *v2.NamespacedSelector `json:"containerAppEnvironmentIdSelector,omitempty" tf:"-"`
 
 	// A dapr block as detailed below.
 	Dapr *DaprInitParameters `json:"dapr,omitempty" tf:"dapr,omitempty"`
@@ -209,11 +208,11 @@ type ContainerAppParameters struct {
 
 	// Reference to a Environment in containerapp to populate containerAppEnvironmentId.
 	// +kubebuilder:validation:Optional
-	ContainerAppEnvironmentIDRef *v1.NamespacedReference `json:"containerAppEnvironmentIdRef,omitempty" tf:"-"`
+	ContainerAppEnvironmentIDRef *v2.NamespacedReference `json:"containerAppEnvironmentIdRef,omitempty" tf:"-"`
 
 	// Selector for a Environment in containerapp to populate containerAppEnvironmentId.
 	// +kubebuilder:validation:Optional
-	ContainerAppEnvironmentIDSelector *v1.NamespacedSelector `json:"containerAppEnvironmentIdSelector,omitempty" tf:"-"`
+	ContainerAppEnvironmentIDSelector *v2.NamespacedSelector `json:"containerAppEnvironmentIdSelector,omitempty" tf:"-"`
 
 	// A dapr block as detailed below.
 	// +kubebuilder:validation:Optional
@@ -242,11 +241,11 @@ type ContainerAppParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The revisions operational mode for the Container App. Possible values include Single and Multiple. In Single mode, a single revision is in operation at any given time. In Multiple mode, more than one revision can be active at a time and can be configured with load distribution via the traffic_weight block in the ingress configuration.
 	// +kubebuilder:validation:Optional
@@ -535,6 +534,10 @@ type CustomScaleRuleInitParameters struct {
 	// The Custom rule type. Possible values include: activemq, artemis-queue, kafka, pulsar, aws-cloudwatch, aws-dynamodb, aws-dynamodb-streams, aws-kinesis-stream, aws-sqs-queue, azure-app-insights, azure-blob, azure-data-explorer, azure-eventhub, azure-log-analytics, azure-monitor, azure-pipelines, azure-servicebus, azure-queue, cassandra, cpu, cron, datadog, elasticsearch, external, external-push, gcp-stackdriver, gcp-storage, gcp-pubsub, graphite, http, huawei-cloudeye, ibmmq, influxdb, kubernetes-workload, liiklus, memory, metrics-api, mongodb, mssql, mysql, nats-jetstream, stan, tcp, new-relic, openstack-metric, openstack-swift, postgresql, predictkube, prometheus, rabbitmq, redis, redis-cluster, redis-sentinel, redis-streams, redis-cluster-streams, redis-sentinel-streams, selenium-grid,solace-event-queue, and github-runner.
 	CustomRuleType *string `json:"customRuleType,omitempty" tf:"custom_rule_type,omitempty"`
 
+	// The ID of the Container App.
+	// ID of the System or User Managed Identity used to execute scale rule.
+	IdentityID *string `json:"identityId,omitempty" tf:"identity_id,omitempty"`
+
 	// - A map of string key-value pairs to configure the Custom Scale Rule.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
@@ -550,6 +553,10 @@ type CustomScaleRuleObservation struct {
 
 	// The Custom rule type. Possible values include: activemq, artemis-queue, kafka, pulsar, aws-cloudwatch, aws-dynamodb, aws-dynamodb-streams, aws-kinesis-stream, aws-sqs-queue, azure-app-insights, azure-blob, azure-data-explorer, azure-eventhub, azure-log-analytics, azure-monitor, azure-pipelines, azure-servicebus, azure-queue, cassandra, cpu, cron, datadog, elasticsearch, external, external-push, gcp-stackdriver, gcp-storage, gcp-pubsub, graphite, http, huawei-cloudeye, ibmmq, influxdb, kubernetes-workload, liiklus, memory, metrics-api, mongodb, mssql, mysql, nats-jetstream, stan, tcp, new-relic, openstack-metric, openstack-swift, postgresql, predictkube, prometheus, rabbitmq, redis, redis-cluster, redis-sentinel, redis-streams, redis-cluster-streams, redis-sentinel-streams, selenium-grid,solace-event-queue, and github-runner.
 	CustomRuleType *string `json:"customRuleType,omitempty" tf:"custom_rule_type,omitempty"`
+
+	// The ID of the Container App.
+	// ID of the System or User Managed Identity used to execute scale rule.
+	IdentityID *string `json:"identityId,omitempty" tf:"identity_id,omitempty"`
 
 	// - A map of string key-value pairs to configure the Custom Scale Rule.
 	// +mapType=granular
@@ -568,6 +575,11 @@ type CustomScaleRuleParameters struct {
 	// The Custom rule type. Possible values include: activemq, artemis-queue, kafka, pulsar, aws-cloudwatch, aws-dynamodb, aws-dynamodb-streams, aws-kinesis-stream, aws-sqs-queue, azure-app-insights, azure-blob, azure-data-explorer, azure-eventhub, azure-log-analytics, azure-monitor, azure-pipelines, azure-servicebus, azure-queue, cassandra, cpu, cron, datadog, elasticsearch, external, external-push, gcp-stackdriver, gcp-storage, gcp-pubsub, graphite, http, huawei-cloudeye, ibmmq, influxdb, kubernetes-workload, liiklus, memory, metrics-api, mongodb, mssql, mysql, nats-jetstream, stan, tcp, new-relic, openstack-metric, openstack-swift, postgresql, predictkube, prometheus, rabbitmq, redis, redis-cluster, redis-sentinel, redis-streams, redis-cluster-streams, redis-sentinel-streams, selenium-grid,solace-event-queue, and github-runner.
 	// +kubebuilder:validation:Optional
 	CustomRuleType *string `json:"customRuleType" tf:"custom_rule_type,omitempty"`
+
+	// The ID of the Container App.
+	// ID of the System or User Managed Identity used to execute scale rule.
+	// +kubebuilder:validation:Optional
+	IdentityID *string `json:"identityId,omitempty" tf:"identity_id,omitempty"`
 
 	// - A map of string key-value pairs to configure the Custom Scale Rule.
 	// +kubebuilder:validation:Optional
@@ -1210,7 +1222,7 @@ type InitContainerVolumeMountsParameters struct {
 
 type LivenessProbeInitParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
 	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
@@ -1248,7 +1260,7 @@ type LivenessProbeInitParameters struct {
 
 type LivenessProbeObservation struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
 	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
@@ -1290,7 +1302,7 @@ type LivenessProbeObservation struct {
 
 type LivenessProbeParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
 	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
 	// +kubebuilder:validation:Optional
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
@@ -1372,8 +1384,8 @@ type ReadinessProbeHeaderParameters struct {
 
 type ReadinessProbeInitParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `48`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
 	// A header block as detailed below.
@@ -1414,8 +1426,8 @@ type ReadinessProbeInitParameters struct {
 
 type ReadinessProbeObservation struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `48`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
 	// A header block as detailed below.
@@ -1456,8 +1468,8 @@ type ReadinessProbeObservation struct {
 
 type ReadinessProbeParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `48`. Defaults to `3`.
 	// +kubebuilder:validation:Optional
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
@@ -1579,11 +1591,11 @@ type SecretInitParameters struct {
 
 	// The secret name.
 	// The secret name.
-	NameSecretRef v1.LocalSecretKeySelector `json:"nameSecretRef" tf:"-"`
+	NameSecretRef v2.LocalSecretKeySelector `json:"nameSecretRef" tf:"-"`
 
 	// The value for this secret.
 	// The value for this secret.
-	ValueSecretRef *v1.LocalSecretKeySelector `json:"valueSecretRef,omitempty" tf:"-"`
+	ValueSecretRef *v2.LocalSecretKeySelector `json:"valueSecretRef,omitempty" tf:"-"`
 }
 
 type SecretObservation struct {
@@ -1612,12 +1624,12 @@ type SecretParameters struct {
 	// The secret name.
 	// The secret name.
 	// +kubebuilder:validation:Optional
-	NameSecretRef v1.LocalSecretKeySelector `json:"nameSecretRef" tf:"-"`
+	NameSecretRef v2.LocalSecretKeySelector `json:"nameSecretRef" tf:"-"`
 
 	// The value for this secret.
 	// The value for this secret.
 	// +kubebuilder:validation:Optional
-	ValueSecretRef *v1.LocalSecretKeySelector `json:"valueSecretRef,omitempty" tf:"-"`
+	ValueSecretRef *v2.LocalSecretKeySelector `json:"valueSecretRef,omitempty" tf:"-"`
 }
 
 type StartupProbeHeaderInitParameters struct {
@@ -1657,8 +1669,8 @@ type StartupProbeHeaderParameters struct {
 
 type StartupProbeInitParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `240`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
 	// A header block as detailed below.
@@ -1695,8 +1707,8 @@ type StartupProbeInitParameters struct {
 
 type StartupProbeObservation struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `240`. Defaults to `3`.
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
 	// A header block as detailed below.
@@ -1737,8 +1749,8 @@ type StartupProbeObservation struct {
 
 type StartupProbeParameters struct {
 
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 30. Defaults to 3.
-	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `30`. Defaults to `3`.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between 1 and 240. Defaults to 3.
+	// The number of consecutive failures required to consider this probe as failed. Possible values are between `1` and `240`. Defaults to `3`.
 	// +kubebuilder:validation:Optional
 	FailureCountThreshold *float64 `json:"failureCountThreshold,omitempty" tf:"failure_count_threshold,omitempty"`
 
@@ -2196,8 +2208,8 @@ type ContainerAppSpec struct {
 
 // ContainerAppStatus defines the observed state of ContainerApp.
 type ContainerAppStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ContainerAppObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ContainerAppObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

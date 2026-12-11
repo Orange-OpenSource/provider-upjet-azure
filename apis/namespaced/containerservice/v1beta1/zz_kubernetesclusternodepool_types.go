@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KubernetesClusterNodePoolInitParameters struct {
@@ -89,7 +88,7 @@ type KubernetesClusterNodePoolInitParameters struct {
 	// The type of disk which should be used for the Operating System. Possible values are Ephemeral and Managed. Defaults to Managed. Changing this property requires specifying temporary_name_for_rotation.
 	OsDiskType *string `json:"osDiskType,omitempty" tf:"os_disk_type,omitempty"`
 
-	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Windows2019 and Windows2022. If not specified, the default is Ubuntu if OSType=Linux or Windows2019 if OSType=Windows. And the default Windows OSSKU will be changed to Windows2022 after Windows2019 is deprecated. Changing this from AzureLinux or Ubuntu to AzureLinux or Ubuntu will not replace the resource, otherwise it forces a new resource to be created.
+	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Ubuntu2404, Windows2019 and Windows2022. If not specified, the default is Ubuntu when os_type=Linux or Windows2019 if os_type=Windows (Windows2022 Kubernetes ≥1.33). Changing between AzureLinux and Ubuntu does not replace the resource; any other change forces a new resource to be created.
 	OsSku *string `json:"osSku,omitempty" tf:"os_sku,omitempty"`
 
 	// The Operating System which should be used for this Node Pool. Changing this forces a new resource to be created. Possible values are Linux and Windows. Defaults to Linux.
@@ -102,11 +101,11 @@ type KubernetesClusterNodePoolInitParameters struct {
 
 	// Reference to a Subnet in network to populate podSubnetId.
 	// +kubebuilder:validation:Optional
-	PodSubnetIDRef *v1.NamespacedReference `json:"podSubnetIdRef,omitempty" tf:"-"`
+	PodSubnetIDRef *v2.NamespacedReference `json:"podSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate podSubnetId.
 	// +kubebuilder:validation:Optional
-	PodSubnetIDSelector *v1.NamespacedSelector `json:"podSubnetIdSelector,omitempty" tf:"-"`
+	PodSubnetIDSelector *v2.NamespacedSelector `json:"podSubnetIdSelector,omitempty" tf:"-"`
 
 	// The Priority for Virtual Machines within the Virtual Machine Scale Set that powers this Node Pool. Possible values are Regular and Spot. Defaults to Regular. Changing this forces a new resource to be created.
 	Priority *string `json:"priority,omitempty" tf:"priority,omitempty"`
@@ -146,16 +145,16 @@ type KubernetesClusterNodePoolInitParameters struct {
 
 	// Reference to a Subnet in network to populate vnetSubnetId.
 	// +kubebuilder:validation:Optional
-	VnetSubnetIDRef *v1.NamespacedReference `json:"vnetSubnetIdRef,omitempty" tf:"-"`
+	VnetSubnetIDRef *v2.NamespacedReference `json:"vnetSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate vnetSubnetId.
 	// +kubebuilder:validation:Optional
-	VnetSubnetIDSelector *v1.NamespacedSelector `json:"vnetSubnetIdSelector,omitempty" tf:"-"`
+	VnetSubnetIDSelector *v2.NamespacedSelector `json:"vnetSubnetIdSelector,omitempty" tf:"-"`
 
 	// A windows_profile block as documented below. Changing this forces a new resource to be created.
 	WindowsProfile *KubernetesClusterNodePoolWindowsProfileInitParameters `json:"windowsProfile,omitempty" tf:"windows_profile,omitempty"`
 
-	// Used to specify the workload runtime. Allowed values are OCIContainer and WasmWasi.
+	// Used to specify the workload runtime. Allowed values are KataVmIsolation, OCIContainer and WasmWasi.
 	WorkloadRuntime *string `json:"workloadRuntime,omitempty" tf:"workload_runtime,omitempty"`
 
 	// Specifies a list of Availability Zones in which this Kubernetes Cluster Node Pool should be located. Changing this property requires specifying temporary_name_for_rotation.
@@ -178,7 +177,9 @@ type KubernetesClusterNodePoolKubeletConfigInitParameters struct {
 	// Specifies the CPU Manager policy to use. Possible values are none and static,
 	CPUManagerPolicy *string `json:"cpuManagerPolicy,omitempty" tf:"cpu_manager_policy,omitempty"`
 
-	// Specifies the maximum number of container log files that can be present for a container. must be at least 2.
+	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
+	ContainerLogMaxFiles *float64 `json:"containerLogMaxFiles,omitempty" tf:"container_log_max_files,omitempty"`
+
 	ContainerLogMaxLine *float64 `json:"containerLogMaxLine,omitempty" tf:"container_log_max_line,omitempty"`
 
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
@@ -212,7 +213,9 @@ type KubernetesClusterNodePoolKubeletConfigObservation struct {
 	// Specifies the CPU Manager policy to use. Possible values are none and static,
 	CPUManagerPolicy *string `json:"cpuManagerPolicy,omitempty" tf:"cpu_manager_policy,omitempty"`
 
-	// Specifies the maximum number of container log files that can be present for a container. must be at least 2.
+	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
+	ContainerLogMaxFiles *float64 `json:"containerLogMaxFiles,omitempty" tf:"container_log_max_files,omitempty"`
+
 	ContainerLogMaxLine *float64 `json:"containerLogMaxLine,omitempty" tf:"container_log_max_line,omitempty"`
 
 	// Specifies the maximum size (e.g. 10MB) of container log file before it is rotated.
@@ -250,7 +253,10 @@ type KubernetesClusterNodePoolKubeletConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	CPUManagerPolicy *string `json:"cpuManagerPolicy,omitempty" tf:"cpu_manager_policy,omitempty"`
 
-	// Specifies the maximum number of container log files that can be present for a container. must be at least 2.
+	// Specifies the maximum number of container log files that can be present for a container. Must be at least 2.
+	// +kubebuilder:validation:Optional
+	ContainerLogMaxFiles *float64 `json:"containerLogMaxFiles,omitempty" tf:"container_log_max_files,omitempty"`
+
 	// +kubebuilder:validation:Optional
 	ContainerLogMaxLine *float64 `json:"containerLogMaxLine,omitempty" tf:"container_log_max_line,omitempty"`
 
@@ -429,6 +435,9 @@ type KubernetesClusterNodePoolObservation struct {
 	// The initial number of nodes which should exist within this Node Pool. Valid values are between 0 and 1000 (inclusive) for user pools and between 1 and 1000 (inclusive) for system pools and must be a value in the range min_count - max_count.
 	NodeCount *float64 `json:"nodeCount,omitempty" tf:"node_count,omitempty"`
 
+	// The current node image version running on this Node Pool.
+	NodeImageVersion *string `json:"nodeImageVersion,omitempty" tf:"node_image_version,omitempty"`
+
 	// A map of Kubernetes labels which should be applied to nodes in this Node Pool.
 	// +mapType=granular
 	NodeLabels map[string]*string `json:"nodeLabels,omitempty" tf:"node_labels,omitempty"`
@@ -454,7 +463,7 @@ type KubernetesClusterNodePoolObservation struct {
 	// The type of disk which should be used for the Operating System. Possible values are Ephemeral and Managed. Defaults to Managed. Changing this property requires specifying temporary_name_for_rotation.
 	OsDiskType *string `json:"osDiskType,omitempty" tf:"os_disk_type,omitempty"`
 
-	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Windows2019 and Windows2022. If not specified, the default is Ubuntu if OSType=Linux or Windows2019 if OSType=Windows. And the default Windows OSSKU will be changed to Windows2022 after Windows2019 is deprecated. Changing this from AzureLinux or Ubuntu to AzureLinux or Ubuntu will not replace the resource, otherwise it forces a new resource to be created.
+	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Ubuntu2404, Windows2019 and Windows2022. If not specified, the default is Ubuntu when os_type=Linux or Windows2019 if os_type=Windows (Windows2022 Kubernetes ≥1.33). Changing between AzureLinux and Ubuntu does not replace the resource; any other change forces a new resource to be created.
 	OsSku *string `json:"osSku,omitempty" tf:"os_sku,omitempty"`
 
 	// The Operating System which should be used for this Node Pool. Changing this forces a new resource to be created. Possible values are Linux and Windows. Defaults to Linux.
@@ -500,7 +509,7 @@ type KubernetesClusterNodePoolObservation struct {
 	// A windows_profile block as documented below. Changing this forces a new resource to be created.
 	WindowsProfile *KubernetesClusterNodePoolWindowsProfileObservation `json:"windowsProfile,omitempty" tf:"windows_profile,omitempty"`
 
-	// Used to specify the workload runtime. Allowed values are OCIContainer and WasmWasi.
+	// Used to specify the workload runtime. Allowed values are KataVmIsolation, OCIContainer and WasmWasi.
 	WorkloadRuntime *string `json:"workloadRuntime,omitempty" tf:"workload_runtime,omitempty"`
 
 	// Specifies a list of Availability Zones in which this Kubernetes Cluster Node Pool should be located. Changing this property requires specifying temporary_name_for_rotation.
@@ -558,11 +567,11 @@ type KubernetesClusterNodePoolParameters struct {
 
 	// Reference to a KubernetesCluster in containerservice to populate kubernetesClusterId.
 	// +kubebuilder:validation:Optional
-	KubernetesClusterIDRef *v1.NamespacedReference `json:"kubernetesClusterIdRef,omitempty" tf:"-"`
+	KubernetesClusterIDRef *v2.NamespacedReference `json:"kubernetesClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a KubernetesCluster in containerservice to populate kubernetesClusterId.
 	// +kubebuilder:validation:Optional
-	KubernetesClusterIDSelector *v1.NamespacedSelector `json:"kubernetesClusterIdSelector,omitempty" tf:"-"`
+	KubernetesClusterIDSelector *v2.NamespacedSelector `json:"kubernetesClusterIdSelector,omitempty" tf:"-"`
 
 	// A linux_os_config block as defined below. Changing this requires specifying temporary_name_for_rotation.
 	// +kubebuilder:validation:Optional
@@ -621,7 +630,7 @@ type KubernetesClusterNodePoolParameters struct {
 	// +kubebuilder:validation:Optional
 	OsDiskType *string `json:"osDiskType,omitempty" tf:"os_disk_type,omitempty"`
 
-	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Windows2019 and Windows2022. If not specified, the default is Ubuntu if OSType=Linux or Windows2019 if OSType=Windows. And the default Windows OSSKU will be changed to Windows2022 after Windows2019 is deprecated. Changing this from AzureLinux or Ubuntu to AzureLinux or Ubuntu will not replace the resource, otherwise it forces a new resource to be created.
+	// Specifies the OS SKU used by the agent pool. Possible values are AzureLinux, AzureLinux3, Ubuntu, Ubuntu2204, Ubuntu2404, Windows2019 and Windows2022. If not specified, the default is Ubuntu when os_type=Linux or Windows2019 if os_type=Windows (Windows2022 Kubernetes ≥1.33). Changing between AzureLinux and Ubuntu does not replace the resource; any other change forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	OsSku *string `json:"osSku,omitempty" tf:"os_sku,omitempty"`
 
@@ -637,11 +646,11 @@ type KubernetesClusterNodePoolParameters struct {
 
 	// Reference to a Subnet in network to populate podSubnetId.
 	// +kubebuilder:validation:Optional
-	PodSubnetIDRef *v1.NamespacedReference `json:"podSubnetIdRef,omitempty" tf:"-"`
+	PodSubnetIDRef *v2.NamespacedReference `json:"podSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate podSubnetId.
 	// +kubebuilder:validation:Optional
-	PodSubnetIDSelector *v1.NamespacedSelector `json:"podSubnetIdSelector,omitempty" tf:"-"`
+	PodSubnetIDSelector *v2.NamespacedSelector `json:"podSubnetIdSelector,omitempty" tf:"-"`
 
 	// The Priority for Virtual Machines within the Virtual Machine Scale Set that powers this Node Pool. Possible values are Regular and Spot. Defaults to Regular. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
@@ -692,17 +701,17 @@ type KubernetesClusterNodePoolParameters struct {
 
 	// Reference to a Subnet in network to populate vnetSubnetId.
 	// +kubebuilder:validation:Optional
-	VnetSubnetIDRef *v1.NamespacedReference `json:"vnetSubnetIdRef,omitempty" tf:"-"`
+	VnetSubnetIDRef *v2.NamespacedReference `json:"vnetSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate vnetSubnetId.
 	// +kubebuilder:validation:Optional
-	VnetSubnetIDSelector *v1.NamespacedSelector `json:"vnetSubnetIdSelector,omitempty" tf:"-"`
+	VnetSubnetIDSelector *v2.NamespacedSelector `json:"vnetSubnetIdSelector,omitempty" tf:"-"`
 
 	// A windows_profile block as documented below. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	WindowsProfile *KubernetesClusterNodePoolWindowsProfileParameters `json:"windowsProfile,omitempty" tf:"windows_profile,omitempty"`
 
-	// Used to specify the workload runtime. Allowed values are OCIContainer and WasmWasi.
+	// Used to specify the workload runtime. Allowed values are KataVmIsolation, OCIContainer and WasmWasi.
 	// +kubebuilder:validation:Optional
 	WorkloadRuntime *string `json:"workloadRuntime,omitempty" tf:"workload_runtime,omitempty"`
 
@@ -1147,8 +1156,8 @@ type KubernetesClusterNodePoolSpec struct {
 
 // KubernetesClusterNodePoolStatus defines the observed state of KubernetesClusterNodePool.
 type KubernetesClusterNodePoolStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KubernetesClusterNodePoolObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KubernetesClusterNodePoolObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

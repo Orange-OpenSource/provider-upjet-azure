@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HealthBotInitParameters struct {
@@ -19,7 +18,7 @@ type HealthBotInitParameters struct {
 	// Specifies The Azure Region where the resource exists. Changing this force a new resource to be created.
 	Location *string `json:"location,omitempty" tf:"location,omitempty"`
 
-	// The name which should be used for the SKU of the service. Possible values are C0, F0 and S1.
+	// The name which should be used for the SKU of the service. Possible values are C0, C1, F0, PES and S1.
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
 	// A mapping of tags which should be assigned to the service.
@@ -41,7 +40,7 @@ type HealthBotObservation struct {
 	// Specifies The name of the Resource Group in which to create the Healthbot Service. changing this forces a new resource to be created.
 	ResourceGroupName *string `json:"resourceGroupName,omitempty" tf:"resource_group_name,omitempty"`
 
-	// The name which should be used for the SKU of the service. Possible values are C0, F0 and S1.
+	// The name which should be used for the SKU of the service. Possible values are C0, C1, F0, PES and S1.
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
 	// A mapping of tags which should be assigned to the service.
@@ -62,13 +61,13 @@ type HealthBotParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.NamespacedReference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
-	// The name which should be used for the SKU of the service. Possible values are C0, F0 and S1.
+	// The name which should be used for the SKU of the service. Possible values are C0, C1, F0, PES and S1.
 	// +kubebuilder:validation:Optional
 	SkuName *string `json:"skuName,omitempty" tf:"sku_name,omitempty"`
 
@@ -97,8 +96,8 @@ type HealthBotSpec struct {
 
 // HealthBotStatus defines the observed state of HealthBot.
 type HealthBotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        HealthBotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               HealthBotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

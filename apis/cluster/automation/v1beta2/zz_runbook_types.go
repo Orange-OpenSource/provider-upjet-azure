@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ContentLinkHashInitParameters struct {
@@ -321,11 +321,11 @@ type RunBookInitParameters struct {
 
 	// Reference to a Account in automation to populate automationAccountName.
 	// +kubebuilder:validation:Optional
-	AutomationAccountNameRef *v1.Reference `json:"automationAccountNameRef,omitempty" tf:"-"`
+	AutomationAccountNameRef *v2.Reference `json:"automationAccountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in automation to populate automationAccountName.
 	// +kubebuilder:validation:Optional
-	AutomationAccountNameSelector *v1.Selector `json:"automationAccountNameSelector,omitempty" tf:"-"`
+	AutomationAccountNameSelector *v2.Selector `json:"automationAccountNameSelector,omitempty" tf:"-"`
 
 	// The desired content of the runbook.
 	Content *string `json:"content,omitempty" tf:"content,omitempty"`
@@ -363,14 +363,17 @@ type RunBookInitParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
-	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python3, Python2 or Script. Changing this forces a new resource to be created.
+	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python, Python3, Python2 or Script. Changing this forces a new resource to be created.
 	RunBookType *string `json:"runbookType,omitempty" tf:"runbook_type,omitempty"`
+
+	// The runtime environment name for the runbook.
+	RuntimeEnvironmentName *string `json:"runtimeEnvironmentName,omitempty" tf:"runtime_environment_name,omitempty"`
 
 	// A mapping of tags to assign to the resource.
 	// +mapType=granular
@@ -418,8 +421,11 @@ type RunBookObservation struct {
 	// The name of the resource group in which the Runbook is created. Changing this forces a new resource to be created.
 	ResourceGroupName *string `json:"resourceGroupName,omitempty" tf:"resource_group_name,omitempty"`
 
-	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python3, Python2 or Script. Changing this forces a new resource to be created.
+	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python, Python3, Python2 or Script. Changing this forces a new resource to be created.
 	RunBookType *string `json:"runbookType,omitempty" tf:"runbook_type,omitempty"`
+
+	// The runtime environment name for the runbook.
+	RuntimeEnvironmentName *string `json:"runtimeEnvironmentName,omitempty" tf:"runtime_environment_name,omitempty"`
 
 	// A mapping of tags to assign to the resource.
 	// +mapType=granular
@@ -435,11 +441,11 @@ type RunBookParameters struct {
 
 	// Reference to a Account in automation to populate automationAccountName.
 	// +kubebuilder:validation:Optional
-	AutomationAccountNameRef *v1.Reference `json:"automationAccountNameRef,omitempty" tf:"-"`
+	AutomationAccountNameRef *v2.Reference `json:"automationAccountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in automation to populate automationAccountName.
 	// +kubebuilder:validation:Optional
-	AutomationAccountNameSelector *v1.Selector `json:"automationAccountNameSelector,omitempty" tf:"-"`
+	AutomationAccountNameSelector *v2.Selector `json:"automationAccountNameSelector,omitempty" tf:"-"`
 
 	// The desired content of the runbook.
 	// +kubebuilder:validation:Optional
@@ -488,15 +494,19 @@ type RunBookParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
-	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python3, Python2 or Script. Changing this forces a new resource to be created.
+	// The type of the runbook - can be either Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShellWorkflow, PowerShell, PowerShell72, Python, Python3, Python2 or Script. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	RunBookType *string `json:"runbookType,omitempty" tf:"runbook_type,omitempty"`
+
+	// The runtime environment name for the runbook.
+	// +kubebuilder:validation:Optional
+	RuntimeEnvironmentName *string `json:"runtimeEnvironmentName,omitempty" tf:"runtime_environment_name,omitempty"`
 
 	// A mapping of tags to assign to the resource.
 	// +kubebuilder:validation:Optional
@@ -506,8 +516,8 @@ type RunBookParameters struct {
 
 // RunBookSpec defines the desired state of RunBook
 type RunBookSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     RunBookParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   RunBookParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -523,8 +533,8 @@ type RunBookSpec struct {
 
 // RunBookStatus defines the observed state of RunBook.
 type RunBookStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RunBookObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RunBookObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -46,25 +46,6 @@ spec:
 
 ---
 
-apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
-kind: AIServices
-metadata:
-  annotations:
-    meta.upbound.io/example-id: machinelearningservices/v1beta1/aifoundryproject
-  labels:
-    testing.upbound.io/example-name: example
-  name: example
-  namespace: upbound-system
-spec:
-  forProvider:
-    location: westeurope
-    resourceGroupNameSelector:
-      matchLabels:
-        testing.upbound.io/example-name: example
-    skuName: S0
-
----
-
 apiVersion: keyvault.azure.m.upbound.io/v1beta1
 kind: Vault
 metadata:
@@ -78,6 +59,7 @@ spec:
   forProvider:
     location: westeurope
     purgeProtectionEnabled: true
+    rbacAuthorizationEnabled: false
     resourceGroupNameSelector:
       matchLabels:
         testing.upbound.io/example-name: example

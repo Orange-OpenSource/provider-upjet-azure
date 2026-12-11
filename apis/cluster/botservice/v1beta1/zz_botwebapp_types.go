@@ -10,13 +10,13 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BotWebAppInitParameters struct {
 
 	// The Application Insights API Key to associate with the Web App Bot.
-	DeveloperAppInsightsAPIKeySecretRef *v1.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
+	DeveloperAppInsightsAPIKeySecretRef *v2.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
 
 	// The Application Insights Application ID to associate with the Web App Bot.
 	DeveloperAppInsightsApplicationID *string `json:"developerAppInsightsApplicationId,omitempty" tf:"developer_app_insights_application_id,omitempty"`
@@ -37,10 +37,19 @@ type BotWebAppInitParameters struct {
 	LuisAppIds []*string `json:"luisAppIds,omitempty" tf:"luis_app_ids,omitempty"`
 
 	// The LUIS key to associate with the Web App Bot.
-	LuisKeySecretRef *v1.SecretKeySelector `json:"luisKeySecretRef,omitempty" tf:"-"`
+	LuisKeySecretRef *v2.SecretKeySelector `json:"luisKeySecretRef,omitempty" tf:"-"`
 
 	// The Microsoft Application ID for the Web App Bot. Changing this forces a new resource to be created.
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
+
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Defaults to MultiTenant. Changing this forces a new resource to be created.
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
 
 	// The SKU of the Web App Bot. Valid values include F0 or S1. Changing this forces a new resource to be created.
 	Sku *string `json:"sku,omitempty" tf:"sku,omitempty"`
@@ -76,6 +85,15 @@ type BotWebAppObservation struct {
 	// The Microsoft Application ID for the Web App Bot. Changing this forces a new resource to be created.
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
 
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Defaults to MultiTenant. Changing this forces a new resource to be created.
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
+
 	// The name of the resource group in which to create the Web App Bot. Changing this forces a new resource to be created.
 	ResourceGroupName *string `json:"resourceGroupName,omitempty" tf:"resource_group_name,omitempty"`
 
@@ -91,7 +109,7 @@ type BotWebAppParameters struct {
 
 	// The Application Insights API Key to associate with the Web App Bot.
 	// +kubebuilder:validation:Optional
-	DeveloperAppInsightsAPIKeySecretRef *v1.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
+	DeveloperAppInsightsAPIKeySecretRef *v2.SecretKeySelector `json:"developerAppInsightsApiKeySecretRef,omitempty" tf:"-"`
 
 	// The Application Insights Application ID to associate with the Web App Bot.
 	// +kubebuilder:validation:Optional
@@ -119,11 +137,23 @@ type BotWebAppParameters struct {
 
 	// The LUIS key to associate with the Web App Bot.
 	// +kubebuilder:validation:Optional
-	LuisKeySecretRef *v1.SecretKeySelector `json:"luisKeySecretRef,omitempty" tf:"-"`
+	LuisKeySecretRef *v2.SecretKeySelector `json:"luisKeySecretRef,omitempty" tf:"-"`
 
 	// The Microsoft Application ID for the Web App Bot. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
 	MicrosoftAppID *string `json:"microsoftAppId,omitempty" tf:"microsoft_app_id,omitempty"`
+
+	// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppTenantID *string `json:"microsoftAppTenantId,omitempty" tf:"microsoft_app_tenant_id,omitempty"`
+
+	// The Microsoft Application Type for the Bot Channels Registration. Possible values are MultiTenant, SingleTenant and UserAssignedMSI. Defaults to MultiTenant. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppType *string `json:"microsoftAppType,omitempty" tf:"microsoft_app_type,omitempty"`
+
+	// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	MicrosoftAppUserAssignedIdentityID *string `json:"microsoftAppUserAssignedIdentityId,omitempty" tf:"microsoft_app_user_assigned_identity_id,omitempty"`
 
 	// The name of the resource group in which to create the Web App Bot. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/azure/v1beta1.ResourceGroup
@@ -132,11 +162,11 @@ type BotWebAppParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// The SKU of the Web App Bot. Valid values include F0 or S1. Changing this forces a new resource to be created.
 	// +kubebuilder:validation:Optional
@@ -150,8 +180,8 @@ type BotWebAppParameters struct {
 
 // BotWebAppSpec defines the desired state of BotWebApp
 type BotWebAppSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BotWebAppParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BotWebAppParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -167,8 +197,8 @@ type BotWebAppSpec struct {
 
 // BotWebAppStatus defines the observed state of BotWebApp.
 type BotWebAppStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BotWebAppObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BotWebAppObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

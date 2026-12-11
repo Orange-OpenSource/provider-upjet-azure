@@ -10,6 +10,7 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
 	managedredis "github.com/upbound/provider-azure/v2/internal/controller/namespaced/cache/managedredis"
+	managedredisaccesspolicyassignment "github.com/upbound/provider-azure/v2/internal/controller/namespaced/cache/managedredisaccesspolicyassignment"
 	rediscache "github.com/upbound/provider-azure/v2/internal/controller/namespaced/cache/rediscache"
 	rediscacheaccesspolicy "github.com/upbound/provider-azure/v2/internal/controller/namespaced/cache/rediscacheaccesspolicy"
 	rediscacheaccesspolicyassignment "github.com/upbound/provider-azure/v2/internal/controller/namespaced/cache/rediscacheaccesspolicyassignment"
@@ -24,6 +25,7 @@ import (
 func Setup_cache(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		managedredis.Setup,
+		managedredisaccesspolicyassignment.Setup,
 		rediscache.Setup,
 		rediscacheaccesspolicy.Setup,
 		rediscacheaccesspolicyassignment.Setup,
@@ -44,6 +46,7 @@ func Setup_cache(mgr ctrl.Manager, o controller.Options) error {
 func SetupGated_cache(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		managedredis.SetupGated,
+		managedredisaccesspolicyassignment.SetupGated,
 		rediscache.SetupGated,
 		rediscacheaccesspolicy.SetupGated,
 		rediscacheaccesspolicyassignment.SetupGated,
@@ -53,6 +56,26 @@ func SetupGated_cache(mgr ctrl.Manager, o controller.Options) error {
 		redislinkedserver.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetupWebhookWithManager_cache registers conversion webhooks for all resource kinds in the group.
+func SetupWebhookWithManager_cache(mgr ctrl.Manager) error {
+	for _, setup := range []func(ctrl.Manager) error{
+		managedredis.SetupWebhookWithManager,
+		managedredisaccesspolicyassignment.SetupWebhookWithManager,
+		rediscache.SetupWebhookWithManager,
+		rediscacheaccesspolicy.SetupWebhookWithManager,
+		rediscacheaccesspolicyassignment.SetupWebhookWithManager,
+		redisenterprisecluster.SetupWebhookWithManager,
+		redisenterprisedatabase.SetupWebhookWithManager,
+		redisfirewallrule.SetupWebhookWithManager,
+		redislinkedserver.SetupWebhookWithManager,
+	} {
+		if err := setup(mgr); err != nil {
 			return err
 		}
 	}

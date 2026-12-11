@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CaptureDescriptionInitParameters struct {
@@ -95,6 +95,12 @@ type DestinationInitParameters struct {
 
 	// The ID of the Blob Storage Account where messages should be archived.
 	StorageAccountID *string `json:"storageAccountId,omitempty" tf:"storage_account_id,omitempty"`
+
+	// The id of the User Assigned Identity that is used to authenticate the Blob Storage Account where messages should be archived.
+	StorageAuthenticationID *string `json:"storageAuthenticationId,omitempty" tf:"storage_authentication_id,omitempty"`
+
+	// The identity used to authenticate the Blob Storage Account where messages should be archived. Possible values are StorageSAS, SystemAssigned or UserAssigned. Defaults to StorageSAS.
+	StorageAuthenticationType *string `json:"storageAuthenticationType,omitempty" tf:"storage_authentication_type,omitempty"`
 }
 
 type DestinationObservation struct {
@@ -110,6 +116,12 @@ type DestinationObservation struct {
 
 	// The ID of the Blob Storage Account where messages should be archived.
 	StorageAccountID *string `json:"storageAccountId,omitempty" tf:"storage_account_id,omitempty"`
+
+	// The id of the User Assigned Identity that is used to authenticate the Blob Storage Account where messages should be archived.
+	StorageAuthenticationID *string `json:"storageAuthenticationId,omitempty" tf:"storage_authentication_id,omitempty"`
+
+	// The identity used to authenticate the Blob Storage Account where messages should be archived. Possible values are StorageSAS, SystemAssigned or UserAssigned. Defaults to StorageSAS.
+	StorageAuthenticationType *string `json:"storageAuthenticationType,omitempty" tf:"storage_authentication_type,omitempty"`
 }
 
 type DestinationParameters struct {
@@ -129,6 +141,14 @@ type DestinationParameters struct {
 	// The ID of the Blob Storage Account where messages should be archived.
 	// +kubebuilder:validation:Optional
 	StorageAccountID *string `json:"storageAccountId" tf:"storage_account_id,omitempty"`
+
+	// The id of the User Assigned Identity that is used to authenticate the Blob Storage Account where messages should be archived.
+	// +kubebuilder:validation:Optional
+	StorageAuthenticationID *string `json:"storageAuthenticationId,omitempty" tf:"storage_authentication_id,omitempty"`
+
+	// The identity used to authenticate the Blob Storage Account where messages should be archived. Possible values are StorageSAS, SystemAssigned or UserAssigned. Defaults to StorageSAS.
+	// +kubebuilder:validation:Optional
+	StorageAuthenticationType *string `json:"storageAuthenticationType,omitempty" tf:"storage_authentication_type,omitempty"`
 }
 
 type EventHubInitParameters struct {
@@ -146,11 +166,11 @@ type EventHubInitParameters struct {
 
 	// Reference to a EventHubNamespace in eventhub to populate namespaceId.
 	// +kubebuilder:validation:Optional
-	NamespaceIDRef *v1.Reference `json:"namespaceIdRef,omitempty" tf:"-"`
+	NamespaceIDRef *v2.Reference `json:"namespaceIdRef,omitempty" tf:"-"`
 
 	// Selector for a EventHubNamespace in eventhub to populate namespaceId.
 	// +kubebuilder:validation:Optional
-	NamespaceIDSelector *v1.Selector `json:"namespaceIdSelector,omitempty" tf:"-"`
+	NamespaceIDSelector *v2.Selector `json:"namespaceIdSelector,omitempty" tf:"-"`
 
 	// Specifies the current number of shards on the Event Hub.
 	PartitionCount *float64 `json:"partitionCount,omitempty" tf:"partition_count,omitempty"`
@@ -214,11 +234,11 @@ type EventHubParameters struct {
 
 	// Reference to a EventHubNamespace in eventhub to populate namespaceId.
 	// +kubebuilder:validation:Optional
-	NamespaceIDRef *v1.Reference `json:"namespaceIdRef,omitempty" tf:"-"`
+	NamespaceIDRef *v2.Reference `json:"namespaceIdRef,omitempty" tf:"-"`
 
 	// Selector for a EventHubNamespace in eventhub to populate namespaceId.
 	// +kubebuilder:validation:Optional
-	NamespaceIDSelector *v1.Selector `json:"namespaceIdSelector,omitempty" tf:"-"`
+	NamespaceIDSelector *v2.Selector `json:"namespaceIdSelector,omitempty" tf:"-"`
 
 	// Specifies the name of the EventHub resource. Changing this forces a new resource to be created.
 	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v2/apis/cluster/eventhub/v1beta2.EventHubNamespace
@@ -227,11 +247,11 @@ type EventHubParameters struct {
 
 	// Reference to a EventHubNamespace in eventhub to populate namespaceName.
 	// +kubebuilder:validation:Optional
-	NamespaceNameRef *v1.Reference `json:"namespaceNameRef,omitempty" tf:"-"`
+	NamespaceNameRef *v2.Reference `json:"namespaceNameRef,omitempty" tf:"-"`
 
 	// Selector for a EventHubNamespace in eventhub to populate namespaceName.
 	// +kubebuilder:validation:Optional
-	NamespaceNameSelector *v1.Selector `json:"namespaceNameSelector,omitempty" tf:"-"`
+	NamespaceNameSelector *v2.Selector `json:"namespaceNameSelector,omitempty" tf:"-"`
 
 	// Specifies the current number of shards on the Event Hub.
 	// +kubebuilder:validation:Optional
@@ -244,11 +264,11 @@ type EventHubParameters struct {
 
 	// Reference to a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameRef *v1.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
+	ResourceGroupNameRef *v2.Reference `json:"resourceGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a ResourceGroup in azure to populate resourceGroupName.
 	// +kubebuilder:validation:Optional
-	ResourceGroupNameSelector *v1.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
+	ResourceGroupNameSelector *v2.Selector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A retention_description block as defined below.
 	// +kubebuilder:validation:Optional
@@ -300,8 +320,8 @@ type RetentionDescriptionParameters struct {
 
 // EventHubSpec defines the desired state of EventHub
 type EventHubSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     EventHubParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   EventHubParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -317,8 +337,8 @@ type EventHubSpec struct {
 
 // EventHubStatus defines the observed state of EventHub.
 type EventHubStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EventHubObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EventHubObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
