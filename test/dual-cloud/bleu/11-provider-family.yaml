@@ -1,0 +1,19 @@
+# Provider family (fork Orange) sur cluster BLEU.
+# runtimeConfigRef: bleu-azure => ARM_METADATA_HOSTNAME=management.sovcloud-api.fr.
+# packagePullSecrets: bleu-creds (dockerconfigjson ghcr.io), posé par mcp-core.
+#
+# Sur bl-dev/bl-ppr/bl-prod ce Provider existe déjà sous le nom
+# "orange-opensource-provider-family-bleu-azure" : ne pas appliquer ce
+# fichier sur ces clusters (cas B1 du README).
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: dual-cloud-test-family-azure
+spec:
+  package: ghcr.io/orange-opensource/provider-bleu-family-azure:v2.6.0-bleu.3
+  packagePullPolicy: IfNotPresent
+  packagePullSecrets:
+  - name: bleu-creds
+  runtimeConfigRef:
+    apiVersion: pkg.crossplane.io/v1beta1
+    name: bleu-azure

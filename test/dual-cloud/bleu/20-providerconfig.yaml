@@ -1,0 +1,39 @@
+# Credentials + ProviderConfig pour le cloud BLEU (sovcloud).
+#
+# Renseigner les placeholders avant apply. Ne jamais committer de credentials
+# réels. Les endpoints sovcloud Reprennent le format des credentials des
+# factories Bleu (cf. factories/azure-factory-database-bleu/tools/scripts/
+# genSubCredConf.sh).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dual-cloud-test-creds
+  namespace: dual-cloud-test
+type: Opaque
+stringData:
+  creds: |
+    {
+      "clientId": "<BLEU_CLIENT_ID>",
+      "clientSecret": "<BLEU_CLIENT_SECRET>",
+      "subscriptionId": "<BLEU_SUBSCRIPTION_ID>",
+      "tenantId": "<BLEU_TENANT_ID>",
+      "activeDirectoryEndpointUrl": "https://login.sovcloud-identity.fr/",
+      "activeDirectoryGraphResourceId": "https://graph.svc.sovcloud.fr/",
+      "galleryEndpointUrl": "https://gallery.sovcloud-api.fr/",
+      "managementEndpointUrl": "https://management.sovcloud-api.fr/",
+      "resourceManagerEndpointUrl": "https://management.sovcloud-api.fr/",
+      "sqlManagementEndpointUrl": "https://management.database.sovcloud-api.fr:8443/"
+    }
+---
+apiVersion: azure.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: dual-cloud-test
+  namespace: dual-cloud-test
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: dual-cloud-test-creds
+      namespace: dual-cloud-test
+      key: creds

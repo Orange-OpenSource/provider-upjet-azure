@@ -1,0 +1,16 @@
+# Famille "resources" (fork Orange) sur cluster BLEU.
+# Sur bl-dev/bl-ppr/bl-prod elle existe déjà sous le nom "provider-azure-resources" :
+# ne pas appliquer ce fichier sur ces clusters (cas B1 du README).
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: dual-cloud-test-resources
+spec:
+  skipDependencyResolution: true
+  package: ghcr.io/orange-opensource/provider-bleu-azure-resources:v2.6.0-bleu.3
+  packagePullPolicy: IfNotPresent
+  packagePullSecrets:
+  - name: bleu-creds
+  runtimeConfigRef:
+    apiVersion: pkg.crossplane.io/v1beta1
+    name: bleu-azure

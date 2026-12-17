@@ -1,0 +1,31 @@
+# Claim de test : crée un ResourceGroup "dualcloud-classic-test" dans la
+# subscription du ProviderConfig dual-cloud-test, via un déploiement ARM au
+# niveau de la subscription.
+apiVersion: resources.azure.m.upbound.io/v1beta1
+kind: SubscriptionTemplateDeployment
+metadata:
+  name: dual-cloud-test
+  namespace: dual-cloud-test
+spec:
+  providerConfigRef:
+    name: dual-cloud-test
+  forProvider:
+    location: westeurope
+    tags:
+      test: dual-cloud
+    templateContent: |
+      {
+        "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+        "contentVersion": "1.0.0.0",
+        "parameters": {},
+        "variables": {},
+        "resources": [
+          {
+            "type": "Microsoft.Resources/resourceGroups",
+            "apiVersion": "2018-05-01",
+            "location": "westeurope",
+            "name": "dualcloud-classic-test",
+            "properties": {}
+          }
+        ]
+      }

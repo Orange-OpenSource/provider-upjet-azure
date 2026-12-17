@@ -1,0 +1,46 @@
+# DeploymentRuntimeConfig "bleu-azure" — identique à celui posé par mcp-core
+# sur les clusters Bleu (charts/2-elements/templates/crossplane/
+# deployement-run-configs/bleu-provider-config.yaml).
+#
+# C'est lui qui injecte ARM_METADATA_HOSTNAME, lu par le fork
+# (internal/clients/azure.go) et injecté dans la config Terraform
+# (metadata_host) : le provider découvre alors le cloud Bleu via
+# management.sovcloud-api.fr.
+#
+# Sur bl-dev/bl-ppr/bl-prod ce DRC existe déjà : ne pas le redéployer.
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: bleu-azure
+spec:
+  deploymentTemplate:
+    spec:
+      selector: {}
+      template:
+        spec:
+          containers:
+          - name: package-runtime
+            resources:
+              limits:
+                cpu: "4"
+                memory: 4Gi
+              requests:
+                cpu: "1"
+                memory: 1Gi
+            env:
+            - name: ARM_METADATA_HOSTNAME
+              value: management.sovcloud-api.fr
+            - name: GOMAXPROCS
+              valueFrom:
+                resourceFieldRef:
+                  containerName: package-runtime
+                  divisor: "1"
+                  resource: limits.cpu
+            - name: GOMEMLIMIT
+              valueFrom:
+                resourceFieldRef:
+                  containerName: package-runtime
+                  divisor: "1"
+                  resource: limits.memory
+            args:
+            - --debug

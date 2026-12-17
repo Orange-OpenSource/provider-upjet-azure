@@ -1,0 +1,33 @@
+# Credentials + ProviderConfig pour Azure CLASSIQUE (public).
+#
+# Renseigner les placeholders avant apply. Ne jamais committer de credentials
+# réels. Les endpoints sont volontairement absents : le provider utilise les
+# endpoints Azure public par défaut (aucun ARM_METADATA_HOSTNAME sur ce
+# cluster).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dual-cloud-test-creds
+  namespace: dual-cloud-test
+type: Opaque
+stringData:
+  creds: |
+    {
+      "clientId": "<CLASSIC_CLIENT_ID>",
+      "clientSecret": "<CLASSIC_CLIENT_SECRET>",
+      "subscriptionId": "<CLASSIC_SUBSCRIPTION_ID>",
+      "tenantId": "<CLASSIC_TENANT_ID>"
+    }
+---
+apiVersion: azure.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: dual-cloud-test
+  namespace: dual-cloud-test
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: dual-cloud-test-creds
+      namespace: dual-cloud-test
+      key: creds

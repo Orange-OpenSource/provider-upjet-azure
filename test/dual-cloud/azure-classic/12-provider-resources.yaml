@@ -1,0 +1,10 @@
+# Famille "resources" (fork Orange) sur cluster Azure CLASSIQUE.
+# skipDependencyResolution : la famille provider est installée explicitement
+# par 11-provider-family.yaml (même pattern que mcp-core).
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: dual-cloud-test-resources
+spec:
+  skipDependencyResolution: true
+  package: ghcr.io/orange-opensource/provider-bleu-azure-resources:v2.6.0-bleu.3

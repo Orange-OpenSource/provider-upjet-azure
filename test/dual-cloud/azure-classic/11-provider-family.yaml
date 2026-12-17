@@ -1,0 +1,9 @@
+# Provider family (fork Orange) sur cluster Azure CLASSIQUE.
+# Pas de runtimeConfigRef : pas d'ARM_METADATA_HOSTNAME, le provider
+# découvre le cloud public Azure par défaut.
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: dual-cloud-test-family-azure
+spec:
+  package: ghcr.io/orange-opensource/provider-bleu-family-azure:v2.6.0-bleu.3
